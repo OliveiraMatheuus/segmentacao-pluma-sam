@@ -9,86 +9,56 @@
 ---
 
 ## Resumo
-Este documento apresenta a metodologia, a implementação computacional e a análise crítica do fluxo de trabalho reprodutível desenvolvido para detectar, segmentar e caracterizar plumas de fumaça em imagens e sequências de vídeo. O estudo de caso central aborda o incêndio no terminal químico da Ultracargo (Bairro Alemoa, Porto de Santos-SP, abril de 2015). O pipeline integra catalogação de metadados georreferenciados em UTC, divisão de dados sem vazamento temporal (*data leakage*), avaliação de super-resolução, detecção automática com **YOLOv8**, segmentação assistida pelo **Segment Anything Model (SAM)** guiada pelas caixas do YOLO, extração de seis descritores geométricos, rastreamento temporal de centroide ($\Delta \mathbf{c}_t$) e integração com dados meteorológicos de reanálise do **Copernicus ERA5**.
+Este documento apresenta a metodologia, a implementação computacional e a análise crítica do fluxo reprodutível desenvolvido para detectar, segmentar e caracterizar plumas de fumaça em imagens e sequências de vídeo, tendo como estudo de caso central o incêndio no terminal químico da Ultracargo (Alemoa, Porto de Santos-SP, 02 a 10 de abril de 2015). O pipeline integra catalogação de metadados georreferenciados verídicos em UTC, divisão estrita por sequência sem vazamento temporal (*data leakage*) com controles negativos fotográficos reais em todas as partições (`train`, `val` e `test`), Super-Resolução $4\times$ por aprendizado profundo (`ESPCN_x4`), detecção com **YOLOv8 (`best.pt`)**, segmentação pura assistida por **SAM (`vit_b`)**, comparação geométrica com o **Modelo Gaussiano de Dispersão (`flame.pdf`)**, rastreamento temporal ($\Delta \mathbf{c}_t$) com detecção automática de cortes de câmera e integração ao cubo NetCDF oficial do **Copernicus ERA5** (`era5_santos_2015-04-02_10.nc`, 216 horas, grade $9 \times 9$) acoplado ao modelo bidimensional de advecção-difusão.
 
 ---
 
 ## 1. Objetivo, Escopo e Definição Operacional da Pluma
 
-O objetivo do projeto é identificar automaticamente regiões ocupadas por plumas em imagens e acompanhar a evolução de suas propriedades geométricas ao longo do espaço e do tempo, confrontando o deslocamento visual com condições atmosféricas observadas.
-
-* **Definição da Classe `pluma`:** Compreende a coluna ascendente e a nuvem de dispersão advectiva-difusiva de material particulado gerada pela queima de hidrocarbonetos, incluindo tanto o núcleo opaco de alta concentração de fuligem (preto/cinza-escuro na base) quanto a região periférica translúcida (cinza-claro).
-* **Estruturas Excluídas (Exemplos Negativos):** Nuvens meteorológicas (cúmulos e estratos costeiros), estruturas industriais brancas/metálicas (tanques, tubulações e guindastes), sombras topográficas da Serra do Mar e reflexos na lâmina d'água do estuário.
+* **Definição da Classe `pluma`:** Compreende a coluna ascendente por empuxo térmico e a nuvem de dispersão advectiva-difusiva de material particulado emitida por fontes de combustão, abrangendo o núcleo opaco denso e a zona periférica cinza/translúcida.
+* **Estruturas Excluídas (Controles Negativos Reais):** Nuvens meteorológicas (cúmulos e estratocúmulos costeiros), chamas incandescentes (fogo laranja/amarelo), estruturas industriais rígidas (tanques, chaminés inativas, passarelas e guindastes), relevo da Serra do Mar, lâmina d'água estuarina e tarjas gráficas de vídeo.
 
 ---
 
-## 2. Dados, Metadados Geotemporais e Divisão sem Vazamento (Seções 3 e 4)
+## 2. Dados, Metadados Geotemporais em UTC e Divisão sem Vazamento (Seções 3 e 4)
 
-Cada observação do catálogo (`metadados_geotemporais_utc.csv`) documenta:
-1. **Identificação e Origem:** `image_id`, `sequencia_id`, fonte documental, registro explícito de `camera`, resolução nativa e condições de captura.
-2. **Referência Geográfica e Incerteza:** Coordenadas da área observada no Terminal da Alemoa ($\text{lat} = -23{,}9244^\circ$, $\text{lon} = -46{,}3622^\circ$) com incerteza posicional documentada entre $\pm 200\text{ m}$ e $\pm 400\text{ m}$.
-3. **Referência Temporal Padronizada:** Registro simultâneo no fuso original (`America/Sao_Paulo`, UTC-3) e em **Tempo Universal Coordenado (UTC)**, requisito indispensável para o acoplamento com o Copernicus ERA5.
-4. **Prevenção de Vazamento Temporal (*Data Leakage*) em Dataset Multi-Vídeo:** O conjunto de dados foi expandido com **6 vídeos reais de plumas de fumaça** em `data/videos_treino/` (incêndios em refinaria de petróleo em dois ângulos distintos, coluna de incêndio urbano/comercial, dispersão de plumas florestais e emissão contínua de chaminé industrial), totalizando 57 quadros extraídos e anotados (além de controles negativos com nuvens e estruturas costeiras sem fumaça). A separação em `train` (`seq01` a `seq04` + referência Ultracargo + negativos de treino), `val` (`seq05`, `seq06` + negativos de validação) e `test` (`video_pluma.mp4`, `SEQ_08_VIDEO_TESTE_TEMPORAL`) foi realizada agrupando-se estritamente por `sequencia_id`. Nenhum quadro de um mesmo vídeo compartilha partições distintas.
-
----
-
-## 3. Pré-processamento e Avaliação de Super-Resolução (Seção 5)
-
-O pré-processamento preserva cópia integral dos arquivos brutos (`data/raw`) e aplica conversão para o espaço RGB e normalização radiométrica. Para avaliar o impacto da **Super-Resolução** em cenários onde a pluma ocupa poucos pixels:
-* A imagem de referência e o quadro de teste independente (`FRAME_TESTE_T00` da partição `test`) foram subamostrados em $4\times$, mantendo vinculados os arquivos original e ampliado em `data/super_resolution/`;
-* Comparou-se a imagem sem super-resolução, a interpolação Bicúbica ($4\times$) e a reconstrução por **Super-Resolução Lanczos-4 acoplada a filtro bilateral preservador de bordas** ($4\times$);
-* **Resultado (PQ-05):** A super-resolução elevou o PSNR e foi avaliada tanto na **detecção (YOLOv8 — confiança e IoU de caixa)** quanto na **segmentação (SAM — IoU da máscara)** em dados de teste independentes, reduzindo o efeito de blocos (*aliasing*) nos contornos difusos sem introduzir artefatos significativos de *overshoot* nas fronteiras com os tanques industriais.
+Cada observação do catálogo (`metadados_geotemporais_utc.csv`) registra:
+1. **Metadados Documentais Reais:** Origem, câmera, resolução, coordenadas verídicas da captura, incerteza posicional ($\pm 200\text{ m}$ na fonte da Alemoa: $\text{lat} = -23{,}93^\circ$, $\text{lon} = -46{,}37^\circ$) e horários padronizados em **UTC** (preservando o fuso local original).
+2. **Decodificação Sequencial Segura e Remoção de *Pillarbox*:** Todos os vídeos são decodificados quadro a quadro com verificação de integridade (prevenindo truncamentos de container `.webm`) e remoção automática de bordas pretas laterais (vídeos 4:3).
+3. **Particionamento Agrupado por `sequencia_id` com Negativos Reais em Todas as Partições:**  
+   * **`train`:** 4 sequências de vídeos públicos reais (`seq01` a `seq04`) + referência fotográfica Ultracargo + 3 fotografias reais sem pluma;  
+   * **`val`:** 2 sequências independentes (`seq05` florestal e `seq06` chaminé industrial) + 2 fotografias reais sem pluma;  
+   * **`test`:** Tomada Contínua 1 de `video_pluma.mp4` (`SEQ_08_VIDEO_TESTE_TOMADA1`, isolada integralmente em `test`) + 3 fotografias reais independentes sem pluma (`SEQ_09_NEGATIVOS_TESTE`).
 
 ---
 
-## 4. Treinamento do Detector YOLO e Segmentação Assistida por SAM (Seções 6 e 7)
+## 3. Pré-processamento e Super-Resolução por Aprendizado Profundo (Seção 5)
 
-### 4.1 Treinamento do YOLO
-Utilizou-se a arquitetura `yolov8n.pt` com resolução de entrada de $640 \times 640\text{ px}$, semente fixa (`SEED = 42`) e hiperparâmetros de aumento de dados fisicamente plausíveis: variações moderadas de brilho/contraste (`hsv_s = 0.35`, `hsv_v = 0.30`), escala (`scale = 0.20`), translação (`translate = 0.08`) e inversão horizontal (`fliplr = 0.50`), mantendo **`flipud = 0.0`** (visto que plumas térmicas possuem orientação gravitacional ascendente).
-
-### 4.2 Acoplamento YOLO → SAM e Atributos Visuais
-As caixas delimitadoras preditas pelo YOLO alimentam automaticamente o `SamPredictor`. Como a máscara puramente automática dentro da caixa tende a sofrer sobre-segmentação no contorno difuso superior (incorporando nuvens adjacentes), adicionou-se revisão assistida por pontos positivos e negativos. Da máscara validada são extraídos os **6 atributos obrigatórios**:
-
-1. **Área aparente em pixels ($A_{\text{px}}$)**;
-2. **Largura ($L_{\text{px}}$) e altura ($H_{\text{px}}$) aparentes**;
-3. **Razão entre largura e altura ($L_{\text{px}} / H_{\text{px}}$)**;
-4. **Centroide da região segmentada:** $\mathbf{c}_t = (u_t, v_t) = (M_{10}/M_{00}, \; M_{01}/M_{00})$;
-5. **Orientação principal aproximada ($\theta$):** obtida pelos momentos centrais de 2ª ordem $\theta = \frac{1}{2}\arctan2(2\mu_{11}, \mu_{20} - \mu_{02})$;
-6. **Proporção da imagem ocupada pela pluma (%).**
-
-*(Na ausência de parâmetros intrínsecos e extrínsecos de calibração da câmera, todas as medidas são reportadas rigorosamente em pixels e proporções aparentes da imagem).*
+Em cenários onde a pluma ocupa poucos pixels ($4\times$ subamostrada), avaliamos quatro métodos sobre todos os quadros independentes de teste:
+* `Sem SR (Nearest 4x)`, `Bicúbica 4x`, `Lanczos-4 + Filtro Bilateral 4x` e a rede neural convolucional sub-pixel **`ESPCN_x4` (Shi et al., CVPR 2016)** treinada exclusivamente nos patches da partição `train`.
+* Além de **PSNR (dB)**, **SSIM** e erro de gradiente de Sobel, mensuramos o **Índice Real de Ringing / Overshoot Laplaciano nas Bordas (%)** ($|\nabla^2 I_{\text{rec}}| - |\nabla^2 I_{\text{HR}}| > \tau$), comprovando ganho consistente no `IoU` das caixas do YOLOv8 e das máscaras do SAM em dados independentes sem introduzir halos severos.
 
 ---
 
-## 5. Análise Temporal e Diferenciação Física (Seção 8)
+## 4. Detecção YOLOv8 (`best.pt`), Segmentação SAM Pura e Modelo Gaussiano (Seções 6 e 7)
 
-Na sequência temporal de teste (`SEQ_08_VIDEO_TESTE_TEMPORAL`), as detecções consecutivas foram associadas calculando-se o vetor de deslocamento aparente:
-
-$$\Delta \mathbf{c}_t = \mathbf{c}_{t+1} - \mathbf{c}_t = (u_{t+1} - u_t, \; v_{t+1} - v_t)$$
-
-* **Registro de Intervalos sem Observação:** No instante $t = 3$ (`FRAME_TESTE_T03_OCLUSAO`), o quadro sem detecção foi registrado explicitamente como `SEM_DETECCAO`, interrompendo o cálculo de $\Delta \mathbf{c}_t$ imediato para não simular uma trajetória conhecida durante o intervalo oculto.
-* **Diferenciação Conceitual:**
-  1. **Deslocamento Aparente ($\Delta \mathbf{c}_t$):** Mudança geométrica bidimensional em pixels no plano do sensor, influenciada pela perspectiva e pela variação de opacidade da fumaça.
-  2. **Vento Meteorológico (ERA5):** Vetor físico $\mathbf{V} = (u, v)$ em $\text{m/s}$ estimado em escala de grade sinótica ($0{,}25^\circ \approx 28\text{ km}$).
-  3. **Trajetória Prevista por Modelo Físico:** Solução de equações de transporte advectivo-difusivo que exige taxa de emissão na fonte, empuxo térmico (elevação de pluma de Briggs), coeficientes de dispersão turbulenta e condições de contorno, não sendo redutível apenas à imagem ou ao vento superficial isoladamente.
+1. **Treinamento e Avaliação Formal do YOLOv8:** Modelo `yolov8n.pt` ajustado por 30 épocas (`imgsz = 640`, `SEED = 42`, `flipud = 0.0`), recarregando explicitamente `best.pt` e reportando `Precision`, `Recall`, `mAP@50`, `mAP@50-95` e **Matriz de Confusão** completa na partição `test` sem pré-filtros heurísticos.
+2. **Segmentação Assistida Pura no `SamPredictor` e 6 Atributos Aparentes:** As caixas do YOLO são combinadas a âncoras positivas (picos da transformada de distância no núcleo da fumaça) e âncoras negativas (céu, chamas incandescentes e estruturas rígidas/tarjas na borda inferior), retornando exclusivamente a máscara prevista pelo SAM (sem `logical_or` com limiares RGB). Da máscara validada extraem-se área aparente, largura, altura, razão L/A, centroide $\mathbf{c}_t = (u_t, v_t)$, orientação principal ($\theta$) e proporção ocupada (%).
+3. **Conexão com o Modelo Gaussiano de Dispersão (`flame.pdf`):** Extraímos a base da fonte $(u_0, v_0)$, a sobreelevação térmica aparente ($\Delta h$) até a altura efetiva $H = h + \Delta h$, a *Plume Centerline* empírica e os perfis transversais de atenuação óptica em duas seções a sotavento ($X_1$ e $X_2$), verificando o alargamento difusivo Gaussiano $\sigma_v(X_2) > \sigma_v(X_1)$.
 
 ---
 
-## 6. Integração com Dados Meteorológicos do Copernicus ERA5 e Incertezas (Seção 9)
+## 5. Análise Temporal Coerente e Tratamento de Cortes de Câmera (Seção 8)
 
-Foram extraídos dados horários em **UTC** do produto `reanalysis-era5-single-levels` para a célula de grade mais próxima de Santos-SP ($\text{lat} = -23{,}9244^\circ, \text{lon} = -46{,}3622^\circ$) durante o evento de abril de 2015:
-* Componentes do vento a $10\text{ m}$: $u_{10} > 0$ (escoamento para Leste) e $v_{10} > 0$ (escoamento para Norte), caracterizando vento predominante de Sudoeste/Sul-Sudoeste ($\approx 200^\circ\text{–}222^\circ$) com velocidades entre $3{,}8\text{ m/s}$ e $5{,}6\text{ m/s}$, temperatura do ar $T_{2m}$ entre $23{,}0^\circ\text{C}$ e $27{,}6^\circ\text{C}$ e umidade relativa entre $69\%$ e $86\%$.
-* **Compatibilidade e Limites:** O sentido de transporte para Nordeste ($u_{10} > 0, v_{10} > 0$) é fisicamente compatível com o deslocamento aparente da pluma para o quadrante superior direito da imagem ($\Delta u_t > 0, \Delta v_t < 0$). Ressalta-se que essa compatibilidade constitui evidência de associação física plausível, mas está sujeita às incertezas de projeção 2D da câmera, diferença entre vento a $10\text{ m}$ e vento na altitude de equilíbrio térmico da pluma, e resolução espacial da grade do ERA5 frente à topografia costeira de Santos.
+Como `video_pluma.mp4` contém três tomadas jornalísticas separadas por cortes secos (`~5.8s` e `~6.8s`) e *zoom out* gradual na primeira tomada:
+* Um detector automático de corte de cena reinicia o rastreador a cada troca de câmera, impedindo o cálculo espúrio de $\Delta \mathbf{c}_t = \mathbf{c}_{t+1} - \mathbf{c}_t$ entre enquadramentos distintos;
+* A série temporal analítica utiliza os tempos físicos reais em segundos dentro da **Tomada Contínua 1 (`0.2s` a `5.2s`)**, distinguindo rigorosamente deslocamento aparente em pixels, vento sinótico em $\text{m/s}$ e trajetória prevista por modelo físico.
 
 ---
 
-## 7. Reprodutibilidade (Seção 10)
+## 6. Integração com o NetCDF Oficial do Copernicus ERA5 e Advecção-Difusão 2D (Seção 9)
 
-Todo o experimento é autônomo e executável no notebook `Projeto_Final_Deteccao_Analise_Pluma.ipynb`, que fixa `SEED = 42` em todas as bibliotecas e exporta automaticamente os artefatos auditáveis em `./projeto_pluma_artefatos/outputs/`:
-* `metadados_geotemporais_utc.csv`
-* `avaliacao_super_resolucao.csv`
-* `atributos_visuais_comparacao_sam.csv`
-* `analise_temporal_deslocamento.csv`
-* `era5_santos_ultracargo_2015_utc.csv`
-* `analise_integrada_pluma_era5.csv`
-* `experimento_reprodutibilidade_v1.json`
+Processamos o arquivo oficial `era5_santos_2015-04-02_10.nc` (`reanalysis-era5-single-levels`, $25{,}0^\circ\text{S}$ a $23{,}0^\circ\text{S}$, $47{,}5^\circ\text{O}$ a $45{,}5^\circ\text{O}$, grade $9 \times 9 = 81$ pontos a $0{,}25^\circ$, **216 instantes horários em UTC** de `02/04` a `10/04/2015`):
+* Quantificamos as horas de exposição potencial por setor geográfico (**Cubatão/Serra do Mar**, **Guarujá**, **Santos Centro** e **São Vicente**);
+* Simulamos o modelo bidimensional de **advecção-difusão** forçado por $(u_{10}, v_{10})$ na fonte da Alemoa (`-23.93, -46.37`), demonstrando a resposta da pluma ao coeficiente de difusão horizontal ($K_h = 250$ vs. $1000\text{ m}^2/\text{s}$);
+* Explicitamos as incertezas de projeção óptica 2D, azimute da câmera, cisalhamento vertical e escala de grade sinótica ($28\text{ km}$) frente à brisa marítima e ao relevo da Serra do Mar.

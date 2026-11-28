@@ -3,6 +3,10 @@ __pycache__/
 *.pyc
 .venv/
 .env
+.env.*
+.cdsapirc
+*copernicus*.txt
+receipt-*.txt
 .DS_Store
 Thumbs.db
 projeto_pluma_artefatos/
