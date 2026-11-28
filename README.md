@@ -12,9 +12,9 @@ Este repositório implementa o fluxo computacional completo para detectar, segme
 
 ## 🎬 Demonstração do Vídeo de Detecção e Segmentação (`YOLOv8 + SAM`)
 
-![Vídeo de Detecção e Segmentação da Pluma (YOLOv8 + SAM + Centroide)](data/video_pluma_detectada_preview.gif)
+![Vídeo de Detecção e Segmentação da Pluma (YOLOv8 + SAM + Centroide)](data/outputs/video_pluma_detectada_preview.gif)
 
-* **Arquivo de Vídeo Completo (`.mp4`):** [`data/video_pluma_detectada_yolo_sam.mp4`](data/video_pluma_detectada_yolo_sam.mp4)
+* **Arquivo de Vídeo Completo (`.mp4`):** [`data/outputs/video_pluma_detectada_yolo_sam.mp4`](data/outputs/video_pluma_detectada_yolo_sam.mp4)
 * **Vídeos Reais de Treino e Validação:** [`data/videos_treino/`](data/videos_treino/)
 
 ---
@@ -24,18 +24,24 @@ Este repositório implementa o fluxo computacional completo para detectar, segme
 ```text
 segmentacao-pluma-sam/
 ├── data/
-│   ├── Santos_Abril_2015_Ultracargo.png        # Fotografia real de referência (Incêndio Ultracargo 2015)
-│   ├── video_pluma.mp4                         # Vídeo principal de teste temporal (1920x1080, isolado em test)
-│   └── videos_treino/                          # 6 vídeos reais públicos de plumas para treino e validação do YOLOv8
-│       ├── seq01_refinaria_pluma_oleo_a.webm   # [TRAIN] Incêndio em refinaria de petróleo (pluma densa A)
-│       ├── seq02_refinaria_pluma_oleo_b.webm   # [TRAIN] Incêndio em refinaria de petróleo (pluma densa B)
-│       ├── seq03_incendio_urbano_coluna.webm   # [TRAIN] Coluna ascendente de fumaça em incêndio urbano/industrial
-│       ├── seq04_pluma_florestal_howe_ridge.webm # [TRAIN] Pluma convectiva e dispersão atmosférica (Howe Ridge)
-│       ├── seq05_coluna_fumaca_garnet_fire.webm  # [VAL] Coluna de fumaça com advecção lateral (Sierra Garnet)
-│       └── seq06_pluma_chamine_industrial.ogv  # [VAL] Pluma contínua emitida por chaminé industrial
-├── Projeto_Final_Deteccao_Analise_Pluma.ipynb  # Notebook principal completo (10 seções do Guia do Trabalho Final)
-├── Relatorio_Final_Pluma.md                    # Relatório técnico consolidado respondendo às 5 perguntas de pesquisa
-├── Modelagem_Computacional.ipynb               # Experimento inicial exploratório de segmentação com SAM
+│   ├── raw/                                    # Entradas originais
+│   │   ├── Santos_Abril_2015_Ultracargo.png    # Fotografia real de referência (Incêndio Ultracargo 2015)
+│   │   ├── video_pluma.mp4                     # Vídeo principal de teste temporal (1920x1080, isolado em test)
+│   │   └── videos_treino/                      # 6 vídeos reais públicos de plumas para treino e validação do YOLOv8
+│   │       ├── seq01_refinaria_pluma_oleo_a.webm   # [TRAIN] Incêndio em refinaria de petróleo (pluma densa A)
+│   │       ├── seq02_refinaria_pluma_oleo_b.webm   # [TRAIN] Incêndio em refinaria de petróleo (pluma densa B)
+│   │       ├── seq03_incendio_urbano_coluna.webm   # [TRAIN] Coluna ascendente de fumaça em incêndio urbano/industrial
+│   │       ├── seq04_pluma_florestal_howe_ridge.webm # [TRAIN] Pluma convectiva e dispersão atmosférica (Howe Ridge)
+│   │       ├── seq05_coluna_fumaca_garnet_fire.webm  # [VAL] Coluna de fumaça com advecção lateral (Sierra Garnet)
+│   │       └── seq06_pluma_chamine_industrial.ogv  # [VAL] Pluma contínua emitida por chaminé industrial
+│   └── outputs/                                # Resultados gerados pelo pipeline
+│       ├── video_pluma_detectada_preview.gif   # Preview animado da detecção
+│       └── video_pluma_detectada_yolo_sam.mp4  # Vídeo completo com detecção YOLOv8 + SAM
+├── notebooks/
+│   ├── Projeto_Final_Deteccao_Analise_Pluma.ipynb  # Notebook principal completo (10 seções do Guia do Trabalho Final)
+│   └── Modelagem_Computacional.ipynb           # Experimento inicial exploratório de segmentação com SAM
+├── docs/
+│   └── Relatorio_Final_Pluma.md                # Relatório técnico consolidado respondendo às 5 perguntas de pesquisa
 └── README.md                                   # Documentação e instruções de reprodutibilidade
 ```
 
@@ -64,7 +70,7 @@ projeto_pluma_artefatos/
 ## 🚀 Como Executar (Reprodutibilidade)
 
 ### Opção 1: Google Colab (Recomendado — GPU T4)
-1. Abra o arquivo `Projeto_Final_Deteccao_Analise_Pluma.ipynb` diretamente no Google Colab clicando no badge **Open in Colab** no topo do notebook.
+1. Abra o arquivo `notebooks/Projeto_Final_Deteccao_Analise_Pluma.ipynb` diretamente no Google Colab clicando no badge **Open in Colab** no topo do notebook.
 2. Em `Ambiente de execução` -> `Alterar o tipo de ambiente de execução`, selecione **GPU (T4)**.
 3. Opcionalmente, faça upload da imagem `Santos_Abril+2015_NanoPoluição-2092122424.jpg` em `/content/` (caso não esteja presente, o notebook reconstrói automaticamente a cena calibrada de referência para garantir reprodutibilidade 100% determinística).
 4. Execute todas as células (`Ambiente de execução` -> `Executar tudo`).
@@ -73,7 +79,7 @@ projeto_pluma_artefatos/
 ```bash
 pip install torch torchvision ultralytics opencv-contrib-python matplotlib numpy pandas scipy requests
 pip install git+https://github.com/facebookresearch/segment-anything.git
-jupyter notebook Projeto_Final_Deteccao_Analise_Pluma.ipynb
+jupyter notebook notebooks/Projeto_Final_Deteccao_Analise_Pluma.ipynb
 ```
 
 ---

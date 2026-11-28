@@ -1,0 +1,10 @@
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store
+Thumbs.db
+projeto_pluma_artefatos/
+sam_vit_*.pth
+*.pt
