@@ -1,24 +1,22 @@
-# Relatório Técnico Final: Projeto de Detecção e Análise Espaço-Temporal de Pluma
+# Relatório técnico — Detecção e análise espaço-temporal de pluma
 
-**Universidade Federal de São Paulo (UNIFESP) — Instituto de Ciência e Tecnologia (ICT)**  
-**Disciplina:** Modelagem Computacional — Profa. Dra. Raquel Jahara Lobosco  
-**Integrantes:**  
-* Matheus Oliveira de Jesus — RA 169021  
-* Artur de Camargo Santos — RA 170223  
+**UNIFESP, Modelagem Computacional · Profa. Dra. Raquel Jahara Lobosco**
 
----
+Matheus Oliveira de Jesus (RA 169021) e Artur de Camargo Santos (RA 170223)
 
-## Resumo
-Este documento apresenta a metodologia, a implementação computacional e a análise crítica do fluxo reprodutível desenvolvido para detectar, segmentar e caracterizar plumas de fumaça em imagens e sequências de vídeo, tendo como estudo de caso central o incêndio no terminal químico da Ultracargo (Alemoa, Porto de Santos-SP, 02 a 10 de abril de 2015). O pipeline integra catalogação de metadados de mídias públicas, divisão por grupo de origem e controles negativos fotográficos nas três partições, Super-Resolução $4\times$ por aprendizado profundo (`ESPCN_x4`), detecção com **YOLOv8 (`best.pt`)**, segmentação pura assistida por **SAM (`vit_b`)**, comparação geométrica com o **Modelo Gaussiano de Dispersão (`flame.pdf`)**, rastreamento temporal ($\Delta \mathbf{c}_t$) com detecção automática de cortes de câmera e integração ao cubo NetCDF oficial do **Copernicus ERA5** (`era5_santos_2015-04-02_10.nc`, 216 horas, grade $9 \times 9$) acoplado ao modelo bidimensional de advecção-difusão.
+Este relatório documenta o protocolo do estudo de caso da Ultracargo, Santos/SP, de 2 a 10 de abril de 2015. A implementação foi revisada estaticamente. Os resultados numéricos, figuras e conclusões dependem da execução no Colab com referências humanas e dados oficiais.
 
----
+## 1. Objetivo, escopo e perguntas
 
-## 1. Objetivo, Escopo e Definição Operacional da Pluma
+A classe pluma inclui fumaça visível da coluna e da região difusa. Nuvens, chamas, estruturas rígidas, reflexos, vegetação e tarjas ficam fora da classe. A área segmentada descreve a projeção de uma pluma na imagem.
 
-* **Definição da Classe `pluma`:** Compreende a coluna ascendente por empuxo térmico e a nuvem de dispersão advectiva-difusiva de material particulado emitida por fontes de combustão, abrangendo o núcleo opaco denso e a zona periférica cinza/translúcida.
-* **Estruturas Excluídas (Controles Negativos Reais):** Nuvens meteorológicas (cúmulos e estratocúmulos costeiros), chamas incandescentes (fogo laranja/amarelo), estruturas industriais rígidas (tanques, chaminés inativas, passarelas e guindastes), relevo da Serra do Mar, lâmina d'água estuarina e tarjas gráficas de vídeo.
-
----
+| Pergunta | Avaliação e resultado esperado |
+|---|---|
+| PQ-01 · Detecção em diferentes condições e rejeição de confundidores | Precisão, recall, mAP50, mAP50–95, auditoria por imagem e FP/FN |
+| PQ-02 · Consistência da forma segmentada, inclusive em contornos difusos | IoU e Dice de YOLO + SAM e de SAM com caixa humana |
+| PQ-03 · Variação de forma, orientação e centroide | Série por trecho contínuo usando timestamps de apresentação |
+| PQ-04 · Vento regional e compatibilidade com o transporte | ERA5 validado, correspondência somente com evidência e cenários relativos de dispersão |
+| PQ-05 · Efeito da super-resolução sobre detecção, segmentação e fidelidade | Comparação pareada por regime, método e tempo; PSNR/SSIM quando há par alinhado |
 
 ## 2. Dados públicos, metadados e divisão por origem (Seções 3 e 4)
 
@@ -64,48 +62,55 @@ A preparação exporta `origens_dataset.csv` e `metadados_geotemporais_utc.csv`.
 
 ---
 
-## 3. Comparação pareada de super-resolução 4× (Seção 5)
+## 3. Preparação, anotações e ajuste
 
-A comparação usa todas as imagens do teste revisado, incluindo os controles negativos. Em ambos os regimes, cada observação passa pelo original sem ampliação, Bicúbica, Lanczos-4 puro e ESPCN 4×. Os três métodos de ampliação recebem a mesma entrada. A Bicúbica usa `INTER_CUBIC` e Lanczos usa `INTER_LANCZOS4`. [Métodos de redimensionamento do OpenCV](https://opencv.org/blog/resizing-and-rescaling-images-with-opencv/)
+O catálogo fixa os SHA-256 dos oito originais com pluma e dos 12 negativos. O notebook prioriza cópias locais, tenta GitHub Raw com a referência configurada e usa o Commons como alternativa com controle de HTTP 429. O original fica preservado. O redimensionamento para a grade de trabalho é aplicado à cópia preparada. A distribuição por classe, sequência, origem e partição e as falhas são exportadas. A preparação bloqueia repetição de origem ou conteúdo entre partições e ausência de classes.
 
-- **Resolução disponível.** A imagem preparada para anotação é a entrada comum. Essa grade resulta da preparação do dataset. A origem das mídias e a ausência de pares independentes impedem afirmar desempenho em capturas naturalmente de baixa resolução comparadas com um original de maior resolução.
-- **Degradação sintética.** A imagem preparada é reduzida por quatro em ambos os eixos com `INTER_AREA`. Ela é a referência alinhada das reconstruções 4×. PSNR compara os canais RGB e SSIM é calculado em cinza. A entrada reduzida sem ampliação permanece em outra grade e recebe campos vazios para essas métricas.
+Caixas heurísticas são propostas e podem ser pseudo-rótulos em treino e validação. Somente revisões com confirmação humana entram no teste. O painel do Colab apresenta imagem, proposta e correção. Salva polígonos desenhados, aprovação explícita da proposta ou confirmação de ausência, com revisor, UTC, hash dos pixels e partição. Máscaras aprovadas são armazenadas sem perdas. No teste, uma revisão de cada imagem é obrigatória. Sem revisão o ajuste e a avaliação final não prosseguem.
 
-A arquitetura local da ESPCN usa convoluções 5/3/3, ativações Tanh e `PixelShuffle(4)` no canal de luminância. Os canais de crominância são interpolados por Bicúbica. A versão anterior do notebook inicializava a rede aleatoriamente e ajustava os pesos em `train`. O repositório não contém um checkpoint pré-treinado externo. A ficha local identifica versão da arquitetura, fator, semente, hashes das amostras de treino, versões de software e SHA-256 do checkpoint. A avaliação exige ficha compatível e carregamento estrito dos pesos. [Artigo da ESPCN](https://arxiv.org/abs/1609.05158)
+O ajuste de YOLOv8n usa somente treino e validação, com semente, épocas, resolução e aumentos registrados. O melhor checkpoint vem da validação. O protocolo confere dados, rótulos, configuração e hash para reutilização. A primeira abertura do teste vincula dados, referências, pesos e limiares, encerrando escolhas baseadas nessa coorte. Os resultados oficiais do Ultralytics e a contagem operacional de FP/FN são reportados separadamente. [Documentação do Ultralytics](https://docs.ultralytics.com/modes/val/)
 
-Todas as variantes usam os mesmos checkpoints e limiares do YOLO e a mesma configuração de prompt do SAM. As caixas retornadas pelo Ultralytics estão na grade da variante fornecida ao modelo. A avaliação aplica fatores de escala por eixo para voltar à grade original. As máscaras binárias retornam por vizinho mais próximo. O protocolo não usa caixas revisadas para disparar o SAM quando o YOLO falha. A ausência numa imagem positiva conta como falso negativo caso não haja caixa associada e como zero na média de IoU e Dice de segmentação. [Formato de resultados do Ultralytics](https://docs.ultralytics.com/reference/engine/results)
+## 4. SAM, descritores e super-resolução
 
-O resumo reporta precisão e recall operacionais, AP de uma classe em 101 níveis de recall para IoU 0,50 e média de 0,50 a 0,95, IoU e Dice em positivos revisados, melhor IoU de caixa por imagem positiva e contagens de falsos positivos. O CSV por imagem guarda os tempos. O resumo usa medianas por estágio em milissegundos, após aquecimento numa imagem de validação. O tempo total mede ampliação, inferência e reprojeção. Ele exclui degradação sintética compartilhada, download, persistência, renderização e cálculo de métricas. O dispositivo e o hardware são registrados para interpretar as medições. O YOLO mantém seu redimensionamento interno em todos os métodos. O efeito medido corresponde ao fluxo completo.
+No experimento A, o SAM ViT-B recebe a caixa do detector. Uma ausência do detector num positivo produz IoU e Dice zero. No B, a caixa é obtida da máscara humana e mede apenas a segmentação nos positivos. Falsos positivos são auditados. Nenhuma caixa humana é usada como fallback no fluxo A.
 
-O ganho deve ser avaliado por regime, considerando que o teste tem uma tomada positiva, quadros temporalmente correlacionados e quatro controles negativos catalogados de categorias distintas. Esta etapa implementa o protocolo. Os valores das tabelas e a figura dependem da execução com referências humanas e pesos registrados.
+Área em px², largura e altura em px, razão adimensional, centroide em px, ângulo axial em graus e ocupação em porcentagem são medidas na grade da imagem. O eixo x aponta à direita e y para baixo. O ângulo é horário a partir de x, módulo 180°. Máscaras vazias têm área e ocupação zero. Outras medidas e ângulos de máscaras isotrópicas ficam ausentes. O ajuste gaussiano da foto documental serve como descrição exploratória de um perfil óptico em pixels. [Artigo do SAM](https://arxiv.org/abs/2304.02643)
 
----
+A comparação SR inclui Original, Bicúbica, Lanczos-4 e ESPCN 4×. A resolução disponível e a degradação sintética são avaliadas separadamente. No sintético a entrada comum foi reduzida por área e as reconstruções 4× têm referência alinhada. PSNR em RGB e SSIM em cinza só são fornecidos nesse caso. A ESPCN local usa luminância, crominância interpolada e treino exclusivo em `train`. A ficha registra sua procedência e hash. No teste, checkpoints, coorte, regras e limiares são fixos. Caixas e máscaras voltam à grade humana. O CSV exporta erros, sobreposição e tempos. O custo mediano inclui ampliação, inferência e reprojeção. [Artigo da ESPCN](https://arxiv.org/abs/1609.05158)
 
-## 4. Anotações de referência, detecção e segmentação (Seções 6 e 7)
+## 5. Análise temporal
 
-As caixas por limiares e região de interesse, bem como as máscaras por cor e morfologia, são propostas automáticas para inspeção. As caixas e os negativos catalogados podem ser usados como pseudo-rótulos em treino e validação. Uma revisão humana salva prevalece nessas partições. A referência de teste exige revisão humana de cada imagem, inclusive a confirmação explícita de ausência em negativos. Polígonos manuais definem a máscara e sua caixa envolvente. O JSON registra revisor, data em UTC, partição e hash dos pixels. Uma revisão deixa de ser elegível quando a imagem ou a partição muda.
+O ffprobe extrai os tempos de apresentação relativos e a decodificação é sequencial. A diferença dos centroides de quadros consecutivos fornece deslocamento em px; a divisão pelo intervalo real fornece velocidade aparente em px/s. O CSV mantém falhas, cortes, lacunas e mudanças visuais. A trilha e os gráficos reiniciam a cada descontinuidade. O vídeo processado mostra caixas, máscaras e trajetórias; é renderizado com FPS mediano. O intervalo do cálculo vem dos timestamps originais.
 
-**YOLOv8n.** O ajuste e a seleção de `best.pt` usam apenas treino e validação. O protocolo registra os hashes do checkpoint, imagens e rótulos do ajuste, além dos parâmetros. Na abertura do teste revisado, o notebook congela o checkpoint, os parâmetros e as referências. Novos ajustes após consultar o resultado exigem outro conjunto de teste independente. As métricas oficiais incluem precisão, recall, mAP50 e mAP50–95. A auditoria operacional conta FP e FN por associação de caixas com confiança mínima de 0,25 e IoU mínimo de 0,50. Uma localização errada pode produzir um FP e um FN na mesma imagem.
+Mudanças de zoom, câmera e perspectiva podem alterar a posição e a forma aparentes. Os cortes automáticos são candidatos heurísticos e podem receber cortes adicionais conferidos pelo grupo. Sem calibração ou movimento de câmera estimado, essas medidas aparentes não fornecem velocidade física.
 
-**SAM.** O experimento A usa as caixas do YOLO. Falhas de detecção em positivos recebem IoU e Dice zero. O experimento B usa as caixas derivadas das máscaras humanas e mede a segmentação nos positivos. Em A, os negativos permanecem na auditoria de predições indevidas. Em B, os negativos são explicitamente registrados como sem caixa de referência. As médias de IoU e Dice usam os positivos revisados. A foto documental continua como análise exploratória de atributos e da geometria Gaussiana, fora das métricas. A comparação opcional de super-resolução mantém os mesmos alvos humanos e registra as falhas do fluxo completo.
+## 6. Vento ERA5 e dispersão física
 
-A etapa não produziu novas anotações humanas ou resultados experimentais. Consulte o README para o fluxo de revisão. O teste contém poucos quadros de uma única tomada e um controle negativo de nuvens. A delimitação da fumaça difusa depende do critério do revisor. A concordância entre revisores ainda não foi medida.
+A fonte aproximada está em -23,93° e -46,37°. O NetCDF deve ter u10 e v10 em m/s, 216 instantes UTC consecutivos de 02/04/2015 00Z a 10/04/2015 23Z e 81 pontos a 0,25°, de N/O/S/L -23,0 / -47,5 / -25,0 / -45,5. São validadas dimensões, unidades, cobertura e valores finitos. O código extrai nó próximo e interpolação bilinear. Quando há evidência do instante e local de captura, há interpolação temporal de u e v. Em falta de evidência, exporta-se o estado pendente. [Produto oficial ERA5](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview)
 
----
+A magnitude é `hypot(u,v)`. O azimute de transporte é `atan2(u,v)` em graus normalizados, aumentando no sentido horário a partir do norte. A origem do vento difere em 180°. Direção é indefinida em calmaria. Campos vetoriais e séries são extraídos do NetCDF. Não há preenchimento espacial com séries pontuais. Em caso de download, o CDS é acessado por Secret e as saídas do cliente são suprimidas.
 
-## 5. Análise Temporal Coerente e Tratamento de Cortes de Câmera (Seção 8)
+### Discretização e hipóteses
 
-Como `video_pluma.mp4` contém três tomadas jornalísticas separadas por cortes secos (`~5.8s` e `~6.8s`) e *zoom out* gradual na primeira tomada:
-* Um detector automático de corte de cena reinicia o rastreador a cada troca de câmera, impedindo o cálculo espúrio de $\Delta \mathbf{c}_t = \mathbf{c}_{t+1} - \mathbf{c}_t$ entre enquadramentos distintos;
-* A série temporal analítica utiliza os tempos físicos reais em segundos dentro da **Tomada Contínua 1 (`0.2s` a `5.2s`)**, distinguindo rigorosamente deslocamento aparente em pixels, vento sinótico em $\text{m/s}$ e trajetória prevista por modelo físico.
+Para uma concentração areal relativa `C`, resolvemos `∂C/∂t + ∇·(V C) = K∇²C + S`. O vento `V` interpola o ERA5 no espaço e linearmente no tempo. Na última hora mantém-se o último campo. A malha 111×101 usa distâncias físicas por aproximação equiretangular local. O estado inicial é zero. A emissão contínua injeta uma unidade relativa por segundo na célula da fonte durante todo o intervalo. A condição de borda admite saída advectiva, concentração exterior zero no influxo e fluxo difusivo nulo.
 
----
+Volumes finitos e Euler explícito usam advecção a montante de primeira ordem e difusão central. O limite conservador do passo combina taxas advectivas e difusivas nas duas direções e mantém CFL ≤ 0,85. A massa de cada hora é confrontada com a massa emitida menos a exportada, mais a correção de arredondamento. Valores negativos materiais, não finitos ou saldo divergente interrompem o cálculo.
 
-## 6. Integração com o NetCDF Oficial do Copernicus ERA5 e Advecção-Difusão 2D (Seção 9)
+K = 250 e 1.000 m²/s, emissão unitária, emissão contínua desde o início da janela e limiar de 1% do pico comum são **hipóteses experimentais**, não dados fornecidos pela professora. Os mapas e a animação comparam cenários na mesma escala. A análise geográfica reporta setores orientados em torno da fonte, áreas e limites lat/lon potencialmente alcançados. Esses setores não são polígonos de municípios. Não há medições independentes de concentração, taxa real de emissão, dinâmica vertical ou caracterização de exposição. A reanálise em 10 m e a grade de 0,25° suavizam brisa, relevo e circulação local.
 
-A leitura do arquivo oficial está prevista para `era5_santos_2015-04-02_10.nc` (`reanalysis-era5-single-levels`, $25{,}0^\circ\text{S}$ a $23{,}0^\circ\text{S}$, $47{,}5^\circ\text{O}$ a $45{,}5^\circ\text{O}$, grade $9 \times 9 = 81$ pontos a $0{,}25^\circ$, **216 instantes horários em UTC** de `02/04` a `10/04/2015`):
-* O código estima as horas de exposição potencial por setor geográfico (**Cubatão/Serra do Mar**, **Guarujá**, **Santos Centro** e **São Vicente**);
-* O código simula o modelo bidimensional de **advecção-difusão** forçado por $(u_{10}, v_{10})$ na fonte da Alemoa (`-23.93, -46.37`), demonstrando a resposta da pluma ao coeficiente de difusão horizontal ($K_h = 250$ vs. $1000\text{ m}^2/\text{s}$);
-* Explicitamos as incertezas de projeção óptica 2D, azimute da câmera, cisalhamento vertical e escala de grade sinótica ($28\text{ km}$) frente à brisa marítima e ao relevo da Serra do Mar.
+## 7. Situação frente ao guia
 
-A associação do ERA5 a uma captura específica permanece pendente até que se documentem os horários originais da foto e do vídeo. A simulação usa um instante de referência do incêndio. Os resultados do pipeline precisam ser atualizados com a divisão revisada.
+| Item | Implementação | Pendência de evidência |
+|---|---|---|
+| 1 · Objetivo e escopo | Definição visual e estudo de caso | Conferir exemplos ambíguos na revisão |
+| 2 · Perguntas | Cinco perguntas ligadas a experimentos e arquivos | Interpretar resultados do Colab |
+| 3 · Dados e metadados | Originais, hashes, procedência e lacunas explícitas | Parcial no item 3.1, pela ausência deliberada de vídeo próprio; horários da Ultracargo sem confirmação |
+| 4 · Divisão | Partições por origem, sequência e evento, com verificação de conteúdo e classes | Conferir o inventário efetivamente adquirido |
+| 5 · Pré-processamento e SR | Transformações, quatro métodos, dois regimes e métricas condicionadas à referência | Executar com checkpoints e máscaras congelados |
+| 6 · YOLO | Ajuste e validação isolados, protocolo e auditoria de erros | Executar com pesos compatíveis |
+| 7 · SAM | Dois experimentos, descritores e máscaras humanas | Finalizar revisões e avaliar concordância |
+| 8 · Temporal | PTS, cortes, lacunas, séries e vídeo | Conferir cortes, movimento da câmera e qualidade do vídeo |
+| 9 · ERA5 | Validação do recorte, direções, mapas e simulação relativa | Fornecer NetCDF oficial; associação visual exige evidência |
+| 10 · Reprodutibilidade | Configuração, Drive, manifestos, hashes e condições de reutilização | Gerar e guardar os artefatos de uma execução real |
+
+O teste positivo cobre uma tomada e seus quadros são correlacionados. A amostra negativa melhora a diversidade de fundos, com cobertura limitada de condições de captura. As conclusões do trabalho devem refletir essas limitações.

@@ -79,7 +79,7 @@ class NegativosCommonsTest(unittest.TestCase):
         self.funcoes = carregar_funcoes(
             {"baixar_arquivo_seguro", "registrar_falha", "carregar_negativo_commons", "verificar_separacao",
              "validar_dataset",
-             "url_github_negativo", "abrir_url_negativo", "segundos_retry_after"},
+             "url_github_raw", "url_github_negativo", "abrir_url_negativo", "segundos_retry_after"},
             hashlib=hashlib, Path=Path, urllib=urllib, shutil=shutil, cv2=self.decoder,
             np=Mock(uint8=8, frombuffer=lambda dados, dtype: dados),
             DIRS={"negativos_reais": self.destino.parent}, FALHAS_AQUISICAO=[],

@@ -49,13 +49,15 @@ class ProtocoloTest(unittest.TestCase):
         self.poligono = [[(2, 2), (5, 2), (5, 5), (2, 5)]]
         self.funcoes = carregar_funcoes(
             {
-                "carregar_revisoes", "salvar_revisao", "validar_poligonos", "ler_revisao",
+                "carregar_revisoes", "salvar_revisao", "validar_poligonos", "ler_revisao", "revisao_positiva",
                 "exigir_revisoes_teste", "rasterizar_revisao", "caixa_da_mascara",
-                "calcular_iou_bbox", "contabilizar_deteccoes", "avaliar_segmentacao",
+                "calcular_iou_bbox", "contabilizar_deteccoes", "avaliar_segmentacao", "atributos_sem_mascara",
                 "metricas_mascara", "gravar_rotulo_yolo", "normalizar_caixa",
                 "preparar_rotulos_ajuste", "sha256_arquivo", "verificar_imagens_yolo",
             },
-            datetime=datetime, timezone=timezone, np=np, cv2=cv2, hashlib=hashlib, json=json,
+            datetime=datetime, timezone=timezone, np=np if np is not None else Mock(nan=float("nan")),
+            cv2=cv2, hashlib=hashlib, json=json,
+            extrair_atributos_visuais=Mock(return_value={}),
         )
         self.revisoes = {
             amostra["image_id"]: {
