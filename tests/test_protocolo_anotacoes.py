@@ -50,13 +50,14 @@ class ProtocoloTest(unittest.TestCase):
         self.funcoes = carregar_funcoes(
             {
                 "carregar_revisoes", "salvar_revisao", "validar_poligonos", "ler_revisao", "revisao_positiva",
+                "arquivo_revisao", "revisoes_de_trabalho", "token_revisao", "digest",
                 "exigir_revisoes_teste", "rasterizar_revisao", "caixa_da_mascara",
                 "calcular_iou_bbox", "contabilizar_deteccoes", "avaliar_segmentacao", "atributos_sem_mascara",
                 "metricas_mascara", "gravar_rotulo_yolo", "normalizar_caixa",
                 "preparar_rotulos_ajuste", "sha256_arquivo", "verificar_imagens_yolo",
             },
             datetime=datetime, timezone=timezone, np=np if np is not None else Mock(nan=float("nan")),
-            cv2=cv2, hashlib=hashlib, json=json,
+            cv2=cv2, hashlib=hashlib, sha256=hashlib.sha256, json=json,
             extrair_atributos_visuais=Mock(return_value={}),
         )
         self.revisoes = {
@@ -96,6 +97,7 @@ class ProtocoloTest(unittest.TestCase):
             protocolo = Path(pasta) / "protocolo_teste_yolo.json"
             self.funcoes.update(
                 CAMINHO_REVISOES=caminho, PROTOCOLO_TESTE=protocolo,
+                BASE_DIR=caminho.parent, MODO="NOVO_EXPERIMENTO", ID_EXECUCAO="fixture",
                 amostras_por_id={amostra["image_id"]: amostra for amostra in self.amostras},
                 rasterizar_revisao=Mock(), atualizar_auditoria_revisoes=Mock(), print=Mock(),
             )
@@ -106,6 +108,8 @@ class ProtocoloTest(unittest.TestCase):
             revisao = self.funcoes["ler_revisao"](self.amostras[1], registro)
             self.assertEqual(revisao["revisor"], "fixture")
             self.assertEqual(revisao["poligonos"], [])
+            with self.assertRaisesRegex(RuntimeError, "Revisão mudou"):
+                salvar("negativa", "outra_aba", [], esperado=self.funcoes["token_revisao"](None))
             protocolo.write_text("{}", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, "congeladas"):
                 salvar("negativa", "outro", self.poligono)

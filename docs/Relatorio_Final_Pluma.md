@@ -2,9 +2,9 @@
 
 **UNIFESP, Modelagem Computacional · Profa. Dra. Raquel Jahara Lobosco**
 
-Matheus Oliveira de Jesus (RA 169021) e Artur de Camargo Santos (RA 170223)
+Matheus Oliveira de Jesus e Artur de Camargo Santos
 
-Este relatório documenta o protocolo do estudo de caso da Ultracargo, Santos/SP, de 2 a 10 de abril de 2015. A implementação foi revisada estaticamente. Os resultados numéricos, figuras e conclusões dependem da execução no Colab com referências humanas e dados oficiais.
+Este relatório documenta o protocolo do estudo de caso da Ultracargo, Santos/SP, de 2 a 10 de abril de 2015. Os resultados históricos são os da exportação 6ce6b27. A revisão posterior do código aguarda execução em runtime novo.
 
 ## 1. Objetivo, escopo e perguntas
 
@@ -98,19 +98,16 @@ Volumes finitos e Euler explícito usam advecção a montante de primeira ordem 
 
 K = 250 e 1.000 m²/s, emissão unitária, emissão contínua desde o início da janela e limiar de 1% do pico comum são **hipóteses experimentais**, não dados fornecidos pela professora. Os mapas e a animação comparam cenários na mesma escala. A análise geográfica reporta setores orientados em torno da fonte, áreas e limites lat/lon potencialmente alcançados. Esses setores não são polígonos de municípios. Não há medições independentes de concentração, taxa real de emissão, dinâmica vertical ou caracterização de exposição. A reanálise em 10 m e a grade de 0,25° suavizam brisa, relevo e circulação local.
 
-## 7. Situação frente ao guia
+## 7. Resultados e interpretação
 
-| Item | Implementação | Pendência de evidência |
-|---|---|---|
-| 1 · Objetivo e escopo | Definição visual e estudo de caso | Conferir exemplos ambíguos na revisão |
-| 2 · Perguntas | Cinco perguntas ligadas a experimentos e arquivos | Interpretar resultados do Colab |
-| 3 · Dados e metadados | Originais, hashes, procedência e lacunas explícitas | Parcial no item 3.1, pela ausência deliberada de vídeo próprio; horários da Ultracargo sem confirmação |
-| 4 · Divisão | Partições por origem, sequência e evento, com verificação de conteúdo e classes | Conferir o inventário efetivamente adquirido |
-| 5 · Pré-processamento e SR | Transformações, quatro métodos, dois regimes e métricas condicionadas à referência | Executar com checkpoints e máscaras congelados |
-| 6 · YOLO | Ajuste e validação isolados, protocolo e auditoria de erros | Executar com pesos compatíveis |
-| 7 · SAM | Dois experimentos, descritores e máscaras humanas | Finalizar revisões e avaliar concordância |
-| 8 · Temporal | PTS, cortes, lacunas, séries e vídeo | Conferir cortes, movimento da câmera e qualidade do vídeo |
-| 9 · ERA5 | Validação do recorte, direções, mapas e simulação relativa | Fornecer NetCDF oficial; associação visual exige evidência |
-| 10 · Reprodutibilidade | Configuração, Drive, manifestos, hashes e condições de reutilização | Gerar e guardar os artefatos de uma execução real |
+O detector alcançou precisão 0,139 e recall 0,833 no ponto operacional. As 31 caixas falsas e as máscaras em 4/4 controles negativos comprometem a rejeição de confundidores. Nos seis positivos de uma tomada, A alcançou IoU/Dice de 0,871/0,928. Com a caixa derivada da referência, B chegou a 0,900/0,947. Cinco positivos foram aprovados sobre proposta visível. A validação do checkpoint usou rótulos ainda sem revisão registrada.
 
-O teste positivo cobre uma tomada e seus quadros são correlacionados. A amostra negativa melhora a diversidade de fundos, com cobertura limitada de condições de captura. As conclusões do trabalho devem refletir essas limitações.
+No experimento de resolução disponível, a IoU média em positivos caiu de 0,871 no original para 0,836 na bicúbica, 0,837 em Lanczos e 0,835 na ESPCN. O custo mediano passou de 474 ms para 1.421, 1.605 e 1.480 ms, respectivamente. A fidelidade fotométrica só é avaliada no ensaio sintético alinhado. Comparações devem permanecer pareadas por imagem e regime.
+
+A fotografia passou de 33,81% para 70,71% de área marcada, com recuperação parcial da coluna e inclusão extensa de fundo. O ajuste óptico na coluna 203 chegou a σ ≈ 341 px, no limite do ajuste. Sua largura é inconclusiva. A série de 274 quadros contém saltos dentro da tomada e alcança 9.101 px/s. As causas possíveis incluem mudança de máscara ou câmera.
+
+As 216 amostras horárias de vento descrevem o período de 2 a 10 de abril em UTC. O modelo mantém o último campo até 11 de abril às 00 UTC. Foram emitidas 777.600 unidades relativas e permaneceram no domínio 64.200,95 e 62.741,70 para os dois valores crescentes de K. O fechamento numérico não determina correspondência observacional nem exposição humana.
+
+## 8. Evidências pendentes
+
+A generalização exige novos eventos, controles difíceis e referências cegas. A aceitação da retomada requer os nove arquivos íntegros e as dez revisões da baseline em runtime limpo. O vídeo próprio e a conferência da rubrica original permanecem pendentes. A fusão seletiva, os alertas temporais e a seleção em validação são implementações experimentais. [Catálogo de evidências](../outputs/README.md) · [Protocolo de execução](Execucao_Colab.md)
