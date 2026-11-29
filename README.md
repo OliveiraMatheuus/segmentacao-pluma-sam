@@ -18,7 +18,6 @@ segmentacao-pluma-sam/
 │   ├── raw/                                    # Entradas originais preservadas
 │   │   ├── Santos_Abril_2015_Ultracargo.png    # Fotografia documental aérea (Incêndio Ultracargo 2015)
 │   │   ├── video_pluma.mp4                     # Vídeo de teste (Tomada 1 contínua isolada em test)
-│   │   ├── era5_santos_2015-04-02_10.nc        # NetCDF oficial Copernicus ERA5 (gerado/lido automaticamente)
 │   │   └── videos_treino/                      # 6 vídeos públicos reais de plumas (treino e validação)
 │   └── outputs/                                # Vídeo renderizado pelo pipeline YOLOv8 + SAM
 ├── notebooks/
@@ -35,4 +34,22 @@ segmentacao-pluma-sam/
 
 1. Abra `notebooks/Projeto_Final_Deteccao_Analise_Pluma.ipynb` no **Google Colab** e selecione `Ambiente de execução -> Alterar o tipo de ambiente de execução -> GPU T4`.
 2. *(Opcional — Download direto via CDS API)*: Caso queira baixar o arquivo `era5_santos_2015-04-02_10.nc` diretamente do Copernicus Climate Data Store durante a execução, envie seu arquivo local `api copernicus.txt` para `/content/` no Colab (nunca versionado no Git, protegido por `.gitignore`). Caso não envie, o notebook utiliza automaticamente o NetCDF local/repositório ou o *fallback* da API histórica ERA5 (`216h UTC`).
-3. Clique em **`Ambiente de execução -> Executar tudo`**. Todos os gráficos, CSVs, pesos (`best.pt`, `espcn_x4_pluma.pth`) e o manifesto `experimento_reprodutibilidade_v2.json` serão gerados em `./projeto_pluma_artefatos/`.
+3. Execute até a célula 7 e siga o fluxo de revisão abaixo. O ajuste do detector exige ativação explícita na célula 11.
+
+## Dados públicos e validação
+
+O grupo usa exclusivamente mídias públicas da internet. O teste positivo usa uma tomada de uma reportagem sobre a Ultracargo. A exigência do item 3.1 do guia de validar o modelo com vídeo gravado pelo próprio grupo ficou parcialmente atendida.
+
+Para preparar e auditar os dados sem treinar, execute o notebook até a célula 7. Confira `metadados_geotemporais_utc.csv`, `origens_dataset.csv` e `falhas_aquisicao.csv` em `projeto_pluma_artefatos/outputs/`. O notebook interrompe a preparação se encontrar vazamento, se faltar alguma classe em uma partição ou se a tomada de teste estiver incompleta.
+
+As partições são definidas pela origem do material. As duas vistas do incêndio de Moscou ficam no treino. A reportagem da Ultracargo fica no teste e a fotografia do mesmo evento é usada apenas como referência visual. Falhas de aquisição são registradas sem reaproveitamento de imagens de outras partições. O [relatório técnico](docs/Relatorio_Final_Pluma.md) detalha as datas, as fontes e as lacunas do catálogo.
+
+## Revisão manual e avaliação
+
+1. Execute até a célula 7. Consulte a lista de IDs de teste e o arquivo `projeto_pluma_artefatos/outputs/auditoria_anotacoes.csv`. Revise todas as imagens do teste, inclusive a negativa, antes de consultar predições. As revisões de treino e validação são opcionais.
+2. Em uma célula auxiliar, chame `visualizar_anotacao(image_id)` com o ID da imagem. Para ver a imagem sem a sugestão automática, use `visualizar_anotacao(image_id, mostrar_proposta=False)`. O eixo x cresce para a direita e o eixo y para baixo.
+3. Trace o contorno da fumaça visível com polígonos simples. Cada polígono é uma lista de pelo menos três pares inteiros `(x, y)`. Para partes desconectadas, use polígonos separados. Inspecione o resultado com `visualizar_anotacao(image_id, poligonos)`. Depois de conferir, chame `salvar_revisao(image_id, "nome do revisor", poligonos)`. Passe `[]` somente após confirmar que a imagem não contém pluma.
+4. Guarde o arquivo `projeto_pluma_artefatos/anotacoes_revisadas.json`. Em uma nova sessão, restaure-o no mesmo caminho. O notebook confere partição, identidade dos pixels e registro da revisão. Guarde também `protocolo_teste_yolo.json`, `weights/yolo_protocolo_ajuste.json` e o checkpoint indicado no protocolo para repetir uma avaliação após a abertura do teste.
+5. Defina os parâmetros usando treino e validação. Quando for ajustar o detector, ative `TREINAR_YOLO` na célula 11. Para apenas recarregar o checkpoint registrado, deixe `False`. Execute as células 13 e 15 só após concluir a revisão. A célula 9 fica disponível para a comparação opcional de super-resolução. Após a primeira abertura do teste, guarde o protocolo. Uma nova rodada de ajuste requer outro teste independente.
+
+A célula 13 exporta `metricas_detector_yolov8.csv` e `deteccoes_yolo_teste_revisado.csv`. A célula 15 exporta `sam_teste_revisado_por_imagem.csv` e `sam_teste_revisado_resumo.csv`. Os resultados são produzidos apenas após revisão e execução dos modelos. Os testes leves do repositório podem ser executados com `python -m unittest discover -s tests`.
