@@ -1,0 +1,95 @@
+{
+  "status": "automatica_yolo_sam_multicaixa",
+  "caixas": [
+    [
+      0,
+      2,
+      579,
+      340
+    ],
+    [
+      0,
+      0,
+      579,
+      340
+    ],
+    [
+      147,
+      29,
+      538,
+      341
+    ],
+    [
+      100,
+      0,
+      579,
+      340
+    ],
+    [
+      3,
+      3,
+      331,
+      286
+    ],
+    [
+      0,
+      0,
+      370,
+      315
+    ],
+    [
+      348,
+      1,
+      579,
+      341
+    ],
+    [
+      321,
+      0,
+      579,
+      340
+    ],
+    [
+      0,
+      0,
+      579,
+      231
+    ],
+    [
+      0,
+      108,
+      579,
+      340
+    ]
+  ],
+  "confianca_yolo": 0.535,
+  "numero_deteccoes_yolo": 4,
+  "scores_sam": [
+    0.9450125098228455,
+    0.9536263942718506,
+    0.8176316022872925,
+    0.9369339346885681,
+    0.9725415706634521,
+    0.9434465169906616,
+    0.895882248878479,
+    0.9465631246566772,
+    0.9740580916404724,
+    0.9095147848129272
+  ],
+  "classificacao_metodo": "segmentação inteiramente automática",
+  "pontos_manuais": false,
+  "metricas_foto": null,
+  "motivo_sem_metricas": "não existe referência humana independente para esta fotografia",
+  "original_exportado": false,
+  "configuracao": {
+    "expansao_xyxy_fracao_caixa": [
+      0.12,
+      0.25,
+      0.12,
+      0.1
+    ],
+    "max_deteccoes_complementares": 3,
+    "conf_yolo": 0.25,
+    "origem_parametros": "defaults conservadores; qualquer ajuste usa somente validação"
+  }
+}

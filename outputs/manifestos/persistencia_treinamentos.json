@@ -1,0 +1,65 @@
+[
+  {
+    "arquivo": "weights/espcn_x4_pluma.json",
+    "bytes": 4176,
+    "sha256": "cfab12149521ff1d27c6da4da8e0522d36f8f51615e6207749c68009ca4f0c1c",
+    "armazenamento": "Google Drive",
+    "incluido_no_zip_github": false
+  },
+  {
+    "arquivo": "weights/espcn_x4_pluma.pth",
+    "bytes": 102249,
+    "sha256": "bbad1d7d1903db5a7e866ac279521ee5135ad628a1c234c2224bade1d39c03a0",
+    "armazenamento": "Google Drive",
+    "incluido_no_zip_github": false
+  },
+  {
+    "arquivo": "weights/yolov8n.pt",
+    "bytes": 6549796,
+    "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "armazenamento": "Google Drive",
+    "incluido_no_zip_github": false
+  },
+  {
+    "arquivo": "weights/yolo_protocolo_ajuste.json",
+    "bytes": 19964,
+    "sha256": "95a390bf5cbc7f312b43ff6f859362d692c4cc7145b7d42ac4c02535457828c4",
+    "armazenamento": "Google Drive",
+    "incluido_no_zip_github": false
+  },
+  {
+    "arquivo": "weights/sam_vit_b_01ec64.pth",
+    "bytes": 375042383,
+    "sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "armazenamento": "Google Drive",
+    "incluido_no_zip_github": false
+  },
+  {
+    "arquivo": "weights/yolo_pluma_etapa2/weights/last.pt",
+    "bytes": 6490986,
+    "sha256": "9dda9dcc334d588955e95e58ed9a659d6dabed0ec502b90f5a34cbfefc26f292",
+    "armazenamento": "Google Drive",
+    "incluido_no_zip_github": false
+  },
+  {
+    "arquivo": "weights/yolo_pluma_etapa2/weights/best.pt",
+    "bytes": 6490986,
+    "sha256": "889c6bfd6045e55a76897dfee22f35b92e871194a4c0b58abbfd763e3c1a420b",
+    "armazenamento": "Google Drive",
+    "incluido_no_zip_github": false
+  },
+  {
+    "arquivo": "protocolo_teste_yolo.json",
+    "bytes": 39595,
+    "sha256": "5dbf25096eb5705d9536b87579d3507b576ac833d4787239b87bbe1959cb2624",
+    "armazenamento": "Google Drive",
+    "incluido_no_zip_github": false
+  },
+  {
+    "arquivo": "anotacoes_revisadas.json",
+    "bytes": 33657,
+    "sha256": "1fdd34af82d381b76dc0f81dc41f781edd600b9f72c403c6891e884e244bb297",
+    "armazenamento": "Google Drive",
+    "incluido_no_zip_github": false
+  }
+]

@@ -1,0 +1,2162 @@
+{
+  "experimento_id": "EXP-PLUMA-ULTRACARGO-v3.0",
+  "github": {
+    "repositorio": "OliveiraMatheuus/segmentacao-pluma-sam",
+    "referencia": "revisao/metodologia-pluma"
+  },
+  "armazenamento": "Google Drive",
+  "cuda": "13.0",
+  "gpu": "Tesla T4",
+  "data_execucao_utc": "2026-11-29T12:46:55Z",
+  "seed_global": 42,
+  "dispositivo": "cuda",
+  "fonte_estudo_caso": {
+    "local": "Terminal Químico Ultracargo, Alemoa — Porto de Santos/SP",
+    "latitude": -23.93,
+    "longitude": -46.37,
+    "incerteza_loc_m": "desconhecido",
+    "fuso_regional": "America/Sao_Paulo (UTC-3 no período do estudo)"
+  },
+  "versoes_bibliotecas": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "ultralytics_yolo": "8.4.220",
+    "opencv": "4.14.0",
+    "segment_anything": "1.0",
+    "segment_anything_procedencia": {
+      "commit_id": "dca509fe793f601edb92606367a655c15ac00fdf",
+      "vcs": "git"
+    },
+    "netCDF4": "1.7.5.1.post1",
+    "xarray": "2025.12.0",
+    "numpy": "2.4.6",
+    "cudnn": 92800,
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.0",
+    "pandas": "2.2.3"
+  },
+  "modelos": {
+    "detector_yolo": "yolov8n.pt (pesos validados best.pt)",
+    "segmentador_sam": "sam_vit_b_01ec64.pth",
+    "super_resolucao": "CNN Sub-Pixel ESPCN_x4 (PyTorch) vs. Lanczos-4 vs. Bicúbica"
+  },
+  "yolo_treinamento": {
+    "ajuste": {
+      "hiperparametros": {
+        "modelo_base": "yolov8n.pt",
+        "imgsz": 640,
+        "epochs": 30,
+        "batch": 8,
+        "seed": 42,
+        "augmentations_plausiveis": {
+          "hsv_h": 0.01,
+          "hsv_s": 0.3,
+          "hsv_v": 0.25,
+          "translate": 0.08,
+          "scale": 0.2,
+          "fliplr": 0.5,
+          "flipud": 0.0
+        }
+      },
+      "parametros_teste": {
+        "conf_operacional": 0.25,
+        "iou_nms": 0.45,
+        "iou_associacao": 0.5,
+        "conf_ap": 0.001
+      },
+      "ultralytics": "8.4.220",
+      "dados_ajuste": [
+        {
+          "id": "SEQ_01_REFINARIA_OLEO_A_F00",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "bfd1844b1357c03e1482b5d53ae38c76af9b2a86f47b8d815d4d89baf4accb94",
+          "sha256_rotulo": "2e7a63905b0319763dacddd1422d81ff2df1fa8639d18443cada5eb66c5b18f4"
+        },
+        {
+          "id": "SEQ_01_REFINARIA_OLEO_A_F01",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "f07f9b3c63336c0a479febb92a9d98d097552a214bd7cbd7f4ea606ca78c4116",
+          "sha256_rotulo": "22cf0cdffbf119b7ac313a4fe45b55b8c05808674f73830c2cc6b1b74bfb4ab1"
+        },
+        {
+          "id": "SEQ_01_REFINARIA_OLEO_A_F02",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "faccaf9037af6e08469d9206a076527fa69f9be3aca41be43b73b1101470772e",
+          "sha256_rotulo": "a676a5a25d09803a57adeebcc13f7f29f99b970176e2faf8d6f4a021df1a5140"
+        },
+        {
+          "id": "SEQ_01_REFINARIA_OLEO_A_F03",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "506081d4558a504a6a77e10136995a63bc9fa312999862389723911b31ec77a7",
+          "sha256_rotulo": "f5b1e0a92fb06dfa2843a939f93a621e87692edc9f16c7387305f9ca5e0f155f"
+        },
+        {
+          "id": "SEQ_01_REFINARIA_OLEO_A_F04",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "4addd20c993c98ada939d870a955162c81efcde97821b52247da91c8d661ea25",
+          "sha256_rotulo": "a676a5a25d09803a57adeebcc13f7f29f99b970176e2faf8d6f4a021df1a5140"
+        },
+        {
+          "id": "SEQ_01_REFINARIA_OLEO_A_F05",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "fc1d0498263829571a49b16fa3e7cf5225ee5257fbdf2e5be8aaa97460bf0a32",
+          "sha256_rotulo": "8e1077a9588993f7331d29c6299fc0afd7678bf9a15253449d3ca3a802b9bf1f"
+        },
+        {
+          "id": "SEQ_01_REFINARIA_OLEO_A_F06",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "2bd79509f01b21b75d80ba63b77ed46ce07f0fd3ea6f6c88d303eaa70183f408",
+          "sha256_rotulo": "95afc13c1c3b15e64ff8897b2d87be6ad14c492854e00b5f7cd9ef01f0298c25"
+        },
+        {
+          "id": "SEQ_01_REFINARIA_OLEO_A_F07",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "bca67be1ace4963904d9e7f7decd2cb763da3e2b9ad9c613da58e66bda5084a1",
+          "sha256_rotulo": "9e8487933e91251ec5755a20ad875beb76de918fcda65adc516fadc2d7416d15"
+        },
+        {
+          "id": "SEQ_02_REFINARIA_OLEO_B_F00",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "3c01d012c852c517042c63602b5a5ae88807008213187d10fbe7fd78fa499f33",
+          "sha256_rotulo": "9db794f9f2c6241f14f0c2fc46b4a0da8465fb87522d65df7dfe88afe4f3f064"
+        },
+        {
+          "id": "SEQ_02_REFINARIA_OLEO_B_F01",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "e37d4c74fdc3d1ac16998f7080a2bb190d17881a476e588383a7e3a7afb37fbc",
+          "sha256_rotulo": "9db794f9f2c6241f14f0c2fc46b4a0da8465fb87522d65df7dfe88afe4f3f064"
+        },
+        {
+          "id": "SEQ_02_REFINARIA_OLEO_B_F02",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "2edf0b519ff6f5e4fe7213b9eb5b4bbdd3a7ef2b33d3e39060ed35d6070b3839",
+          "sha256_rotulo": "9db794f9f2c6241f14f0c2fc46b4a0da8465fb87522d65df7dfe88afe4f3f064"
+        },
+        {
+          "id": "SEQ_02_REFINARIA_OLEO_B_F03",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "4e4880637ff44110c64ee9048850c5415c6d80ab30b6eeb74ffe925de536d032",
+          "sha256_rotulo": "9db794f9f2c6241f14f0c2fc46b4a0da8465fb87522d65df7dfe88afe4f3f064"
+        },
+        {
+          "id": "SEQ_02_REFINARIA_OLEO_B_F04",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "16e1e2429c277cfa7fd63d347b3f2c515113bbed42fd997e354799ca504cb7e6",
+          "sha256_rotulo": "9db794f9f2c6241f14f0c2fc46b4a0da8465fb87522d65df7dfe88afe4f3f064"
+        },
+        {
+          "id": "SEQ_02_REFINARIA_OLEO_B_F05",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "ab0132cb8d21e6e7ca2ad58938961b6300268884e9dcf0fa79d7f27697b2a709",
+          "sha256_rotulo": "f16315d8e90c23e54728d2c534814d747e58b3bf9b8a871d363c236cba0f9b61"
+        },
+        {
+          "id": "SEQ_02_REFINARIA_OLEO_B_F06",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "70342940ed310a1366cec1a201fd5d1c45650a6914c8fd291c651ae5908ccf78",
+          "sha256_rotulo": "ccea8b22b1ad967bfe727e12b025c8e2ce7e5eba5c703a9fda707fb17e13928e"
+        },
+        {
+          "id": "SEQ_02_REFINARIA_OLEO_B_F07",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "5b381d92d1b826ba6c1f135da7b0c2090413e94152c87232ae005687f21ce9cf",
+          "sha256_rotulo": "9db794f9f2c6241f14f0c2fc46b4a0da8465fb87522d65df7dfe88afe4f3f064"
+        },
+        {
+          "id": "SEQ_03_INCENDIO_URBANO_F00",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "f50ee399feed586a0965883c41db760ca16347d1a5693ad3b6c2d9cae481319a",
+          "sha256_rotulo": "9672eec3935a928c6370f67c1978dbd66a825024e800dfffa1fb7bc1c380e97e"
+        },
+        {
+          "id": "SEQ_03_INCENDIO_URBANO_F01",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "2b57cf32130e65d66a18a66358500ece70bc13763eb48e15cef07e5f54e0944f",
+          "sha256_rotulo": "9672eec3935a928c6370f67c1978dbd66a825024e800dfffa1fb7bc1c380e97e"
+        },
+        {
+          "id": "SEQ_03_INCENDIO_URBANO_F02",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "6b8e48d4e499b5ef178f2446e0b1ad9264590ab22c33951d2e8acb80f63bd42c",
+          "sha256_rotulo": "9672eec3935a928c6370f67c1978dbd66a825024e800dfffa1fb7bc1c380e97e"
+        },
+        {
+          "id": "SEQ_03_INCENDIO_URBANO_F03",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "f24fd24f41e904f25152815abd200a5ef2cafddfb67484307d75afaf574cfd98",
+          "sha256_rotulo": "9672eec3935a928c6370f67c1978dbd66a825024e800dfffa1fb7bc1c380e97e"
+        },
+        {
+          "id": "SEQ_03_INCENDIO_URBANO_F04",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "2cc23ae72b79525440f3ade0470742c4144fd02696f41490f4648bdc9d98f266",
+          "sha256_rotulo": "9672eec3935a928c6370f67c1978dbd66a825024e800dfffa1fb7bc1c380e97e"
+        },
+        {
+          "id": "SEQ_03_INCENDIO_URBANO_F05",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "6bf2208299ff01ab0bfc288a616e1db21fbfa708da46f0c6bac50dd90aaccc27",
+          "sha256_rotulo": "9672eec3935a928c6370f67c1978dbd66a825024e800dfffa1fb7bc1c380e97e"
+        },
+        {
+          "id": "SEQ_03_INCENDIO_URBANO_F06",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "ff04233d6f4ef905630d37540ab08bbbd4914fc76c1e0b414baeaac10fe4ff0c",
+          "sha256_rotulo": "9672eec3935a928c6370f67c1978dbd66a825024e800dfffa1fb7bc1c380e97e"
+        },
+        {
+          "id": "SEQ_03_INCENDIO_URBANO_F07",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "06d255a9e40b1ab7715217f7ed455cbe8976c1e338625a1d41481b79136fb7bb",
+          "sha256_rotulo": "9672eec3935a928c6370f67c1978dbd66a825024e800dfffa1fb7bc1c380e97e"
+        },
+        {
+          "id": "SEQ_04_PLUMA_HOWE_RIDGE_F00",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "3e65d2ab0a8880133819c5826358af3de91e8c3d9c1865d0e697e714945d475e",
+          "sha256_rotulo": "dd760221f6b3adef358157e9005d3d46cac04ef854a9c55eafcab62162c46cfb"
+        },
+        {
+          "id": "SEQ_04_PLUMA_HOWE_RIDGE_F01",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "889453930a8654b4faede9ba66bcc8d5604170c6cb3b20e960f32cc82e1bd2e1",
+          "sha256_rotulo": "b1cae02eac6a14be4d781abc039037aad227352ef8790dcba0d89c183354470c"
+        },
+        {
+          "id": "SEQ_04_PLUMA_HOWE_RIDGE_F02",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "599cbb83131633b9a71db69b49bc4fe1743d0e46fcedfe656d106331426e10f0",
+          "sha256_rotulo": "84aef423a5115e5b4b2b8d05dada92ba566e9feebe88177725a8823820989ba9"
+        },
+        {
+          "id": "SEQ_04_PLUMA_HOWE_RIDGE_F03",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "0d5ce440d982dbb89c37cbc213d9ae3ddb025c7c34e8bacaa8256fb368ae1d05",
+          "sha256_rotulo": "e8ff270a1fc08e7a689e3ccb49603c98e60ff265940032c85322a190bf1cafd7"
+        },
+        {
+          "id": "SEQ_04_PLUMA_HOWE_RIDGE_F04",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "8c64096c2999cf50cd3d7b22ae8796c1fd7bfd51f7393e9ea889d793c8043fc8",
+          "sha256_rotulo": "ec3e635c02d1816b01b6f3f111577cb0f9baf6933f90c535d3540102c2f46bc3"
+        },
+        {
+          "id": "SEQ_04_PLUMA_HOWE_RIDGE_F05",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "4a1115bdabdc2b4d0cfeac8a8f3d8ab01f6b3cbd72e3c06dcf65c933f30f7e54",
+          "sha256_rotulo": "f843e9d5896e9b2bc83ee8cd3899cd0371aaf618a21a9e322a098553ab280411"
+        },
+        {
+          "id": "SEQ_05_VAL_GARNET_FIRE_F00",
+          "split": "val",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "b780bac5256044434f711c188182bd49e341d373ae5d0eae5f43f68b074e3e32",
+          "sha256_rotulo": "f285ffa0bed2a15ffa2f0b3293db46f2a2af6d0b6fcae08ba87a275d5c4a2c9b"
+        },
+        {
+          "id": "SEQ_05_VAL_GARNET_FIRE_F01",
+          "split": "val",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "f595adb5adfbd4b09e9991576fc78d4093add9c4f9997e3729a0bb8df6964a06",
+          "sha256_rotulo": "538eecaf92a14979932f3b8b8b2a591f2eebbedd7cac997dfbb8ede39f9596d5"
+        },
+        {
+          "id": "SEQ_05_VAL_GARNET_FIRE_F02",
+          "split": "val",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "e55c5827c6b2a3cd572e4b91a526194626fd7b40354e92094fa33c4c80f1b6b1",
+          "sha256_rotulo": "ea04f202df4c025bce49c88f16d1e4c3fd39bf73b3c74e4244ad2994998bedb4"
+        },
+        {
+          "id": "SEQ_05_VAL_GARNET_FIRE_F03",
+          "split": "val",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "0875e745da498cb221ec212e180fe73bb90d3884a51196ccb888a0250dbc4cd4",
+          "sha256_rotulo": "9e28b1e7f1094b82e9be550525f96baf72bc8a9dce1230fe76e7b44e9450d7aa"
+        },
+        {
+          "id": "SEQ_05_VAL_GARNET_FIRE_F04",
+          "split": "val",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "99e5ba834dfe64bd6642f59f882cecfe19397f6d9179c1d17dfe30243afa8a36",
+          "sha256_rotulo": "51d35293558abc59c698aa4c5f6b36423816bdee0d0e75cd7f5be480ff928650"
+        },
+        {
+          "id": "SEQ_05_VAL_GARNET_FIRE_F05",
+          "split": "val",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "e9aa2af65b9029e253fc9beb38bf097db7de94031811b4250e61a8da6bd605f1",
+          "sha256_rotulo": "63e1cf5ce290c59165895612a94fcce27878d6854a5f8b5f9f4c0b31e5bdf3ee"
+        },
+        {
+          "id": "SEQ_06_VAL_CHAMINE_IND_F00",
+          "split": "val",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "21d3b5911fee2e8d502b4e2e3cb4faddd8effef09ea4a850ea6cc23c1c194032",
+          "sha256_rotulo": "39f5dfe3f2bc5da9f48bd8197e0a331af59dbac7c469dddf1ee2c7b97409e4a4"
+        },
+        {
+          "id": "SEQ_06_VAL_CHAMINE_IND_F01",
+          "split": "val",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "ff7c9dfc7af14fb0791527821e27ef9b6a00e08af96073086d8fb878724777b1",
+          "sha256_rotulo": "2483cde5c318ff1055b4992280499ed5bf57e45cd257b4a4d967e31ef6077c9f"
+        },
+        {
+          "id": "SEQ_06_VAL_CHAMINE_IND_F02",
+          "split": "val",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "8113978508dd417c35ddbbb0ee5958834aa9fb0d4cb56423b23c10bb1f295ab6",
+          "sha256_rotulo": "5f6ccb2c5b0cfdba76c6e27a470ae1d437064b644951ea2ea863f5087b67a33b"
+        },
+        {
+          "id": "SEQ_06_VAL_CHAMINE_IND_F03",
+          "split": "val",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "e088effb45fcea024510d2a22a44d5c9260e3d1f4d68e989f8c72a32a4524f02",
+          "sha256_rotulo": "327aab34681e8c778e34b2694475b56b7c07ae3a4a197897a97ee668452f36bd"
+        },
+        {
+          "id": "SEQ_06_VAL_CHAMINE_IND_F04",
+          "split": "val",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "e2d94c1651353abba924d8012ddaded7a95479b3225d95ad0743ec923f8b6e12",
+          "sha256_rotulo": "95b6f0a50ddc9aa0034299867faca8334252f81b3126e0db7b8ed78faddc066b"
+        },
+        {
+          "id": "SEQ_06_VAL_CHAMINE_IND_F05",
+          "split": "val",
+          "tipo": "pseudo_rotulo",
+          "positivo": true,
+          "origem_rotulo_inicial": "caixa_automatica",
+          "sha256_imagem": "332586f83587b4ca228d32593d223ef07296f9a46c6a1d9b30d99a6babe10c45",
+          "sha256_rotulo": "da5703ff1b2b30f9c17e7158c5cb3f89cf2ab831763c51efdffcfb974ffedbed"
+        },
+        {
+          "id": "NEG_REAL_TRAIN_01",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": false,
+          "origem_rotulo_inicial": "negativo_catalogado",
+          "sha256_imagem": "b327007bb7d1af0ef3466627aaf855b3c94e3697c81a24a307e244d8edcba4ca",
+          "sha256_rotulo": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "NEG_REAL_TRAIN_02",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": false,
+          "origem_rotulo_inicial": "negativo_catalogado",
+          "sha256_imagem": "89b6608f855c3322eb9f2f9079b2b9f4f80a830c66b14a4f3928c286e8f6e9b8",
+          "sha256_rotulo": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "NEG_REAL_TRAIN_03",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": false,
+          "origem_rotulo_inicial": "negativo_catalogado",
+          "sha256_imagem": "6ff3a27ca80bc67a41b0643d72cf710535c62e01dcbc02189240f3d8d89b2b20",
+          "sha256_rotulo": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "NEG_REAL_TRAIN_04",
+          "split": "train",
+          "tipo": "pseudo_rotulo",
+          "positivo": false,
+          "origem_rotulo_inicial": "negativo_catalogado",
+          "sha256_imagem": "187a4d220ae68de82fead4e2a003ada7d84656ca53e66b6a2dac088dad215cb1",
+          "sha256_rotulo": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "NEG_REAL_VAL_01",
+          "split": "val",
+          "tipo": "pseudo_rotulo",
+          "positivo": false,
+          "origem_rotulo_inicial": "negativo_catalogado",
+          "sha256_imagem": "27f30c5c33461c144b7782752566bb870d49e8b605032dc7e57c18f8b9a96812",
+          "sha256_rotulo": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "NEG_REAL_VAL_02",
+          "split": "val",
+          "tipo": "pseudo_rotulo",
+          "positivo": false,
+          "origem_rotulo_inicial": "negativo_catalogado",
+          "sha256_imagem": "4ba34bb59c461762279284738140a8f1ad0353d5694ade949ff70fb5312b4454",
+          "sha256_rotulo": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "NEG_REAL_VAL_03",
+          "split": "val",
+          "tipo": "pseudo_rotulo",
+          "positivo": false,
+          "origem_rotulo_inicial": "negativo_catalogado",
+          "sha256_imagem": "c472823e9cb44f270ff7eb1dbe9d9cfc2c905397f41bec60e8812ce4a21c0e90",
+          "sha256_rotulo": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "NEG_REAL_VAL_04",
+          "split": "val",
+          "tipo": "pseudo_rotulo",
+          "positivo": false,
+          "origem_rotulo_inicial": "negativo_catalogado",
+          "sha256_imagem": "8903a01e1db27d38b05da44da1922d7b2938111167bae090a4d8c9a560ec9689",
+          "sha256_rotulo": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "checkpoint": "weights/yolo_pluma_etapa2/weights/best.pt",
+    "sha256_checkpoint": "889c6bfd6045e55a76897dfee22f35b92e871194a4c0b58abbfd763e3c1a420b",
+    "sha256_pesos_yolov8n_iniciais": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+  },
+  "sam_checkpoint": {
+    "arquivo": "sam_vit_b_01ec64.pth",
+    "sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912"
+  },
+  "super_resolucao": {
+    "protocolo": "sr-pareada-v1",
+    "pesos_espcn": {
+      "ajuste": {
+        "origem": "Inicialização aleatória PyTorch e ajuste local apenas em train",
+        "arquitetura": "ESPCNx4 local v1, Y, Conv 5/3/3, Tanh, PixelShuffle",
+        "referencia_arquitetura": "https://arxiv.org/abs/1609.05158",
+        "fator": 4,
+        "seed": 42,
+        "passos": 160,
+        "patch_hr": 128,
+        "degradacao_ajuste": "OpenCV INTER_AREA",
+        "otimizador": "Adam",
+        "taxa_aprendizado": 0.0015,
+        "batch_maximo": 16,
+        "perda": "L1 + 0.25 * MSE",
+        "amostras_train": {
+          "SEQ_01_REFINARIA_OLEO_A_F00": "0a825a99c7432a0455898b6440c54f039774ed78540f07c5f1f8c2826e6a1b2e",
+          "SEQ_01_REFINARIA_OLEO_A_F01": "3979841781c8625cd545efbe2c6106278b33a621d1bc7bc5531feab2712948bc",
+          "SEQ_01_REFINARIA_OLEO_A_F02": "17c9131c83db82900a9a3c6772f6ff7d48005c3807291d422778522285d1dac6",
+          "SEQ_01_REFINARIA_OLEO_A_F03": "be380290151b27ed54a022564b1959a8bae327d5d75acf4f5c4d4541e37b3007",
+          "SEQ_01_REFINARIA_OLEO_A_F04": "66b3852449065c0bbc03df907aab76c691c9c5d21be55d67840a6ad0afcfb31f",
+          "SEQ_01_REFINARIA_OLEO_A_F05": "47791de0a8e2c93359286d3db6eb181ef533a86c13ae214facc463f590ad9f75",
+          "SEQ_01_REFINARIA_OLEO_A_F06": "6cc8e2571f407c8b92d72773403a7b574512fc21b47ca1d46d1117dad14b03df",
+          "SEQ_01_REFINARIA_OLEO_A_F07": "8e8324dffbdb871a8859b1d8d5dc69a7dfc1c16c1f5e27630f65cbfd85a7b4be",
+          "SEQ_02_REFINARIA_OLEO_B_F00": "450dbe04a99e3ff465a67e466b837ed5d55ccea453710f0dc4e54519a742250e",
+          "SEQ_02_REFINARIA_OLEO_B_F01": "025f218b875b5b6eba96c56d43cbb2f4f10ee12e861fa02bd4d81ecd0df10ecd",
+          "SEQ_02_REFINARIA_OLEO_B_F02": "cfc146ad4d38dda566e6a062c978b5ee858bd53412fca58ca75e7d629ccc97d7",
+          "SEQ_02_REFINARIA_OLEO_B_F03": "63458039abfd9e45c2d6c41724935b565657d0e4ae3447dcf308714f74dbb6f1",
+          "SEQ_02_REFINARIA_OLEO_B_F04": "28664bdd430484bf2875e1d3575aa6c2c85aa6a5b9c724fd9c4e9f74bf3049a2",
+          "SEQ_02_REFINARIA_OLEO_B_F05": "fba77f448f412d31f8403559072714afc951c0e9a5484811529c0d71751520ff",
+          "SEQ_02_REFINARIA_OLEO_B_F06": "d50cc2944465277aa833358ed6cbb72e95df0fe6c9e847ea07bb204ee86ce892",
+          "SEQ_02_REFINARIA_OLEO_B_F07": "4f5a7a421625d61ce6408a42c917ab048093f56a455bbb0c14690c5c64174643",
+          "SEQ_03_INCENDIO_URBANO_F00": "edfe9d82fdb56c5d6eef7dfabe02a01da53a5474ffeb3ab24f2f3c711cf2abc9",
+          "SEQ_03_INCENDIO_URBANO_F01": "769d7aeebe196c2ef054caddc239846a49c387c42498d63213874fce9b3a1f88",
+          "SEQ_03_INCENDIO_URBANO_F02": "e85e8bf92959483f6284c7597b9575ec7b7acf547cb2c894345be87754584493",
+          "SEQ_03_INCENDIO_URBANO_F03": "dc174770ad7fe856fc372c9d528e24cdad4e5ae7455de98b1354920f4f4e8ca3",
+          "SEQ_03_INCENDIO_URBANO_F04": "07f5f0453544c71f02627467a854d8e41da822633949f1be022c202b3dda9aac",
+          "SEQ_03_INCENDIO_URBANO_F05": "85320fab472c9913d019b326c294cea65a10c1c9d021940ff9aa5ec97d757285",
+          "SEQ_03_INCENDIO_URBANO_F06": "ec0aceeafa60d6e67bc504af06f3d1be93971e67c1a5a6abea6dd7e4d2a1cb3a",
+          "SEQ_03_INCENDIO_URBANO_F07": "8784ab2686ab83bdd2f2ef364a2c6529aae998c2f54a4347f8379a1203647c19",
+          "SEQ_04_PLUMA_HOWE_RIDGE_F00": "fbd21457451083cff3ab8a692ce5af5f9f7d7d304bfd1bf6718f2bb46176f1e1",
+          "SEQ_04_PLUMA_HOWE_RIDGE_F01": "def453075b71f1eede1c8f625946ea3357264ff0b4b5e284a225bef56f3e689c",
+          "SEQ_04_PLUMA_HOWE_RIDGE_F02": "d34629fd5d6d369c0b4f2e72d520d30daaf5216ce3c38dbc3967700a8819565b",
+          "SEQ_04_PLUMA_HOWE_RIDGE_F03": "fcdbfd3f92ab9f304fe3e9ebf849e57d41aa9154efc527349bbba8ab65ce5bcc",
+          "SEQ_04_PLUMA_HOWE_RIDGE_F04": "d78e1ee73017b8f2e530ed05b1de1fb898fa879945f6d1a4f21759959b0f1e86",
+          "SEQ_04_PLUMA_HOWE_RIDGE_F05": "62fd962b826f6e0049f3cac83e00afcb7b8afd850722b83fbd248201785e45c2",
+          "NEG_REAL_TRAIN_01": "72e87aa401029d8b81b4b7249c30c6e32b7b85f2827bd7ef965826f6987e2e71",
+          "NEG_REAL_TRAIN_02": "9f57f1e0fce3895fe6b051688c411f7663e8f0c17194d1003c95ddbf9565e4ba",
+          "NEG_REAL_TRAIN_03": "bf47a22937caed44de83a0a83ace47bbc4f418ae1cf80926c8445e12de8ee11f",
+          "NEG_REAL_TRAIN_04": "a35c2d9752084c3d2039c768160753be4eb7375fff0187029762edbf44efcd87"
+        }
+      },
+      "sha256_pesos": "bbad1d7d1903db5a7e866ac279521ee5135ad628a1c234c2224bade1d39c03a0",
+      "torch_ajuste": "2.14.1+cu130",
+      "opencv_ajuste": "4.14.0"
+    },
+    "metodos": [
+      "Original (sem SR)",
+      "Bicúbica",
+      "Lanczos",
+      "ESPCN"
+    ],
+    "regimes": [
+      "resolucao_disponivel",
+      "degradacao_sintetica"
+    ],
+    "interpolacoes": {
+      "degradacao": "INTER_AREA",
+      "Bicúbica": "INTER_CUBIC",
+      "Lanczos": "INTER_LANCZOS4"
+    },
+    "torch": "2.14.1+cu130",
+    "opencv": "4.14.0",
+    "sha256_sam": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "aquecimento_val": "SEQ_05_VAL_GARNET_FIRE_F00",
+    "dispositivo": "cuda",
+    "hardware": "Tesla T4"
+  },
+  "segmentacao_foto_documental": {
+    "status": "automatica_yolo_sam_multicaixa",
+    "caixas": [
+      [
+        0,
+        2,
+        579,
+        340
+      ],
+      [
+        0,
+        0,
+        579,
+        340
+      ],
+      [
+        147,
+        29,
+        538,
+        341
+      ],
+      [
+        100,
+        0,
+        579,
+        340
+      ],
+      [
+        3,
+        3,
+        331,
+        286
+      ],
+      [
+        0,
+        0,
+        370,
+        315
+      ],
+      [
+        348,
+        1,
+        579,
+        341
+      ],
+      [
+        321,
+        0,
+        579,
+        340
+      ],
+      [
+        0,
+        0,
+        579,
+        231
+      ],
+      [
+        0,
+        108,
+        579,
+        340
+      ]
+    ],
+    "confianca_yolo": 0.535,
+    "numero_deteccoes_yolo": 4,
+    "scores_sam": [
+      0.9450125098228455,
+      0.9536263942718506,
+      0.8176316022872925,
+      0.9369339346885681,
+      0.9725415706634521,
+      0.9434465169906616,
+      0.895882248878479,
+      0.9465631246566772,
+      0.9740580916404724,
+      0.9095147848129272
+    ],
+    "classificacao_metodo": "segmentação inteiramente automática",
+    "pontos_manuais": false,
+    "metricas_foto": null,
+    "motivo_sem_metricas": "não existe referência humana independente para esta fotografia",
+    "original_exportado": false,
+    "configuracao": {
+      "expansao_xyxy_fracao_caixa": [
+        0.12,
+        0.25,
+        0.12,
+        0.1
+      ],
+      "max_deteccoes_complementares": 3,
+      "conf_yolo": 0.25,
+      "origem_parametros": "defaults conservadores; qualquer ajuste usa somente validação"
+    }
+  },
+  "perfil_optico_exploratorio": [
+    {
+      "coluna_px": 203,
+      "status": "ajustado",
+      "centro_px": 0.00012679119544145578,
+      "sigma_px": 340.9999999999983
+    },
+    {
+      "coluna_px": 376,
+      "status": "ajustado",
+      "centro_px": 43.49019203371408,
+      "sigma_px": 49.261748399446624
+    }
+  ],
+  "temporal": {
+    "timestamps": "ffprobe best_effort_timestamp_time relativo ao primeiro quadro",
+    "video_visualizacao": "H.264 a FPS mediano; a análise usa os timestamps originais",
+    "quadros": 274,
+    "cortes_s": [
+      5.666667,
+      7.366667
+    ],
+    "contagem_status": {
+      "detectada": 274
+    },
+    "lacuna_dt_max_s": 0.08333250000000014,
+    "limiares_corte": {
+      "correlacao": 0.68,
+      "diferenca_rgb": 42
+    }
+  },
+  "era5": {
+    "produto": "reanalysis-era5-single-levels",
+    "doi": "10.24381/cds.adbb2d47",
+    "origem": "GitHub Raw ou cache validado",
+    "arquivo": "era5_santos_2015-04-02_10.nc",
+    "sha256": "803e8e9c6503710c44e465adef746d3a235e6345d45115ac228c87ea46c320e2",
+    "area": [
+      -23.0,
+      -47.5,
+      -25.0,
+      -45.5
+    ],
+    "periodo_utc": [
+      "2015-04-02T00:00:00+00:00",
+      "2015-04-10T23:00:00+00:00"
+    ],
+    "grade": [
+      216,
+      9,
+      9
+    ],
+    "unidades": "m/s",
+    "no_fonte_lat_lon": [
+      -24.0,
+      -46.25
+    ],
+    "extracao": "vizinho mais próximo e interpolação bilinear; interpolação temporal linear quando aplicável"
+  },
+  "simulacao": {
+    "malha_centros": [
+      111,
+      101
+    ],
+    "dx_m": 2012.609892879985,
+    "dy_m": 2003.5121917939296,
+    "fonte_celula_lat_lon": [
+      -23.92792792792793,
+      -46.36138613861387
+    ],
+    "taxa_massa_rel_s": 1.0,
+    "cenarios": [
+      {
+        "K_m2_s": 250.0,
+        "dt_s": 32.142857142857146,
+        "CFL_conservador": 0.8443480932004584
+      },
+      {
+        "K_m2_s": 1000.0,
+        "dt_s": 31.304347826086957,
+        "CFL_conservador": 0.8456121194679312
+      }
+    ],
+    "limiar_fracao_pico_comum": 0.01,
+    "pico_rel_m2": 0.0007898799958638847,
+    "max_residuo_massa": 6.83940015733242e-09,
+    "contorno": "saída advectiva, entrada com concentração zero, difusão sem fluxo",
+    "vento_final": "último campo mantido durante a última hora"
+  },
+  "codigo": {
+    "git": null,
+    "sha256_funcoes_executadas": {
+      "validar_dataset": "2d3d33572470c45fb732cb20523738536005f0f5c1b74c045d68ac731c068c2a",
+      "carregar_negativo_commons": "9c66ad03d8335c1333ff9be7ac3d0eb3079226903395da682ae01b569824dc06",
+      "rasterizar_revisao": "73ca622f8d36e42bccd232f6b9849393be9607e90f0198f29229094c691a11dc",
+      "selecionar_prompt_yolo": "5e7d3261b6e2c49690e1f5b3922c53cbb815c1e22c942ed73baddc5ee04681d2",
+      "segmentar_pluma_yolo_sam": "ad0fb37c8299aa5b791db50cfc211228c6a34822a9338b605e9bc6719063a339",
+      "segmentar_foto_automatica_yolo_sam": "7a3af229cbf9539ef67cc14927ea168f14c524247f7e498ca97ff451ab80c38f",
+      "aplicar_espcn_rgb": "90e0bb1946e91a6ed5507b3d1c6e8cd239fbe94e92ac805df8a18eefe7b2f44e",
+      "avaliar_variante_sr": "e7eac94fcbb32e467dbc0df3e1fb10cbfd9e02365bd21679fbd0dbb3252f59a9",
+      "ler_timestamps_video": "1a1c1c7bf1146dd341cf1bb2fd1070c8348b451051914da7ae48707b583327ac",
+      "ler_era5": "49c9a54fdccd5eebe6aad0ccc870a03b7a468119225e84ca82bd673a88931d18",
+      "vento_no_local": "2f3c42d4fb2055d72411efb7eacba5d2db6effb0ddb639d6bb37d2fd08343e29",
+      "simular_adveccao_difusao_2d": "70157649ef0c58dd0a52af2b5656e4fcf0dff8bd242f0306e97ae1dcf6a4e332"
+    }
+  },
+  "dados": {
+    "origens": [
+      {
+        "data_captura": "desconhecido",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "desconhecido",
+        "local_captura": "desconhecido",
+        "local_observado": "Terminal Ultracargo, Alemoa, Santos/SP",
+        "latitude": -23.93,
+        "longitude": -46.37,
+        "referencia_coordenadas": "fonte aproximada do evento (proposta do estudo de caso)",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "580x341",
+        "origem_id": "ULTRACARGO_FOTO_PUBLICA",
+        "origem_grupo": "ULTRACARGO_SANTOS_2015",
+        "arquivo_origem": "Santos_Abril_2015_Ultracargo.png",
+        "url_fonte": "desconhecido",
+        "url_espelho": "https://raw.githubusercontent.com/OliveiraMatheuus/segmentacao-pluma-sam/revisao/metodologia-pluma/data/raw/Santos_Abril_2015_Ultracargo.png",
+        "url_download": "desconhecido",
+        "categoria_negativo": null,
+        "sha256_origem": "d003f12a89d1ff2882f04609fca52788b80cf66e80775da51dc2a5dfc2a72223",
+        "fonte": "Fotografia documental da Ultracargo (publicação original desconhecida)",
+        "split": "test",
+        "uso": "referência visual"
+      },
+      {
+        "data_captura": "2026-06-18",
+        "data_hora_local": "2026-06-18 13:28:16",
+        "data_hora_utc": "2026-06-18 10:28:16Z",
+        "fuso_captura": "Europe/Moscow (UTC+3, inferido pelo local)",
+        "data_publicacao": "2026-06-23 22:44Z",
+        "local_captura": "Brateyevo, Moscou",
+        "local_observado": "desconhecido",
+        "latitude": 55.641293,
+        "longitude": 37.75488,
+        "referencia_coordenadas": "câmera",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "1920x1080",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:Fire_at_the_Moscow_Oil_Refinery_on_June_18%2C_2026_(video_20260618_132816).webm",
+        "origem_grupo": "MOSCOU_REFINARIA_2026-06-18",
+        "arquivo_origem": "seq01_refinaria_pluma_oleo_a.webm",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:Fire_at_the_Moscow_Oil_Refinery_on_June_18%2C_2026_(video_20260618_132816).webm",
+        "url_espelho": "https://raw.githubusercontent.com/OliveiraMatheuus/segmentacao-pluma-sam/revisao/metodologia-pluma/data/raw/videos_treino/seq01_refinaria_pluma_oleo_a.webm",
+        "url_download": "desconhecido",
+        "categoria_negativo": null,
+        "sha256_origem": "6ce7e3efe94dcfa2fffc611c4393b3097ae1663c4354eb7c5faa4c8e80662957",
+        "fonte": "Wikimedia Commons — Incêndio em Refinaria de Hidrocarbonetos (Vista Estática A)",
+        "split": "train",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "2026-06-18",
+        "data_hora_local": "2026-06-18 13:25:01",
+        "data_hora_utc": "2026-06-18 10:25:01Z",
+        "fuso_captura": "Europe/Moscow (UTC+3, inferido pelo local)",
+        "data_publicacao": "2026-06-22 22:39Z",
+        "local_captura": "Brateyevo, Moscou",
+        "local_observado": "desconhecido",
+        "latitude": 55.640681,
+        "longitude": 37.756019,
+        "referencia_coordenadas": "câmera",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "1920x1080",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:Fire_at_the_Moscow_Oil_Refinery_on_June_18%2C_2026_(video_20260618_132501).webm",
+        "origem_grupo": "MOSCOU_REFINARIA_2026-06-18",
+        "arquivo_origem": "seq02_refinaria_pluma_oleo_b.webm",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:Fire_at_the_Moscow_Oil_Refinery_on_June_18%2C_2026_(video_20260618_132501).webm",
+        "url_espelho": "https://raw.githubusercontent.com/OliveiraMatheuus/segmentacao-pluma-sam/revisao/metodologia-pluma/data/raw/videos_treino/seq02_refinaria_pluma_oleo_b.webm",
+        "url_download": "desconhecido",
+        "categoria_negativo": null,
+        "sha256_origem": "cca3d48cff46f96b209093fa2319add55ca1b7a7a0b392e14537b96b5ab00bcf",
+        "fonte": "Wikimedia Commons — Incêndio em Refinaria de Hidrocarbonetos (Vista Oblíqua B)",
+        "split": "train",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "2026-02-11",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "2026-02-19 06:06Z",
+        "local_captura": "Miguel de Letamendi e José de Antepara, Guayaquil",
+        "local_observado": "desconhecido",
+        "latitude": "desconhecido",
+        "longitude": "desconhecido",
+        "referencia_coordenadas": "desconhecido",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "478x850",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:Guayaquil_20260211_Incendio_en_Multicomercio.webm",
+        "origem_grupo": "GUAYAQUIL_MULTICOMERCIO_2026-02-11",
+        "arquivo_origem": "seq03_incendio_urbano_coluna.webm",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:Guayaquil_20260211_Incendio_en_Multicomercio.webm",
+        "url_espelho": "https://raw.githubusercontent.com/OliveiraMatheuus/segmentacao-pluma-sam/revisao/metodologia-pluma/data/raw/videos_treino/seq03_incendio_urbano_coluna.webm",
+        "url_download": "desconhecido",
+        "categoria_negativo": null,
+        "sha256_origem": "32834777c10262c05bec0e5641935ffbfb7d398cb351dd4a82956bf6301a3fd7",
+        "fonte": "Wikimedia Commons — Coluna Ascendente de Incêndio Comercial Urbano (Guayaquil)",
+        "split": "train",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "2018-08-12",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "2018-08-16",
+        "local_captura": "Glacier National Park, EUA",
+        "local_observado": "desconhecido",
+        "latitude": "desconhecido",
+        "longitude": "desconhecido",
+        "referencia_coordenadas": "desconhecido",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "1920x1080",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:Smoke_Plume_over_the_Howe_Ridge_Fire_August_12th_2018_(43360971394).webm",
+        "origem_grupo": "HOWE_RIDGE_2018",
+        "arquivo_origem": "seq04_pluma_florestal_howe_ridge.webm",
+        "url_fonte": "https://www.flickr.com/photos/glaciernps/43360971394/",
+        "url_espelho": "https://raw.githubusercontent.com/OliveiraMatheuus/segmentacao-pluma-sam/revisao/metodologia-pluma/data/raw/videos_treino/seq04_pluma_florestal_howe_ridge.webm",
+        "url_download": "desconhecido",
+        "categoria_negativo": null,
+        "sha256_origem": "3a1fcf2eab86d3935b540c874290a99247e92979dd0722b60a37551e17d36625",
+        "fonte": "Wikimedia Commons — Pluma Convectiva Florestal (Howe Ridge, Glacier NP, EUA)",
+        "split": "train",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "desconhecido",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "desconhecido",
+        "local_captura": "Sierra National Forest, EUA",
+        "local_observado": "desconhecido",
+        "latitude": "desconhecido",
+        "longitude": "desconhecido",
+        "referencia_coordenadas": "desconhecido",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "1920x1080",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:VIDEO_202509072025_FS_Sierra_GarnetFire_ND_01_(54772840624).webm",
+        "origem_grupo": "GARNET_FIRE",
+        "arquivo_origem": "seq05_coluna_fumaca_garnet_fire.webm",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:VIDEO_202509072025_FS_Sierra_GarnetFire_ND_01_(54772840624).webm",
+        "url_espelho": "https://raw.githubusercontent.com/OliveiraMatheuus/segmentacao-pluma-sam/revisao/metodologia-pluma/data/raw/videos_treino/seq05_coluna_fumaca_garnet_fire.webm",
+        "url_download": "desconhecido",
+        "categoria_negativo": null,
+        "sha256_origem": "4962212d125ecb72652ab51f4a30eb1b409daac98d7f5f018d2278aa8368b569",
+        "fonte": "Wikimedia Commons — Coluna de Fumaça com Advecção Lateral (Sierra National Forest)",
+        "split": "val",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "2009-12-29",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "2010-01-04 21:15Z",
+        "local_captura": "Samye Ling, Escócia",
+        "local_observado": "desconhecido",
+        "latitude": 55.2875,
+        "longitude": -3.186389,
+        "referencia_coordenadas": "câmera",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "640x480",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:Chimney_smoke_video_dec_09.ogv",
+        "origem_grupo": "SAMYE_LING_CHAMINE_2009",
+        "arquivo_origem": "seq06_pluma_chamine_industrial.ogv",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:Chimney_smoke_video_dec_09.ogv",
+        "url_espelho": "https://raw.githubusercontent.com/OliveiraMatheuus/segmentacao-pluma-sam/revisao/metodologia-pluma/data/raw/videos_treino/seq06_pluma_chamine_industrial.ogv",
+        "url_download": "desconhecido",
+        "categoria_negativo": null,
+        "sha256_origem": "c602ccd01c3d36c344930dbda49a13de83e3615f53dd71d461298cc5943dd4fb",
+        "fonte": "Wikimedia Commons — Emissão Contínua de Pluma em Chaminé Tijolada",
+        "split": "val",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "desconhecido",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "2005-12-01 10:29Z",
+        "local_captura": "desconhecido",
+        "local_observado": "desconhecido",
+        "latitude": "desconhecido",
+        "longitude": "desconhecido",
+        "referencia_coordenadas": "desconhecido",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "1225x919",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:GoldenMedows.jpg",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:GoldenMedows.jpg",
+        "arquivo_origem": "GoldenMedows.jpg",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:GoldenMedows.jpg",
+        "url_espelho": "desconhecido",
+        "url_download": "https://upload.wikimedia.org/wikipedia/commons/3/3c/GoldenMedows.jpg",
+        "categoria_negativo": "nuvens",
+        "sha256_origem": "667f566aa399802953fb6bdb4e35597ffb99976a31d5275ef0797e8bd9254072",
+        "fonte": "Cúmulos sobre um campo",
+        "split": "train",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "desconhecido",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "desconhecido",
+        "local_captura": "desconhecido",
+        "local_observado": "desconhecido",
+        "latitude": "desconhecido",
+        "longitude": "desconhecido",
+        "referencia_coordenadas": "desconhecido",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "933x1645",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:Factory_chimney.JPG",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Factory_chimney.JPG",
+        "arquivo_origem": "Factory_chimney.JPG",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:Factory_chimney.JPG",
+        "url_espelho": "desconhecido",
+        "url_download": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Factory_chimney.JPG",
+        "categoria_negativo": "chamine",
+        "sha256_origem": "a145f392ecd73c51274cb4076846d1d1b13b1de2bedae97e902687b567756c71",
+        "fonte": "Chaminé industrial",
+        "split": "train",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "desconhecido",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "desconhecido",
+        "local_captura": "desconhecido",
+        "local_observado": "desconhecido",
+        "latitude": "desconhecido",
+        "longitude": "desconhecido",
+        "referencia_coordenadas": "desconhecido",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "640x430",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:Oil_Storage_Tanks_-_geograph.org.uk_-_1594936.jpg",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Oil_Storage_Tanks_-_geograph.org.uk_-_1594936.jpg",
+        "arquivo_origem": "Oil_Storage_Tanks_-_geograph.org.uk_-_1594936.jpg",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:Oil_Storage_Tanks_-_geograph.org.uk_-_1594936.jpg",
+        "url_espelho": "desconhecido",
+        "url_download": "https://upload.wikimedia.org/wikipedia/commons/8/84/Oil_Storage_Tanks_-_geograph.org.uk_-_1594936.jpg",
+        "categoria_negativo": "tanques",
+        "sha256_origem": "600dc7f2ccb778741d85635c920e666ee19e79b8935fc1d82d32fefb426bc3f2",
+        "fonte": "Tanques de armazenamento",
+        "split": "train",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "2020-12-26",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "2021-03-13 17:39Z",
+        "local_captura": "desconhecido",
+        "local_observado": "desconhecido",
+        "latitude": "desconhecido",
+        "longitude": "desconhecido",
+        "referencia_coordenadas": "desconhecido",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "3696x2448",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:Port_cranes%2C_Container-Terminal_Bremerhaven.jpg",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Port_cranes%2C_Container-Terminal_Bremerhaven.jpg",
+        "arquivo_origem": "Port_cranes,_Container-Terminal_Bremerhaven.jpg",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:Port_cranes%2C_Container-Terminal_Bremerhaven.jpg",
+        "url_espelho": "desconhecido",
+        "url_download": "https://upload.wikimedia.org/wikipedia/commons/2/20/Port_cranes%2C_Container-Terminal_Bremerhaven.jpg",
+        "categoria_negativo": "porto",
+        "sha256_origem": "57831364e1eb33b3e7e4ec32aafd20701925f57158d19fc1b07dc4c03b69e03b",
+        "fonte": "Guindastes do terminal de Bremerhaven",
+        "split": "train",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "desconhecido",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "2007-08-01 00:09Z",
+        "local_captura": "desconhecido",
+        "local_observado": "desconhecido",
+        "latitude": "desconhecido",
+        "longitude": "desconhecido",
+        "referencia_coordenadas": "desconhecido",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "1600x1200",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:Stratocumulusfromabove.jpg",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Stratocumulusfromabove.jpg",
+        "arquivo_origem": "Stratocumulusfromabove.jpg",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:Stratocumulusfromabove.jpg",
+        "url_espelho": "desconhecido",
+        "url_download": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Stratocumulusfromabove.jpg",
+        "categoria_negativo": "nuvens",
+        "sha256_origem": "f20ad068b1d900216dd2a49e980588679d23c6d6b121eb7e0317317b8f909d79",
+        "fonte": "Estratocúmulos vistos de cima",
+        "split": "val",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "desconhecido",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "desconhecido",
+        "local_captura": "desconhecido",
+        "local_observado": "desconhecido",
+        "latitude": "desconhecido",
+        "longitude": "desconhecido",
+        "referencia_coordenadas": "desconhecido",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "1024x801",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:Former_factory_chimney_-_geograph.org.uk_-_4803688.jpg",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Former_factory_chimney_-_geograph.org.uk_-_4803688.jpg",
+        "arquivo_origem": "Former_factory_chimney_-_geograph.org.uk_-_4803688.jpg",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:Former_factory_chimney_-_geograph.org.uk_-_4803688.jpg",
+        "url_espelho": "desconhecido",
+        "url_download": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Former_factory_chimney_-_geograph.org.uk_-_4803688.jpg",
+        "categoria_negativo": "chamine",
+        "sha256_origem": "d0d200bee87a9f15af103d7296bf59e98c2649cf8e10c88dda1851cf29924b0d",
+        "fonte": "Chaminé de antiga fábrica",
+        "split": "val",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "2008-07-04",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "2011-02-21 09:38Z",
+        "local_captura": "desconhecido",
+        "local_observado": "desconhecido",
+        "latitude": "desconhecido",
+        "longitude": "desconhecido",
+        "referencia_coordenadas": "desconhecido",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "640x480",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:Oil_storage_tanks%2C_Belfast_(1)_-_geograph.org.uk_-_874502.jpg",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Oil_storage_tanks%2C_Belfast_(1)_-_geograph.org.uk_-_874502.jpg",
+        "arquivo_origem": "Oil_storage_tanks,_Belfast_(1)_-_geograph.org.uk_-_874502.jpg",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:Oil_storage_tanks%2C_Belfast_(1)_-_geograph.org.uk_-_874502.jpg",
+        "url_espelho": "desconhecido",
+        "url_download": "https://upload.wikimedia.org/wikipedia/commons/3/36/Oil_storage_tanks%2C_Belfast_(1)_-_geograph.org.uk_-_874502.jpg",
+        "categoria_negativo": "tanques",
+        "sha256_origem": "6f3f5c9567f460239b976fe9b51685c923967ccec73abf8f56a321b383fee765",
+        "fonte": "Tanques de armazenamento em Belfast",
+        "split": "val",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "2020-05-28",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "2020-05-31 11:08Z",
+        "local_captura": "desconhecido",
+        "local_observado": "desconhecido",
+        "latitude": "desconhecido",
+        "longitude": "desconhecido",
+        "referencia_coordenadas": "desconhecido",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "4992x2808",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:Container_Terminal_in_Hamburg_.jpg",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Container_Terminal_in_Hamburg_.jpg",
+        "arquivo_origem": "Container_Terminal_in_Hamburg_.jpg",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:Container_Terminal_in_Hamburg_.jpg",
+        "url_espelho": "desconhecido",
+        "url_download": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Container_Terminal_in_Hamburg_.jpg",
+        "categoria_negativo": "porto",
+        "sha256_origem": "d4fa2a860f6cced01ebccf34a7e08d31ba84293fa9fa36f349e4c777c2684c9d",
+        "fonte": "Terminal de contêineres de Hamburgo",
+        "split": "val",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "2004",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "2005-07-10 00:11Z",
+        "local_captura": "desconhecido",
+        "local_observado": "desconhecido",
+        "latitude": "desconhecido",
+        "longitude": "desconhecido",
+        "referencia_coordenadas": "desconhecido",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "800x600",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_fair_weather.jpeg",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_fair_weather.jpeg",
+        "arquivo_origem": "Cumulus_clouds_in_fair_weather.jpeg",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_fair_weather.jpeg",
+        "url_espelho": "desconhecido",
+        "url_download": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Cumulus_clouds_in_fair_weather.jpeg",
+        "categoria_negativo": "nuvens",
+        "sha256_origem": "9ff9ff1d2c522f27d5424d97c964bc1410ff46b9186ad97846d523073b33eb68",
+        "fonte": "Cúmulos em céu aberto",
+        "split": "test",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "desconhecido",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "desconhecido",
+        "local_captura": "desconhecido",
+        "local_observado": "desconhecido",
+        "latitude": "desconhecido",
+        "longitude": "desconhecido",
+        "referencia_coordenadas": "desconhecido",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "3216x4288",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:Chimney_of_former_Pulp_factory_in_Tallinn_19_May_2012.JPG",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Chimney_of_former_Pulp_factory_in_Tallinn_19_May_2012.JPG",
+        "arquivo_origem": "Chimney_of_former_Pulp_factory_in_Tallinn_19_May_2012.JPG",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:Chimney_of_former_Pulp_factory_in_Tallinn_19_May_2012.JPG",
+        "url_espelho": "desconhecido",
+        "url_download": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Chimney_of_former_Pulp_factory_in_Tallinn_19_May_2012.JPG",
+        "categoria_negativo": "chamine",
+        "sha256_origem": "3e7890a994146ff99f11c35d70ba7daae4710fd67f2ca1502ef62b4c1bcf0e95",
+        "fonte": "Chaminé de antiga fábrica de celulose em Tallinn",
+        "split": "test",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "2019-08-06",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "2020-03-25 06:43Z",
+        "local_captura": "desconhecido",
+        "local_observado": "desconhecido",
+        "latitude": "desconhecido",
+        "longitude": "desconhecido",
+        "referencia_coordenadas": "desconhecido",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "6048x4024",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:Oil-tanks_Invergordon-13_hg.jpg",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Oil-tanks_Invergordon-13_hg.jpg",
+        "arquivo_origem": "Oil-tanks_Invergordon-13_hg.jpg",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:Oil-tanks_Invergordon-13_hg.jpg",
+        "url_espelho": "desconhecido",
+        "url_download": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Oil-tanks_Invergordon-13_hg.jpg",
+        "categoria_negativo": "tanques",
+        "sha256_origem": "fddd6859a1d90700b9fec48a2245d674389746907056e645cb93441beb08b8f4",
+        "fonte": "Tanques de petróleo em Invergordon",
+        "split": "test",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "2024-11-14",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "2024-11-15 04:36Z",
+        "local_captura": "desconhecido",
+        "local_observado": "desconhecido",
+        "latitude": "desconhecido",
+        "longitude": "desconhecido",
+        "referencia_coordenadas": "desconhecido",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "3947x2825",
+        "origem_id": "https://commons.wikimedia.org/wiki/File:Container_terminal_in_Minneapolis.jpg",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Container_terminal_in_Minneapolis.jpg",
+        "arquivo_origem": "Container_terminal_in_Minneapolis.jpg",
+        "url_fonte": "https://commons.wikimedia.org/wiki/File:Container_terminal_in_Minneapolis.jpg",
+        "url_espelho": "desconhecido",
+        "url_download": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Container_terminal_in_Minneapolis.jpg",
+        "categoria_negativo": "porto",
+        "sha256_origem": "cbf01c486cc42e5bea078c7d4c77c0b80dd915444ebccf5466d6c38601374338",
+        "fonte": "Terminal de contêineres em Minneapolis",
+        "split": "test",
+        "uso": "dataset"
+      },
+      {
+        "data_captura": "desconhecido",
+        "data_hora_local": "desconhecido",
+        "data_hora_utc": "desconhecido",
+        "fuso_captura": "desconhecido",
+        "data_publicacao": "desconhecido",
+        "local_captura": "desconhecido",
+        "local_observado": "Terminal Ultracargo, Alemoa, Santos/SP",
+        "latitude": -23.93,
+        "longitude": -46.37,
+        "referencia_coordenadas": "fonte aproximada do evento (proposta do estudo de caso)",
+        "incerteza_loc_m": "desconhecido",
+        "camera": "desconhecido",
+        "resolucao_original": "1920x1080",
+        "origem_id": "ULTRACARGO_REPORTAGEM_PUBLICA",
+        "origem_grupo": "ULTRACARGO_SANTOS_2015",
+        "arquivo_origem": "video_pluma.mp4",
+        "url_fonte": "desconhecido",
+        "url_espelho": "https://raw.githubusercontent.com/OliveiraMatheuus/segmentacao-pluma-sam/revisao/metodologia-pluma/data/raw/video_pluma.mp4",
+        "url_download": "desconhecido",
+        "categoria_negativo": null,
+        "sha256_origem": "ba4e2371001f7f530b2475977890b24cd08f963b0bfbc09af9da0124e2974b50",
+        "fonte": "Reportagem sobre a Ultracargo (publicação original desconhecida)",
+        "split": "test",
+        "uso": "dataset"
+      }
+    ],
+    "distribuicao": [
+      {
+        "split": "test",
+        "origem_grupo": "ULTRACARGO_SANTOS_2015",
+        "sequencia_id": "SEQ_08_VIDEO_TESTE_TOMADA1",
+        "contem_pluma": 1,
+        "amostras": 6
+      },
+      {
+        "split": "test",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Chimney_of_former_Pulp_factory_in_Tallinn_19_May_2012.JPG",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Chimney_of_former_Pulp_factory_in_Tallinn_19_May_2012.JPG",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "test",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Container_terminal_in_Minneapolis.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Container_terminal_in_Minneapolis.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "test",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_fair_weather.jpeg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_fair_weather.jpeg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "test",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Oil-tanks_Invergordon-13_hg.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Oil-tanks_Invergordon-13_hg.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "train",
+        "origem_grupo": "GUAYAQUIL_MULTICOMERCIO_2026-02-11",
+        "sequencia_id": "SEQ_03_INCENDIO_URBANO",
+        "contem_pluma": 1,
+        "amostras": 8
+      },
+      {
+        "split": "train",
+        "origem_grupo": "HOWE_RIDGE_2018",
+        "sequencia_id": "SEQ_04_PLUMA_HOWE_RIDGE",
+        "contem_pluma": 1,
+        "amostras": 6
+      },
+      {
+        "split": "train",
+        "origem_grupo": "MOSCOU_REFINARIA_2026-06-18",
+        "sequencia_id": "SEQ_01_REFINARIA_OLEO_A",
+        "contem_pluma": 1,
+        "amostras": 8
+      },
+      {
+        "split": "train",
+        "origem_grupo": "MOSCOU_REFINARIA_2026-06-18",
+        "sequencia_id": "SEQ_02_REFINARIA_OLEO_B",
+        "contem_pluma": 1,
+        "amostras": 8
+      },
+      {
+        "split": "train",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Factory_chimney.JPG",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Factory_chimney.JPG",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "train",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:GoldenMedows.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:GoldenMedows.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "train",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Oil_Storage_Tanks_-_geograph.org.uk_-_1594936.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Oil_Storage_Tanks_-_geograph.org.uk_-_1594936.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "train",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Port_cranes%2C_Container-Terminal_Bremerhaven.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Port_cranes%2C_Container-Terminal_Bremerhaven.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "val",
+        "origem_grupo": "GARNET_FIRE",
+        "sequencia_id": "SEQ_05_VAL_GARNET_FIRE",
+        "contem_pluma": 1,
+        "amostras": 6
+      },
+      {
+        "split": "val",
+        "origem_grupo": "SAMYE_LING_CHAMINE_2009",
+        "sequencia_id": "SEQ_06_VAL_CHAMINE_IND",
+        "contem_pluma": 1,
+        "amostras": 6
+      },
+      {
+        "split": "val",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Container_Terminal_in_Hamburg_.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Container_Terminal_in_Hamburg_.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "val",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Former_factory_chimney_-_geograph.org.uk_-_4803688.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Former_factory_chimney_-_geograph.org.uk_-_4803688.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "val",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Oil_storage_tanks%2C_Belfast_(1)_-_geograph.org.uk_-_874502.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Oil_storage_tanks%2C_Belfast_(1)_-_geograph.org.uk_-_874502.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "val",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Stratocumulusfromabove.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Stratocumulusfromabove.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      }
+    ],
+    "total_amostras": 60,
+    "falhas_aquisicao": [],
+    "sha256_catalogo_execucao": "555e0479c48909abe3d4ca517f63026a1d56c5ab1ae4967e1f74587473d0b086",
+    "sha256_revisoes": "1fdd34af82d381b76dc0f81dc41f781edd600b9f72c403c6891e884e244bb297",
+    "sha256_protocolo_teste": "5dbf25096eb5705d9536b87579d3507b576ac833d4787239b87bbe1959cb2624",
+    "revisoes_teste": {
+      "NEG_REAL_TEST_01": {
+        "revisor": "matheus",
+        "revisada_em_utc": "2026-11-29T12:41:13.027606+00:00",
+        "sha256_imagem": "37f3f9fc7e45f3c04230ac814b7c43e3fab505ddfb47fe4023e4532601dea9a0"
+      },
+      "NEG_REAL_TEST_02": {
+        "revisor": "matheus",
+        "revisada_em_utc": "2026-11-29T12:41:16.006788+00:00",
+        "sha256_imagem": "154bd92b99182b92a53b9650e6d7d73a9a3ac172e4c513b573a7c0e0435e443e"
+      },
+      "NEG_REAL_TEST_03": {
+        "revisor": "matheus",
+        "revisada_em_utc": "2026-11-29T12:41:19.322219+00:00",
+        "sha256_imagem": "852bf1ef0fa2894ceb8f76ad2342b7cffb12142d1a3b8c97885ecd357c1ba3be"
+      },
+      "NEG_REAL_TEST_04": {
+        "revisor": "matheus",
+        "revisada_em_utc": "2026-11-29T12:41:22.446884+00:00",
+        "sha256_imagem": "7445f4fad8a536acb0247fb58b8745da4ace775c5af49a65004f7677b8d63908"
+      },
+      "FRAME_TESTE_T00": {
+        "revisor": "matheus",
+        "revisada_em_utc": "2026-11-29T12:41:27.773510+00:00",
+        "sha256_imagem": "8ab70d1f7df62891b450db6f68a1a8ddbbbd99e8fb2ca798c5f12802c5f31c91"
+      },
+      "FRAME_TESTE_T01": {
+        "revisor": "matheus",
+        "revisada_em_utc": "2026-11-29T12:41:32.574896+00:00",
+        "sha256_imagem": "666fba60ecb718f8f0d268fed8b5a417b7ef93a5c95a06b85c2cb47021dfef9a"
+      },
+      "FRAME_TESTE_T02": {
+        "revisor": "matheus",
+        "revisada_em_utc": "2026-11-29T12:43:39.370482+00:00",
+        "sha256_imagem": "74de13bc9629240585b30a1dc5e42674a678b996b5e3ae2dec6a6d6edde6c714"
+      },
+      "FRAME_TESTE_T03": {
+        "revisor": "matheus",
+        "revisada_em_utc": "2026-11-29T12:42:36.329227+00:00",
+        "sha256_imagem": "8a8fbc8d76b1d770c84e83338ccb07f2090a060c73695286314b59c85b5adf0d"
+      },
+      "FRAME_TESTE_T04": {
+        "revisor": "matheus",
+        "revisada_em_utc": "2026-11-29T12:42:45.212315+00:00",
+        "sha256_imagem": "7937287db546872d6e65bc3de28b41d6134e9089f187372d019331649f56466b"
+      },
+      "FRAME_TESTE_T05": {
+        "revisor": "matheus",
+        "revisada_em_utc": "2026-11-29T12:43:20.059983+00:00",
+        "sha256_imagem": "819e4a9d15692c75489f8e58adfdcdf587992fa44a463221597e1f37a1367eb4"
+      }
+    },
+    "guia_3_1": "parcial: somente mídia pública, sem vídeo próprio"
+  },
+  "resultados": {
+    "yolo": [
+      {
+        "Particao": "test_revisado",
+        "TP": 5,
+        "FP": 31,
+        "FN": 1,
+        "TN_imagens": 0,
+        "Precision_operacional": 0.1388888889,
+        "Recall_operacional": 0.8333333333,
+        "Precision_Ultralytics": 0.2499142186,
+        "Recall_Ultralytics": 0.6666666667,
+        "mAP50": 0.3643541742,
+        "mAP50_95": 0.0872330885,
+        "Conf_operacional": 0.25,
+        "IoU_associacao": 0.5
+      }
+    ],
+    "sam": [
+      {
+        "experimento": "A",
+        "imagens_positivas": 6,
+        "IoU_medio": 0.8708906621,
+        "Dice_medio": 0.9280243856,
+        "sem_deteccao_yolo": 0,
+        "negativos_revisados": 4.0,
+        "negativos_com_mascara": 4.0
+      },
+      {
+        "experimento": "B",
+        "imagens_positivas": 6,
+        "IoU_medio": 0.8996640943,
+        "Dice_medio": 0.9466783478,
+        "sem_deteccao_yolo": 0,
+        "negativos_revisados": 4.0,
+        "negativos_com_mascara": 0.0
+      }
+    ],
+    "sr": [
+      {
+        "regime": "resolucao_disponivel",
+        "metodo": "Original (sem SR)",
+        "imagens": 10,
+        "positivas": 6,
+        "negativas": 4,
+        "TP": 5,
+        "FP": 31,
+        "FN": 1,
+        "precisao": 0.1388888889,
+        "recall": 0.8333333333,
+        "mAP50": 0.4640814081,
+        "mAP50_95": 0.1260995385,
+        "IoU_positivos": 0.8708906621,
+        "Dice_positivos": 0.9280243856,
+        "melhor_IoU_caixa_medio": 0.6011868113,
+        "ausencias_yolo_positivos": 0,
+        "negativos_com_mascara": 4,
+        "PSNR_dB": null,
+        "SSIM": null,
+        "preparo_ms_mediana": 0.0122895,
+        "yolo_ms_mediana": 11.639104,
+        "sam_ms_mediana": 462.746865,
+        "pipeline_ms_mediana": 474.0051275
+      },
+      {
+        "regime": "resolucao_disponivel",
+        "metodo": "Bicúbica",
+        "imagens": 10,
+        "positivas": 6,
+        "negativas": 4,
+        "TP": 5,
+        "FP": 33,
+        "FN": 1,
+        "precisao": 0.1315789474,
+        "recall": 0.8333333333,
+        "mAP50": 0.4634495882,
+        "mAP50_95": 0.1257414699,
+        "IoU_positivos": 0.8363403007,
+        "Dice_positivos": 0.897895695,
+        "melhor_IoU_caixa_medio": 0.6010882886,
+        "ausencias_yolo_positivos": 0,
+        "negativos_com_mascara": 4,
+        "PSNR_dB": null,
+        "SSIM": null,
+        "preparo_ms_mediana": 11.5058185,
+        "yolo_ms_mediana": 14.8275355,
+        "sam_ms_mediana": 1393.235598,
+        "pipeline_ms_mediana": 1421.1221005
+      },
+      {
+        "regime": "resolucao_disponivel",
+        "metodo": "Lanczos",
+        "imagens": 10,
+        "positivas": 6,
+        "negativas": 4,
+        "TP": 5,
+        "FP": 33,
+        "FN": 1,
+        "precisao": 0.1315789474,
+        "recall": 0.8333333333,
+        "mAP50": 0.4740721441,
+        "mAP50_95": 0.1268461583,
+        "IoU_positivos": 0.8365295065,
+        "Dice_positivos": 0.8980009599,
+        "melhor_IoU_caixa_medio": 0.6011759135,
+        "ausencias_yolo_positivos": 0,
+        "negativos_com_mascara": 4,
+        "PSNR_dB": null,
+        "SSIM": null,
+        "preparo_ms_mediana": 145.5701115,
+        "yolo_ms_mediana": 15.787336,
+        "sam_ms_mediana": 1395.416445,
+        "pipeline_ms_mediana": 1604.970808
+      },
+      {
+        "regime": "resolucao_disponivel",
+        "metodo": "ESPCN",
+        "imagens": 10,
+        "positivas": 6,
+        "negativas": 4,
+        "TP": 5,
+        "FP": 30,
+        "FN": 1,
+        "precisao": 0.1428571429,
+        "recall": 0.8333333333,
+        "mAP50": 0.3949466375,
+        "mAP50_95": 0.1140208307,
+        "IoU_positivos": 0.8345582759,
+        "Dice_positivos": 0.8984405898,
+        "melhor_IoU_caixa_medio": 0.5987701689,
+        "ausencias_yolo_positivos": 0,
+        "negativos_com_mascara": 4,
+        "PSNR_dB": null,
+        "SSIM": null,
+        "preparo_ms_mediana": 56.021447,
+        "yolo_ms_mediana": 15.4766425,
+        "sam_ms_mediana": 1396.577849,
+        "pipeline_ms_mediana": 1480.354616
+      },
+      {
+        "regime": "degradacao_sintetica",
+        "metodo": "Original (sem SR)",
+        "imagens": 10,
+        "positivas": 6,
+        "negativas": 4,
+        "TP": 5,
+        "FP": 33,
+        "FN": 1,
+        "precisao": 0.1315789474,
+        "recall": 0.8333333333,
+        "mAP50": 0.451280128,
+        "mAP50_95": 0.0965206501,
+        "IoU_positivos": 0.8651644492,
+        "Dice_positivos": 0.9269257915,
+        "melhor_IoU_caixa_medio": 0.6005687675,
+        "ausencias_yolo_positivos": 0,
+        "negativos_com_mascara": 4,
+        "PSNR_dB": null,
+        "SSIM": null,
+        "preparo_ms_mediana": 0.0172535,
+        "yolo_ms_mediana": 12.1093735,
+        "sam_ms_mediana": 479.400707,
+        "pipeline_ms_mediana": 493.7362595001
+      },
+      {
+        "regime": "degradacao_sintetica",
+        "metodo": "Bicúbica",
+        "imagens": 10,
+        "positivas": 6,
+        "negativas": 4,
+        "TP": 5,
+        "FP": 34,
+        "FN": 1,
+        "precisao": 0.1282051282,
+        "recall": 0.8333333333,
+        "mAP50": 0.4128162816,
+        "mAP50_95": 0.0968117902,
+        "IoU_positivos": 0.8314605639,
+        "Dice_positivos": 0.8970316562,
+        "melhor_IoU_caixa_medio": 0.5995386959,
+        "ausencias_yolo_positivos": 0,
+        "negativos_com_mascara": 4,
+        "PSNR_dB": 37.0426951887,
+        "SSIM": 0.9181556883,
+        "preparo_ms_mediana": 1.201578,
+        "yolo_ms_mediana": 12.355032,
+        "sam_ms_mediana": 501.8918655,
+        "pipeline_ms_mediana": 515.6003615
+      },
+      {
+        "regime": "degradacao_sintetica",
+        "metodo": "Lanczos",
+        "imagens": 10,
+        "positivas": 6,
+        "negativas": 4,
+        "TP": 5,
+        "FP": 33,
+        "FN": 1,
+        "precisao": 0.1315789474,
+        "recall": 0.8333333333,
+        "mAP50": 0.4240452617,
+        "mAP50_95": 0.0981788874,
+        "IoU_positivos": 0.8316321438,
+        "Dice_positivos": 0.8963539542,
+        "melhor_IoU_caixa_medio": 0.5994689549,
+        "ausencias_yolo_positivos": 0,
+        "negativos_com_mascara": 4,
+        "PSNR_dB": 37.2310289265,
+        "SSIM": 0.9189389994,
+        "preparo_ms_mediana": 9.614285,
+        "yolo_ms_mediana": 11.381724,
+        "sam_ms_mediana": 494.358673,
+        "pipeline_ms_mediana": 517.4994275
+      },
+      {
+        "regime": "degradacao_sintetica",
+        "metodo": "ESPCN",
+        "imagens": 10,
+        "positivas": 6,
+        "negativas": 4,
+        "TP": 5,
+        "FP": 30,
+        "FN": 1,
+        "precisao": 0.1428571429,
+        "recall": 0.8333333333,
+        "mAP50": 0.3943894389,
+        "mAP50_95": 0.0824728901,
+        "IoU_positivos": 0.8295997586,
+        "Dice_positivos": 0.892781588,
+        "melhor_IoU_caixa_medio": 0.5974475884,
+        "ausencias_yolo_positivos": 0,
+        "negativos_com_mascara": 4,
+        "PSNR_dB": 28.6780158677,
+        "SSIM": 0.8236839792,
+        "preparo_ms_mediana": 4.753125,
+        "yolo_ms_mediana": 12.3973925,
+        "sam_ms_mediana": 499.92988,
+        "pipeline_ms_mediana": 516.5952625
+      }
+    ],
+    "atributos_foto_exploratoria": {
+      "area_aparente_px": 139853,
+      "largura_aparente_px": 580,
+      "altura_aparente_px": 340,
+      "razao_largura_altura": 1.7059,
+      "centroide_u_px": 256.24,
+      "centroide_v_px": 159.01,
+      "orientacao_principal_graus": -4.236399918182117,
+      "proporcao_imagem_pct": 70.71
+    },
+    "segmentacao_foto_documental": {
+      "status": "automatica_yolo_sam_multicaixa",
+      "caixas": [
+        [
+          0,
+          2,
+          579,
+          340
+        ],
+        [
+          0,
+          0,
+          579,
+          340
+        ],
+        [
+          147,
+          29,
+          538,
+          341
+        ],
+        [
+          100,
+          0,
+          579,
+          340
+        ],
+        [
+          3,
+          3,
+          331,
+          286
+        ],
+        [
+          0,
+          0,
+          370,
+          315
+        ],
+        [
+          348,
+          1,
+          579,
+          341
+        ],
+        [
+          321,
+          0,
+          579,
+          340
+        ],
+        [
+          0,
+          0,
+          579,
+          231
+        ],
+        [
+          0,
+          108,
+          579,
+          340
+        ]
+      ],
+      "confianca_yolo": 0.535,
+      "numero_deteccoes_yolo": 4,
+      "scores_sam": [
+        0.9450125098228455,
+        0.9536263942718506,
+        0.8176316022872925,
+        0.9369339346885681,
+        0.9725415706634521,
+        0.9434465169906616,
+        0.895882248878479,
+        0.9465631246566772,
+        0.9740580916404724,
+        0.9095147848129272
+      ],
+      "classificacao_metodo": "segmentação inteiramente automática",
+      "pontos_manuais": false,
+      "metricas_foto": null,
+      "motivo_sem_metricas": "não existe referência humana independente para esta fotografia",
+      "original_exportado": false,
+      "configuracao": {
+        "expansao_xyxy_fracao_caixa": [
+          0.12,
+          0.25,
+          0.12,
+          0.1
+        ],
+        "max_deteccoes_complementares": 3,
+        "conf_yolo": 0.25,
+        "origem_parametros": "defaults conservadores; qualquer ajuste usa somente validação"
+      }
+    },
+    "associacoes_era5": [
+      {
+        "observacao": "foto",
+        "status": "sem_evidencia_de_captura"
+      },
+      {
+        "observacao": "video",
+        "status": "sem_evidencia_de_captura"
+      }
+    ],
+    "regioes_simuladas": [
+      {
+        "difusao_m2_s": 250.0,
+        "setor_geografico": "Noroeste da fonte",
+        "area_modelada_acima_limiar_km2": 11524.2804121355,
+        "primeiro_registro_utc": "2015-04-02T01:00:00+00:00",
+        "lat_min": -23.9279279279,
+        "lat_max": -23.009009009,
+        "lon_min": -47.4900990099,
+        "lon_max": -46.3811881188
+      },
+      {
+        "difusao_m2_s": 250.0,
+        "setor_geografico": "Nordeste da fonte",
+        "area_modelada_acima_limiar_km2": 5818.5922444757,
+        "primeiro_registro_utc": "2015-04-02T01:00:00+00:00",
+        "lat_min": -23.9279279279,
+        "lat_max": -23.045045045,
+        "lon_min": -46.3613861386,
+        "lon_max": -45.5099009901
+      },
+      {
+        "difusao_m2_s": 250.0,
+        "setor_geografico": "Sudoeste da fonte",
+        "area_modelada_acima_limiar_km2": 13346.8747950205,
+        "primeiro_registro_utc": "2015-04-02T01:00:00+00:00",
+        "lat_min": -24.990990991,
+        "lat_max": -23.9459459459,
+        "lon_min": -47.4900990099,
+        "lon_max": -46.3811881188
+      },
+      {
+        "difusao_m2_s": 250.0,
+        "setor_geografico": "Sudeste da fonte",
+        "area_modelada_acima_limiar_km2": 9443.6195679571,
+        "primeiro_registro_utc": "2015-04-02T01:00:00+00:00",
+        "lat_min": -24.990990991,
+        "lat_max": -23.9459459459,
+        "lon_min": -46.3613861386,
+        "lon_max": -45.5099009901
+      },
+      {
+        "difusao_m2_s": 1000.0,
+        "setor_geografico": "Noroeste da fonte",
+        "area_modelada_acima_limiar_km2": 11177.5036047725,
+        "primeiro_registro_utc": "2015-04-02T01:00:00+00:00",
+        "lat_min": -23.9279279279,
+        "lat_max": -23.009009009,
+        "lon_min": -47.4900990099,
+        "lon_max": -46.3811881188
+      },
+      {
+        "difusao_m2_s": 1000.0,
+        "setor_geografico": "Nordeste da fonte",
+        "area_modelada_acima_limiar_km2": 5225.8458411923,
+        "primeiro_registro_utc": "2015-04-02T01:00:00+00:00",
+        "lat_min": -23.9279279279,
+        "lat_max": -23.1171171171,
+        "lon_min": -46.3613861386,
+        "lon_max": -45.5099009901
+      },
+      {
+        "difusao_m2_s": 1000.0,
+        "setor_geografico": "Sudoeste da fonte",
+        "area_modelada_acima_limiar_km2": 13395.262256513,
+        "primeiro_registro_utc": "2015-04-02T01:00:00+00:00",
+        "lat_min": -24.990990991,
+        "lat_max": -23.9459459459,
+        "lon_min": -47.4900990099,
+        "lon_max": -46.3811881188
+      },
+      {
+        "difusao_m2_s": 1000.0,
+        "setor_geografico": "Sudeste da fonte",
+        "area_modelada_acima_limiar_km2": 8967.8095299473,
+        "primeiro_registro_utc": "2015-04-02T01:00:00+00:00",
+        "lat_min": -24.990990991,
+        "lat_max": -23.9459459459,
+        "lon_min": -46.3613861386,
+        "lon_max": -45.5099009901
+      }
+    ]
+  },
+  "artefatos": {
+    "outputs/analise_temporal.csv": {
+      "bytes": 61468,
+      "sha256": "2dd2416c2ac0e30f6615642f61d93a2a2b1c84e2ed29e08b7fa0943abb31f59e"
+    },
+    "outputs/atributos_visuais_foto_exploratoria.csv": {
+      "bytes": 216,
+      "sha256": "7f91787f213ae9e977338281534bf3563ba01bf5334794a09664fd4ca944ce6e"
+    },
+    "outputs/auditoria_anotacoes.csv": {
+      "bytes": 8396,
+      "sha256": "069bd37e326826a9a7ea3715929e853c2e5303600a4e52f1c97742b32cf1aa18"
+    },
+    "outputs/deteccoes_yolo_teste_revisado.csv": {
+      "bytes": 4986,
+      "sha256": "75c1e562a1351a7b9dc65eb9a4e63babf1c4c7ceabc7226ba335b535f839ede1"
+    },
+    "outputs/dispersao_K1000.npz": {
+      "bytes": 8612675,
+      "sha256": "d781f548cba637235eabecbd0b75d32354ebd9f92be17e2093b11a61df50b8ec"
+    },
+    "outputs/dispersao_K250.npz": {
+      "bytes": 7439865,
+      "sha256": "2f778e5d0ddc3e8e875db5c943205be409e1495edeb331351379e0817a5dcf75"
+    },
+    "outputs/dispersao_balanco_massa.csv": {
+      "bytes": 46955,
+      "sha256": "e97fced42a5ffb99467e0b867a2e44fe496d978c0adff6bb09ff1e65f7b811dc"
+    },
+    "outputs/dispersao_regioes_potenciais.csv": {
+      "bytes": 1279,
+      "sha256": "59e62e253aa33435cabadb8d350b3c2d03a03f612e0f55c03f8ce1e3fe941e37"
+    },
+    "outputs/dispersao_temporal.gif": {
+      "bytes": 584335,
+      "sha256": "b1866ed24aebdafc340a7e5ad236648b67c43e0e1c2524edda570305ed95baff"
+    },
+    "outputs/distribuicao_dataset.csv": {
+      "bytes": 65,
+      "sha256": "388eaa1b69ec9225ff29a0a5d6cec3789cb522faf99943e5a6e00adc93f16158"
+    },
+    "outputs/distribuicao_negativos.csv": {
+      "bytes": 74,
+      "sha256": "d3c54797fcfefdf741299167029ac09bcc1605dc1646f45dc22fc997b8ae33d0"
+    },
+    "outputs/distribuicao_origem_particao.csv": {
+      "bytes": 2485,
+      "sha256": "a70cc6c003ef70accc864552b40f8d368871f27563aa5dcdf7972234b980526a"
+    },
+    "outputs/era5_vento_fonte.csv": {
+      "bytes": 30605,
+      "sha256": "6993cf5973f7a07b34d8fb15d93234c4d9112d7139796ad3c76d063844f5c55a"
+    },
+    "outputs/falhas_aquisicao.csv": {
+      "bytes": 57,
+      "sha256": "bc65b2327cbffc81aeba16e39df1695d8ce60971c0293182a1b606fba459611f"
+    },
+    "outputs/figures/dispersao_comparacao_K.png": {
+      "bytes": 140143,
+      "sha256": "e89bfb9e11943b5477c95a01e0e7f18f06b2e50b8d04027bb51e2d23a0e198e4"
+    },
+    "outputs/figures/dispersao_evolucao_massa.png": {
+      "bytes": 77170,
+      "sha256": "7aa10cd0cf6d0718b81dc45273187e75d3ecaae89d42fd64e5083a10b59be7b1"
+    },
+    "outputs/figures/era5_vento.png": {
+      "bytes": 294998,
+      "sha256": "c8f93bf89ea59a3acf8bfd74b402b0ce14244a044c5dde5dce03ac2db1b0156f"
+    },
+    "outputs/figures/sam_a_b_referencia.png": {
+      "bytes": 527053,
+      "sha256": "90c48959b7c81a01336395d3bc52a455271988db9037161d2b56185faa765cb0"
+    },
+    "outputs/figures/secao4_mosaico_dataset_anotado.png": {
+      "bytes": 3193940,
+      "sha256": "d53001d541124732436a9db68667a513ab1a5cb73ddfd24b7320063065aba737"
+    },
+    "outputs/figures/secao5_comparacao_super_resolucao.png": {
+      "bytes": 1236131,
+      "sha256": "545c9c9ae2ebf858c0b7b2a41070e39838dd773d11b77bd7cc372585ce34a2a0"
+    },
+    "outputs/figures/secao6_yolo_anotacoes_vs_predicoes.png": {
+      "bytes": 887025,
+      "sha256": "a477247661f2eb74227cc4fb69f5f4ed8a44b8a986b5e9367a4f16b284ce4d5a"
+    },
+    "outputs/figures/secao7a_comparacao_segmentacao_foto.png": {
+      "bytes": 1026177,
+      "sha256": "f95291d15b86645995a97f0a3f353948715ea2eecc27c8b782e772647f7b3b18"
+    },
+    "outputs/figures/secao7a_sam_foto_exploratoria.png": {
+      "bytes": 593142,
+      "sha256": "87a2741ae7e5157093d5c835fe4b2fea2defa68f4363438b72cd39719fc80cbd"
+    },
+    "outputs/figures/secao7b_modelo_gaussiano_flame.png": {
+      "bytes": 515322,
+      "sha256": "cf7daa278b1b12c0c9be886c0adbfe0d50216dfa5788dfeba817a3e1257c7137"
+    },
+    "outputs/figures/serie_temporal_pluma.png": {
+      "bytes": 307234,
+      "sha256": "b4afad267ef381d508a6ba88500165871d12839b73210de2eb8b6b540d6b0746"
+    },
+    "outputs/figures/yolo_teste/BoxF1_curve.png": {
+      "bytes": 101658,
+      "sha256": "31ecddb334abc212ac49b552ad8b470ea031c7359ac3b4b36a259c3661957ee6"
+    },
+    "outputs/figures/yolo_teste/BoxPR_curve.png": {
+      "bytes": 74985,
+      "sha256": "fedd1f8e1a4003922fee071d962f8ec280229150484ad6d40f2a59e4e7ebe845"
+    },
+    "outputs/figures/yolo_teste/BoxP_curve.png": {
+      "bytes": 111545,
+      "sha256": "88c492599eec478ceb63bc67d3c2a6375211f1276ef7c0137d64d5c33e5c54a3"
+    },
+    "outputs/figures/yolo_teste/BoxR_curve.png": {
+      "bytes": 100993,
+      "sha256": "6af95b5aeeec763d91c4f4b323473289705bfab05e7064422d7b36fc647626a7"
+    },
+    "outputs/figures/yolo_teste/confusion_matrix.png": {
+      "bytes": 99718,
+      "sha256": "b1bb0e89ae33dddae9106094d72715bbea2bac90b8fe3d91489ee1dc204019d6"
+    },
+    "outputs/figures/yolo_teste/confusion_matrix_normalized.png": {
+      "bytes": 91565,
+      "sha256": "a1e442e3964628c520a0d412cb55284b9c86f0a834aeb9f9eb2ec72bb0cff32a"
+    },
+    "outputs/figures/yolo_teste/val_batch0_labels.jpg": {
+      "bytes": 256721,
+      "sha256": "278d7831ab51b892564e545881c29f0f1705b0859e46c760d9ac57f37a092ecd"
+    },
+    "outputs/figures/yolo_teste/val_batch0_pred.jpg": {
+      "bytes": 340392,
+      "sha256": "137293a8e43d37c3f9c97282c6ebca4088071f14eb290e84329008b77329eb6e"
+    },
+    "outputs/impacto_sr_yolo_sam_test.csv": {
+      "bytes": 18853,
+      "sha256": "db0ac8be6c698aa4f74be0fa8daff7dd1037c0a4f835799bf2a34dc0bd61facd"
+    },
+    "outputs/mascara_foto_automatica_original.png": {
+      "bytes": 1622,
+      "sha256": "a7b457f5cabbb7b41eb3455abeca3304b2f7b725c4e0ac0afeb5eab7267fac3a"
+    },
+    "outputs/mascara_foto_proposta_yolo_sam.png": {
+      "bytes": 4951,
+      "sha256": "06f0f4a5d66e97975cd71cd13d1bd449b417ec6012070139711e500691287ef2"
+    },
+    "outputs/metadados_geotemporais_utc.csv": {
+      "bytes": 61870,
+      "sha256": "555e0479c48909abe3d4ca517f63026a1d56c5ab1ae4967e1f74587473d0b086"
+    },
+    "outputs/metricas_detector_yolov8.csv": {
+      "bytes": 305,
+      "sha256": "f10bd1b6c91da8fc55d2eb98138b9bf54262fdd78cfa928a324335b7c1e6ccc8"
+    },
+    "outputs/observacoes_era5.csv": {
+      "bytes": 79,
+      "sha256": "478feddfcb6b02e517aeab8fd29cb0332ae04c2e3583d39d96f2c8dc9f3555ef"
+    },
+    "outputs/origens_dataset.csv": {
+      "bytes": 14255,
+      "sha256": "4dbcda05be791e2265ada824a4fbc710e3bfdf5c50c36c5b443721fa044c1c45"
+    },
+    "outputs/sam_teste_revisado_por_imagem.csv": {
+      "bytes": 2717,
+      "sha256": "cbab57ec5141bee0e1e759b4859e854e05e665163956c9bafb3e69bd0409c22a"
+    },
+    "outputs/sam_teste_revisado_resumo.csv": {
+      "bytes": 215,
+      "sha256": "221456b2fd8866f15a19cf2e4caf55fcb2afe26d81d75e07868f702b0c091bc3"
+    },
+    "outputs/segmentacao_foto_automatica_original.png": {
+      "bytes": 237031,
+      "sha256": "84e7d3e1434f3f71a098a103a9b90a255cfd9d37ed365316a51017f1b64fe397"
+    },
+    "outputs/segmentacao_foto_metadados.json": {
+      "bytes": 1426,
+      "sha256": "d3395a238018bdeb132f97d3db4e572821445fe73625edc2fc6d7e5df1fbfa12"
+    },
+    "outputs/segmentacao_foto_proposta_yolo_sam.png": {
+      "bytes": 226715,
+      "sha256": "f2fe2ec79357b9e44939681c82162b61feecea926c60d1ac1c8fa7cc2ab79e7a"
+    },
+    "outputs/super_resolucao_caixas.json": {
+      "bytes": 1661762,
+      "sha256": "980978c937694e6cc1a66a3327e28440ffee3a427bf81edc129b30fd82c89a8a"
+    },
+    "outputs/super_resolucao_resumo.csv": {
+      "bytes": 2454,
+      "sha256": "82c4c4d316f85b83bfd18f5e5e91b32069a0cbe030f8daf0daade17f171dbef7"
+    },
+    "outputs/video_pluma_detectada_yolo_sam.mp4": {
+      "bytes": 4535666,
+      "sha256": "1744b8dcd22931b5d1b18565905d57e0af5430e33acb9abc5dac3e28093f704d"
+    },
+    "outputs/resumo_perguntas.csv": {
+      "bytes": 325,
+      "sha256": "f99e521b42bdce342000dfd24dbcf3c850b010bc1eb93fb3d99fd4b313da4c05"
+    }
+  }
+}
