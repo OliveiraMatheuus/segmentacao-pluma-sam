@@ -18,6 +18,7 @@ segmentacao-pluma-sam/
 │   ├── raw/                                    # Entradas originais preservadas
 │   │   ├── Santos_Abril_2015_Ultracargo.png    # Fotografia documental aérea (Incêndio Ultracargo 2015)
 │   │   ├── video_pluma.mp4                     # Vídeo de teste (Tomada 1 contínua isolada em test)
+│   │   ├── negativos/                          # 12 JPEGs originais e atribuições
 │   │   └── videos_treino/                      # 6 vídeos públicos reais de plumas (treino e validação)
 │   └── outputs/                                # Vídeo renderizado pelo pipeline YOLOv8 + SAM
 ├── notebooks/
@@ -43,6 +44,14 @@ O grupo usa exclusivamente mídias públicas da internet. O teste positivo usa u
 Para preparar e auditar os dados sem treinar, execute o notebook até a célula 7. Confira `metadados_geotemporais_utc.csv`, `origens_dataset.csv` e `falhas_aquisicao.csv` em `projeto_pluma_artefatos/outputs/`. O notebook interrompe a preparação se encontrar vazamento, se faltar alguma classe em uma partição ou se a tomada de teste estiver incompleta.
 
 As partições são definidas pela origem do material. As duas vistas do incêndio de Moscou ficam no treino. A reportagem da Ultracargo fica no teste e a fotografia do mesmo evento é usada apenas como referência visual. Os controles negativos usam 12 originais do Commons, com quatro categorias por partição. A preparação confere o SHA-256 e a decodificação antes de aceitar a imagem e exporta `distribuicao_negativos.csv`. Falhas ficam em `falhas_aquisicao.csv`, com a URL tentada quando aplicável. A amostra inválida fica fora do dataset. O [relatório técnico](docs/Relatorio_Final_Pluma.md) detalha as datas, as fontes e as lacunas do catálogo.
+
+### Imagens negativas no Colab
+
+Os 12 JPEGs originais estão em [`data/raw/negativos/`](data/raw/negativos/ATRIBUICOES.md), com autoria, origem, licença adotada e SHA-256. Somam **32.489.647 bytes**. Ao preparar o dataset, o notebook procura primeiro os arquivos locais em um checkout, incluindo `/content/segmentacao-pluma-sam/`. O cache validado também é reaproveitado. Em seguida tenta o GitHub Raw da referência configurada em `PLUMA_GITHUB_REF` (padrão `main`). Defina a variável antes da célula 7 se os arquivos estiverem em outra branch ou commit.
+
+O Commons entra como alternativa quando nenhuma cópia anterior é válida. As requisições a esse servidor são sequenciais, com intervalo mínimo de 2 s. Um HTTP 429 respeita `Retry-After` em segundos ou como data HTTP. Sem cabeçalho válido, os intervalos de nova tentativa são 5 s e 10 s. Após três tentativas ou quando a espera indicada excede 60 s, o notebook suspende o fallback do Commons pelo restante da execução. As falhas ficam em `falhas_aquisicao.csv`. A preparação continua exigindo positivos e negativos em cada partição.
+
+Antes de as imagens estarem disponíveis na referência remota, o Colab pode usar um checkout ou uma cópia local da pasta no caminho acima. A [semântica de Retry-After](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3) orienta o tratamento do cabeçalho.
 
 ## Revisão manual e avaliação
 
