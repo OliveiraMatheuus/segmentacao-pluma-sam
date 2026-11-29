@@ -19,7 +19,7 @@ Abra o notebook principal usando a referência que contém **esta versão** e se
 | `USAR_DRIVE`, `PROJETO_DRIVE` | `False`. Ative e confirme a montagem para guardar revisões, pesos e saídas entre sessões. |
 | `AUTORIZAR_AJUSTE_SEM_PESOS` | `False`. Use `True` para autorizar o primeiro ajuste, quando não houver um checkpoint registrado e o teste estiver fechado. |
 | `EXECUTAR_COMPARACAO_SR` | `True`, para a execução experimental completa. Defina antes do primeiro teste. |
-| `CAMINHO_ERA5` | Caminho opcional do NetCDF. Coloque `era5_santos_2015-04-02_10.nc` em `/content/`, no Drive configurado ou em `data/raw/`. |
+| `CAMINHO_ERA5` | Padrão: `data/Copernicus/b7a3b5934884864f4e5e5ca0eb8584ee.nc`. O notebook procura no checkout antes de tentar GitHub Raw na referência configurada. Se o arquivo ainda estiver só no workspace local, envie esse mesmo NetCDF para `/content/` ou indique seu caminho com `CAMINHO_ERA5`. |
 | `BAIXAR_ERA5_CDS` | `False`. Para aquisição oficial, aceite a licença do produto no CDS, cadastre o Secret `CDSAPI_KEY` no Colab e ative a opção. |
 | `CORTES_VIDEO_S` | Opcional, lista de tempos relativos com cortes identificados pelo grupo. |
 | `OBSERVACOES_UTC_CONFIRMADAS` | Vazia. Somente com evidência, inclua as chaves `foto`/ `video` com `data_hora_utc` incluindo fuso, `latitude`, `longitude` e `evidencia`. |
