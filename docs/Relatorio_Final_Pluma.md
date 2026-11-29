@@ -37,21 +37,47 @@ O catálogo registra a captura e a publicação em campos distintos. Datas parci
 
 O UTC de captura de `seq01` e `seq02` usa UTC+3, inferido da localização em Moscou. Para a foto e a reportagem da Ultracargo, a publicação original e os horários de captura seguem desconhecidos. As coordenadas da Alemoa são da fonte aproximada do incêndio, conforme a proposta do estudo de caso.
 
-- **Treino:** sequências 01 a 04. As duas vistas de Moscou compartilham o grupo de origem. O controle negativo público é [Cúmulos sobre um campo](https://commons.wikimedia.org/wiki/File:GoldenMedows.jpg).
-- **Validação:** sequências 05 e 06. O controle negativo público é [Estratocúmulos vistos de cima](https://commons.wikimedia.org/wiki/File:Stratocumulusfromabove.jpg).
-- **Teste:** seis quadros da primeira tomada da reportagem da Ultracargo e o controle [Cúmulos em céu aberto](https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_fair_weather.jpeg). A fotografia da Ultracargo compartilha o grupo do evento e é usada apenas como referência visual, fora do dataset de ajuste.
+O treino usa as sequências 01 a 04 e as duas vistas de Moscou compartilham o grupo de origem. A validação usa as sequências 05 e 06. O teste positivo usa seis quadros da primeira tomada da reportagem da Ultracargo. A fotografia documental do mesmo evento fica reservada à análise visual.
 
-O catálogo anterior incluía seis candidatos a controle negativo cujas páginas não foram confirmadas. A seleção atual tem um controle de nuvens por partição, o que limita a avaliação de falsos positivos em estruturas industriais e outros fundos.
+### Controles negativos com origem verificada
+
+Cada partição tem quatro originais públicos e distintos, com uma foto por categoria. A tabela lista os arquivos que responderam com **HTTP 200** e foram decodificados no Brave. Os hashes SHA-256 obtidos dos bytes recebidos estão fixados no catálogo da célula 5. A seleção visual identifica cenas sem pluma visível. A confirmação do rótulo para o teste segue o fluxo de revisão humana.
+
+| Partição | Categoria | Página de origem | Download testado | Dimensões decodificadas |
+|---|---|---|---|---|
+| `train` | Nuvens | [Cúmulos sobre um campo](https://commons.wikimedia.org/wiki/File:GoldenMedows.jpg) | [JPEG original](https://upload.wikimedia.org/wikipedia/commons/3/3c/GoldenMedows.jpg) | 1225 × 919 |
+| `train` | Chaminé | [Chaminé industrial](https://commons.wikimedia.org/wiki/File:Factory_chimney.JPG) | [JPEG original](https://upload.wikimedia.org/wikipedia/commons/a/a5/Factory_chimney.JPG) | 933 × 1645 |
+| `train` | Tanques | [Tanques de armazenamento](https://commons.wikimedia.org/wiki/File:Oil_Storage_Tanks_-_geograph.org.uk_-_1594936.jpg) | [JPEG original](https://upload.wikimedia.org/wikipedia/commons/8/84/Oil_Storage_Tanks_-_geograph.org.uk_-_1594936.jpg) | 640 × 430 |
+| `train` | Porto | [Guindastes do terminal de Bremerhaven](https://commons.wikimedia.org/wiki/File:Port_cranes%2C_Container-Terminal_Bremerhaven.jpg) | [JPEG original](https://upload.wikimedia.org/wikipedia/commons/2/20/Port_cranes%2C_Container-Terminal_Bremerhaven.jpg) | 3696 × 2448 |
+| `val` | Nuvens | [Estratocúmulos vistos de cima](https://commons.wikimedia.org/wiki/File:Stratocumulusfromabove.jpg) | [JPEG original](https://upload.wikimedia.org/wikipedia/commons/c/c1/Stratocumulusfromabove.jpg) | 1600 × 1200 |
+| `val` | Chaminé | [Chaminé de antiga fábrica](https://commons.wikimedia.org/wiki/File:Former_factory_chimney_-_geograph.org.uk_-_4803688.jpg) | [JPEG original](https://upload.wikimedia.org/wikipedia/commons/c/c0/Former_factory_chimney_-_geograph.org.uk_-_4803688.jpg) | 1024 × 801 |
+| `val` | Tanques | [Tanques de armazenamento em Belfast](https://commons.wikimedia.org/wiki/File:Oil_storage_tanks%2C_Belfast_%281%29_-_geograph.org.uk_-_874502.jpg) | [JPEG original](https://upload.wikimedia.org/wikipedia/commons/3/36/Oil_storage_tanks%2C_Belfast_%281%29_-_geograph.org.uk_-_874502.jpg) | 640 × 480 |
+| `val` | Porto | [Terminal de contêineres de Hamburgo](https://commons.wikimedia.org/wiki/File:Container_Terminal_in_Hamburg_.jpg) | [JPEG original](https://upload.wikimedia.org/wikipedia/commons/a/a6/Container_Terminal_in_Hamburg_.jpg) | 4992 × 2808 |
+| `test` | Nuvens | [Cúmulos em céu aberto](https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_fair_weather.jpeg) | [JPEG original](https://upload.wikimedia.org/wikipedia/commons/b/b5/Cumulus_clouds_in_fair_weather.jpeg) | 800 × 600 |
+| `test` | Chaminé | [Chaminé de antiga fábrica de celulose em Tallinn](https://commons.wikimedia.org/wiki/File:Chimney_of_former_Pulp_factory_in_Tallinn_19_May_2012.JPG) | [JPEG original](https://upload.wikimedia.org/wikipedia/commons/6/6d/Chimney_of_former_Pulp_factory_in_Tallinn_19_May_2012.JPG) | 3216 × 4288 |
+| `test` | Tanques | [Tanques de petróleo em Invergordon](https://commons.wikimedia.org/wiki/File:Oil-tanks_Invergordon-13_hg.jpg) | [JPEG original](https://upload.wikimedia.org/wikipedia/commons/d/d8/Oil-tanks_Invergordon-13_hg.jpg) | 6048 × 4024 |
+| `test` | Porto | [Terminal de contêineres em Minneapolis](https://commons.wikimedia.org/wiki/File:Container_terminal_in_Minneapolis.jpg) | [JPEG original](https://upload.wikimedia.org/wikipedia/commons/0/0d/Container_terminal_in_Minneapolis.jpg) | 3947 × 2825 |
+
+As URLs apontam para os originais. O redimensionamento para 800 × 600 ocorre localmente após a conferência do SHA-256 e a decodificação pelo OpenCV. Se o cache contiver uma miniatura ou arquivo divergente, a ocorrência é registrada e o notebook tenta baixar aquele mesmo original. Resposta HTTP, conteúdo divergente e erro de decodificação são registrados em `falhas_aquisicao.csv`. Uma imagem inválida fica fora do dataset. `distribuicao_negativos.csv` registra as imagens aceitas por partição e categoria na execução.
 
 A preparação exporta `origens_dataset.csv` e `metadados_geotemporais_utc.csv`. A validação bloqueia sobreposição por grupo, identidade de origem, sequência, SHA-256 do arquivo original ou hash exato dos pixels processados. Cada derivação herda a partição da origem. Recodificações e recortes de origem desconhecida ainda exigem conferência de procedência. Aquisições ou decodificações malsucedidas ficam em `falhas_aquisicao.csv`, sem substituição da mídia. A preparação é interrompida se uma partição perder uma classe ou se a tomada de teste estiver incompleta.
 
 ---
 
-## 3. Pré-processamento e Super-Resolução por Aprendizado Profundo (Seção 5)
+## 3. Comparação pareada de super-resolução 4× (Seção 5)
 
-Em cenários onde a pluma ocupa poucos pixels ($4\times$ subamostrada), avaliamos quatro métodos sobre todos os quadros independentes de teste:
-* `Sem SR (Nearest 4x)`, `Bicúbica 4x`, `Lanczos-4 + Filtro Bilateral 4x` e a rede neural convolucional sub-pixel **`ESPCN_x4` (Shi et al., CVPR 2016)** treinada exclusivamente nos patches da partição `train`.
-* Além de **PSNR (dB)**, **SSIM** e erro de gradiente de Sobel, mensuramos o **Índice Real de Ringing / Overshoot Laplaciano nas Bordas (%)** ($|\nabla^2 I_{\text{rec}}| - |\nabla^2 I_{\text{HR}}| > \tau$), para comparar o efeito nos valores de `IoU` das caixas do YOLOv8 e das máscaras do SAM. A divisão revisada ainda precisa de uma execução para atualizar os resultados.
+A comparação usa todas as imagens do teste revisado, incluindo os controles negativos. Em ambos os regimes, cada observação passa pelo original sem ampliação, Bicúbica, Lanczos-4 puro e ESPCN 4×. Os três métodos de ampliação recebem a mesma entrada. A Bicúbica usa `INTER_CUBIC` e Lanczos usa `INTER_LANCZOS4`. [Métodos de redimensionamento do OpenCV](https://opencv.org/blog/resizing-and-rescaling-images-with-opencv/)
+
+- **Resolução disponível.** A imagem preparada para anotação é a entrada comum. Essa grade resulta da preparação do dataset. A origem das mídias e a ausência de pares independentes impedem afirmar desempenho em capturas naturalmente de baixa resolução comparadas com um original de maior resolução.
+- **Degradação sintética.** A imagem preparada é reduzida por quatro em ambos os eixos com `INTER_AREA`. Ela é a referência alinhada das reconstruções 4×. PSNR compara os canais RGB e SSIM é calculado em cinza. A entrada reduzida sem ampliação permanece em outra grade e recebe campos vazios para essas métricas.
+
+A arquitetura local da ESPCN usa convoluções 5/3/3, ativações Tanh e `PixelShuffle(4)` no canal de luminância. Os canais de crominância são interpolados por Bicúbica. A versão anterior do notebook inicializava a rede aleatoriamente e ajustava os pesos em `train`. O repositório não contém um checkpoint pré-treinado externo. A ficha local identifica versão da arquitetura, fator, semente, hashes das amostras de treino, versões de software e SHA-256 do checkpoint. A avaliação exige ficha compatível e carregamento estrito dos pesos. [Artigo da ESPCN](https://arxiv.org/abs/1609.05158)
+
+Todas as variantes usam os mesmos checkpoints e limiares do YOLO e a mesma configuração de prompt do SAM. As caixas retornadas pelo Ultralytics estão na grade da variante fornecida ao modelo. A avaliação aplica fatores de escala por eixo para voltar à grade original. As máscaras binárias retornam por vizinho mais próximo. O protocolo não usa caixas revisadas para disparar o SAM quando o YOLO falha. A ausência numa imagem positiva conta como falso negativo caso não haja caixa associada e como zero na média de IoU e Dice de segmentação. [Formato de resultados do Ultralytics](https://docs.ultralytics.com/reference/engine/results)
+
+O resumo reporta precisão e recall operacionais, AP de uma classe em 101 níveis de recall para IoU 0,50 e média de 0,50 a 0,95, IoU e Dice em positivos revisados, melhor IoU de caixa por imagem positiva e contagens de falsos positivos. O CSV por imagem guarda os tempos. O resumo usa medianas por estágio em milissegundos, após aquecimento numa imagem de validação. O tempo total mede ampliação, inferência e reprojeção. Ele exclui degradação sintética compartilhada, download, persistência, renderização e cálculo de métricas. O dispositivo e o hardware são registrados para interpretar as medições. O YOLO mantém seu redimensionamento interno em todos os métodos. O efeito medido corresponde ao fluxo completo.
+
+O ganho deve ser avaliado por regime, considerando que o teste tem uma tomada positiva, quadros temporalmente correlacionados e quatro controles negativos catalogados de categorias distintas. Esta etapa implementa o protocolo. Os valores das tabelas e a figura dependem da execução com referências humanas e pesos registrados.
 
 ---
 
