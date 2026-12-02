@@ -20,12 +20,22 @@ from test_protocolo_anotacoes import NOTEBOOK, carregar_funcoes
 
 class NegativosCommonsTest(unittest.TestCase):
     def test_catalogo_tem_originais_distintos_e_quatro_categorias_por_particao(self):
-        celula = json.loads(NOTEBOOK.read_text(encoding="utf-8"))["cells"][4]
-        arvore = ast.parse("".join(celula["source"]))
-        declaracao = next(
-            no for no in arvore.body if isinstance(no, ast.Assign)
-            and isinstance(no.targets[0], ast.Name) and no.targets[0].id == "CATALOGO_NEGATIVOS_REAIS"
-        )
+        celulas = json.loads(NOTEBOOK.read_text(encoding="utf-8"))["cells"]
+        declaracao = None
+        for celula in celulas:
+            if celula.get("cell_type") != "code":
+                continue
+            arvore = ast.parse("".join(celula["source"]))
+            declaracao = next(
+                (
+                    no for no in arvore.body if isinstance(no, ast.Assign)
+                    and isinstance(no.targets[0], ast.Name) and no.targets[0].id == "CATALOGO_NEGATIVOS_REAIS"
+                ),
+                None,
+            )
+            if declaracao is not None:
+                break
+        self.assertIsNotNone(declaracao, "CATALOGO_NEGATIVOS_REAIS não encontrado no notebook.")
         contexto = {"DESCONHECIDO": "desconhecido"}
         exec(compile(ast.Module([declaracao], type_ignores=[]), "<catálogo>", "exec"), contexto)
         catalogo = contexto["CATALOGO_NEGATIVOS_REAIS"]

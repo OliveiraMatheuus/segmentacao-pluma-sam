@@ -26,7 +26,7 @@ Os seis positivos do teste vêm de uma tomada. Cinco contornos foram aprovados a
 
 ## Reprodução no Colab
 
-O notebook modificado conserva os outputs históricos. O modo padrão verifica o inventário do Drive e grava os resultados em uma pasta exclusiva por sessão. A retomada em runtime novo, o diagnóstico dos falsos positivos, o consenso entre prompts e a avaliação em eventos inéditos aguardam execução. Use o checkout correspondente ao notebook que você realmente abriu. [Configurações, ordem das células e critérios de aceite](docs/Execucao_Colab.md)
+O notebook principal preserva todos os resultados e figuras da baseline e pode ser executado de ponta a ponta com **Ambiente de execução → Executar tudo** (GPU recomendada). Na **1ª execução**, treina os modelos e gera todos os artefatos automaticamente; na **2ª execução**, reutiliza os pesos (`FORCAR_RETREINO = False`) e os resultados pesados já calculados (`REUTILIZAR_SAIDAS = True`) sem recalcular tudo do zero nem falhar por arquivos existentes. Consulte o passo a passo em [Guia de execução no Colab](docs/Execucao_Colab.md).
 
 ## Mídias e requisitos acadêmicos
 
