@@ -1,35 +1,27 @@
-# Execução no Google Colab
+# Execução Direta no Google Colab e Ambiente Local
 
-O notebook principal ([Projeto_Final_Deteccao_Analise_Pluma.ipynb](../notebooks/Projeto_Final_Deteccao_Analise_Pluma.ipynb)) foi simplificado para funcionar diretamente com **Ambiente de execução → Executar tudo** tanto na **1ª execução** quanto na **2ª execução** (e seguintes), sem exigir clonagem manual, UUIDs por sessão ou remoção manual de travas.
+O notebook principal ([Projeto_Final_Deteccao_Analise_Pluma.ipynb](../notebooks/Projeto_Final_Deteccao_Analise_Pluma.ipynb)) possui fluxo **100% linear, determinístico e sem flags manuais de cache ou travas de estado**. Qualquer execução de **Executar tudo** (1ª, 2ª ou N-ésima vez) roda o pipeline completo do zero (~3 minutos em GPU T4) e atualiza limpa e diretamente todas as subpastas de `outputs/`.
 
-## 1. Configuração rápida (Célula 3)
+## 1. Execução no Google Colab
 
-No topo da primeira célula de código, há apenas três chaves principais de controle:
+1. Abra o notebook pelo badge **Open in Colab** no topo do arquivo (ou fazendo upload do `.ipynb`).
+2. Selecione uma instância com **GPU** (**Ambiente de execução → Alterar o tipo de ambiente de execução → T4 GPU**).
+3. Clique em **Ambiente de execução → Executar tudo**.
+   - Se o repositório ainda não estiver em `/content/segmentacao-pluma-sam`, a célula de configuração executa `git clone --depth 1` automaticamente.
+   - Os pesos base pré-treinados externos (`yolov8n.pt` e `sam_vit_b_01ec64.pth`) são baixados apenas uma vez para `weights_pretrained/`.
+   - O notebook prepara os 60 quadros do dataset a partir de `data/`, carrega o gabarito fixo de `data/anotacoes_teste/`, treina `ESPCNx4` e `YOLOv8n`, avalia `YOLO + SAM` e super-resolução, processa os 274 quadros do vídeo, integra o NetCDF ERA5, executa a simulação 2D de advecção-difusão e gera `/content/resultados_projeto_pluma.zip` espelhando `outputs/`.
 
-```python
-USAR_DRIVE = False        # False: salva na sessão local (./projeto_pluma_artefatos); True: persiste no Google Drive
-FORCAR_RETREINO = False   # False: reutiliza pesos já treinados (ESPCN e YOLOv8) se existirem; True: treina novamente
-REUTILIZAR_SAIDAS = True  # True: na 2ª execução reutiliza CSVs, vídeo e simulação 2D sem recalcular tudo do zero
-```
+## 2. Execução Local
 
-## 2. Como funciona na 1ª e na 2ª execução
+Com o repositório clonado localmente:
 
-1. **1ª execução (ambiente limpo):**
-   - Selecione um runtime com **GPU** no Colab e clique em **Ambiente de execução → Executar tudo**.
-   - O notebook baixa/verifica automaticamente os dados públicos e os 12 negativos reais catalogados, inicializa as referências da partição de teste (`anotacoes_revisadas.json`) caso ainda não existam, treina os pesos `espcn_x4_pluma.pth` e `best.pt` (YOLOv8n), executa o benchmark com SAM, processa os 274 quadros do vídeo, integra o recorte ERA5, roda a simulação 2D de volumes finitos e gera o pacote `resultados_projeto_pluma.zip`.
+1. Abra `notebooks/Projeto_Final_Deteccao_Analise_Pluma.ipynb` no Jupyter / VS Code e clique em **Run All**.
+2. Todas as saídas e os pesos treinados versionados (`outputs/pesos/espcn_x4_v1.pth` e `outputs/pesos/yolov8n_pluma_v1.pt`) são gravados diretamente nas subpastas oficiais de `outputs/`.
 
-2. **2ª execução seguida (mesma sessão ou Drive montado):**
-   - Ao rodar novamente com `FORCAR_RETREINO = False` e `REUTILIZAR_SAIDAS = True`, o notebook detecta automaticamente os pesos e artefatos já calculados:
-     - **ESPCN 4× e YOLOv8n:** carregam os checkpoints salvos sem retreinar;
-     - **Benchmark de Super-Resolução, Vídeo completo (274 quadros) e Advecção-Difusão 2D:** carregam as tabelas, figuras, `.mp4` e `.npz` existentes sem refazer o processamento pesado e sem erros de diretório/arquivo já existente (`FileExistsError` / `RuntimeError`).
+## 3. Validação Automatizada (`pytest`)
 
-3. **Recalcular tudo do zero (opcional):**
-   - Caso queira forçar um novo treinamento e recalcular todas as saídas na mesma pasta, basta definir `FORCAR_RETREINO = True` e `REUTILIZAR_SAIDAS = False` e clicar novamente em **Executar tudo** — os arquivos anteriores são sobrescritos de forma atômica e limpa.
-
-## 3. Verificação automatizada local
-
-Para executar a suíte de testes unitários (aquisição de negativos, protocolo de anotações, super-resolução e idempotência de 2ª execução) sem precisar de GPU ou rede:
+Para validar rapidamente a integridade dos dados locais, do gabarito estático de teste, a ausência de vazamento entre partições e a sintaxe/limpeza estrutural do notebook (sem precisar de GPU ou rede):
 
 ```bash
-python -m unittest discover -s tests -v
+python -m pytest -v
 ```

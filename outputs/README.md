@@ -15,6 +15,7 @@ Esta pasta contém a baseline histórica do commit `6ce6b27`. Em pacotes posteri
 | `era5/` | Campos de vento, associações observacionais condicionadas à evidência e gráficos meteorológicos. |
 | `simulacao_dispersao/` | Mapas, animações, balanço de massa, cenários de difusividade e sensibilidade. |
 | `manifestos/` | Reprodutibilidade, inventário, hashes, ausências, persistência e instruções de publicação. |
+| `pesos/` | Pesos treinados versionados do experimento (`espcn_x4_v1.pth` e `yolov8n_pluma_v1.pt`). |
 
 As subpastas são criadas pela célula final mesmo quando não há artefatos. O Git não preserva diretórios vazios; por isso este checkout contém apenas este README até a extração do ZIP.
 

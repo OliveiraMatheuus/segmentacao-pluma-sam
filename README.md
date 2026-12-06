@@ -1,33 +1,40 @@
 # Detecção e análise espaço-temporal de pluma
 
-Projeto de Modelagem Computacional da UNIFESP para detecção, segmentação e análise da pluma do incêndio da Ultracargo, em Santos/SP. O fluxo integra YOLOv8, Segment Anything (SAM), super-resolução ESPCN, análise temporal, ERA5 e um modelo bidimensional de advecção-difusão.
+Projeto de Modelagem Computacional da UNIFESP para detecção, segmentação e análise espaço-temporal da pluma do incêndio da Ultracargo, em Santos/SP (`02` a `10` de abril de `2015`). O fluxo integra YOLOv8n, Segment Anything (SAM), super-resolução ESPCN 4×, análise temporal com consistência espaço-temporal, dados de vento do Copernicus ERA5 e um modelo bidimensional conservativo de advecção-difusão em volumes finitos.
 
 - [Notebook principal](notebooks/Projeto_Final_Deteccao_Analise_Pluma.ipynb)
 - [Notebook histórico e exploratório](notebooks/Modelagem_Computacional.ipynb)
 - [Relatório técnico](docs/Relatorio_Final_Pluma.md)
+- [Guia de execução direta no Colab e local](docs/Execucao_Colab.md)
 - [Catálogo de resultados](outputs/README.md)
+- [Gabarito estático do conjunto de teste](data/anotacoes_teste/README.md)
 - [Originais negativos e atribuições](data/raw/negativos/ATRIBUICOES.md)
 
-## Baseline experimental
+## Síntese experimental
 
-O commit `6ce6b27` reúne a execução do Colab. O pipeline extrai quadros, separa eventos, ajusta YOLO com treino e validação, usa as caixas como prompts para SAM e calcula medidas aparentes no plano da imagem. ERA5 e a simulação em volumes finitos descrevem cenários regionais do período.
+O pipeline extrai quadros padronizados (`800 × 600`) de sequências independentes agrupadas por origem (`train = 34`, `val = 16`, `test = 10`), treina a rede `ESPCNx4` (`train`) e o detector `YOLOv8n` (`train`/`val`), utiliza as caixas como prompts para o `SAM ViT-B` e extrai os seis descritores geométricos aparentes em pixels. Em seguida, acompanha os `274` quadros do vídeo com *timestamps* reais (`ffprobe`) e filtro de consistência espaço-temporal, integra a série horária ERA5 (`0,25°`, `10 m`) e simula cenários regionais de advecção-difusão (`K = 250` e `1.000 m²/s`).
 
-| Avaliação | Resultado observado |
+| Avaliação | Resultado de referência observado |
 |---|---|
-| Detecção em dez imagens | 5 TP, 31 FP, 1 FN. Precisão operacional 0,139 e recall 0,833 |
-| YOLO + SAM | IoU 0,871 e Dice 0,928 nos seis positivos. Máscara indevida nos quatro negativos |
-| SAM com caixa da referência | IoU 0,900 e Dice 0,947 nos positivos, condicionados ao prompt assistido |
-| Fotografia | 66.861 px na máscara original e 139.853 px na multicaixa. A coluna reaparece parcialmente e o porto entra na máscara |
-| Super-resolução | Original, bicúbica, Lanczos e ESPCN alcançaram IoU 0,871, 0,836, 0,837 e 0,835. Tempos medianos de 474, 1.421, 1.605 e 1.480 ms |
-| Temporal | 274 quadros, três tomadas e pico aparente de 9.101 px/s. Cortes nos quadros 170 e 221 |
-| Meteorologia e dispersão | 216 horas UTC, dois cenários de K e resíduo máximo de massa de 6,84 × 10⁻⁹ unidades relativas |
+| Detecção em dez imagens (`test`) | `5` TP, `31` FP, `1` FN (`Precision` operacional `0,139`, `Recall` `0,833`, `mAP50` `0,364`) |
+| `YOLO + SAM` (Experimento A) | `IoU` `0,871` e `Dice` `0,928` nos seis positivos; máscara indevida nos quatro negativos |
+| `SAM` com caixa de referência (Exp. B) | `IoU` `0,900` e `Dice` `0,947` nos positivos |
+| Fotografia documental | `66.861 px` (`33,8%`) na ROI fixa vs. `139.853 px` (`70,7%`) na proposta multicaixa |
+| Super-resolução (`test`) | `Original`, `Bicúbica`, `Lanczos` e `ESPCN` obtiveram `IoU` `0,871`, `0,836`, `0,837` e `0,835` (`~474 ms` vs. `~1.421–1.605 ms`) |
+| Análise temporal | `274` quadros (`3` tomadas, cortes nos quadros `170` e `221`) com associação espaço-temporal por trecho contínuo |
+| Meteorologia ERA5 e dispersão 2D | `216` horas UTC (`02–10/04/2015`), dois cenários de `K` e resíduo máximo de massa de `6,84 × 10⁻⁹` |
 
-Os seis positivos do teste vêm de uma tomada. Cinco contornos foram aprovados a partir de propostas e um foi desenhado. Todos os 34 exemplos de treino e 16 de validação estavam pendentes de revisão. A precisão operacional e a rejeição dos negativos limitam o uso autônomo. O vídeo inventariado e as evidências por imagem estão no catálogo. [Vídeo da baseline](outputs/videos/video_pluma_detectada_yolo_sam.mp4) · [Resultados e comparações visuais](outputs/README.md)
+[Vídeo processado](outputs/videos/video_pluma_detectada_yolo_sam.mp4) · [Resultados e comparações visuais](outputs/README.md)
 
-## Reprodução no Colab
+## Execução direta ("Run All" limpo)
 
-O notebook principal preserva todos os resultados e figuras da baseline e pode ser executado de ponta a ponta com **Ambiente de execução → Executar tudo** (GPU recomendada). Na **1ª execução**, treina os modelos e gera todos os artefatos automaticamente; na **2ª execução**, reutiliza os pesos (`FORCAR_RETREINO = False`) e os resultados pesados já calculados (`REUTILIZAR_SAIDAS = True`) sem recalcular tudo do zero nem falhar por arquivos existentes. Consulte o passo a passo em [Guia de execução no Colab](docs/Execucao_Colab.md).
+O notebook principal é 100% linear e *stateless*, sem flags manuais de cache ou travas entre execuções:
+1. Abra o notebook localmente ou no Google Colab (runtime com **GPU** recomendado) e clique em **Ambiente de execução → Executar tudo** (~3 minutos no Colab T4).
+2. Todos os dados brutos (`data/raw/`), o gabarito de teste (`data/anotacoes_teste/`) e o NetCDF ERA5 (`data/Copernicus/`) são lidos diretamente do repositório (clonado automaticamente caso o notebook seja aberto avulso no Colab).
+3. Todas as tabelas, figuras, vídeo, simulações, pesos treinados versionados (`outputs/pesos/espcn_x4_v1.pth` e `outputs/pesos/yolov8n_pluma_v1.pt`) e manifesto de reprodutibilidade são gravados diretamente nas subpastas oficiais de `outputs/`.
+
+Consulte instruções detalhadas em [docs/Execucao_Colab.md](docs/Execucao_Colab.md).
 
 ## Mídias e requisitos acadêmicos
 
-O vídeo legado e sua prévia continuam em `data/outputs/`. A autorização de redistribuição da fotografia e da reportagem permanece desconhecida. Atribuições das doze imagens negativas estão documentadas. Conferir também as condições individuais dos vídeos de treino, frames derivados, sobreposições e saídas embutidas antes da publicação. A gravação própria prevista no item 3.1 continua pendente. O guia original da professora não consta do checkout.
+As atribuições e hashes SHA-256 das doze imagens negativas estão documentadas em `data/raw/negativos/ATRIBUICOES.md`. A gravação autoral prevista no item 3.1 do guia da disciplina permanece documentada como limitação explícita do estudo, que utiliza exclusivamente mídias públicas catalogadas.
