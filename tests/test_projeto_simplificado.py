@@ -155,3 +155,49 @@ def test_sintaxe_e_ausencia_de_overengineering_no_notebook():
     conclusao_md = "".join(nb["cells"][-1]["source"])
     for pq in ("PQ-01", "PQ-02", "PQ-03", "PQ-04", "PQ-05"):
         assert pq in conclusao_md, f"Pergunta {pq} não respondida na conclusão final"
+
+
+def test_pontos_guia_foto_e_filtro_tracker_temporal():
+    """Verifica pontos guia da Seção 7.2 e regras de borda/corte do tracker da Seção 8."""
+    import math
+
+    nb = json.loads(NOTEBOOK_PATH.read_text(encoding="utf-8"))
+
+    # 1. Conferir pontos guia explícitos na Seção 7.2
+    c12_src = "".join(next(c["source"] for c in nb["cells"] if c.get("id") == "c12_foto_e_gaussiano"))
+    assert "pontos_positivos_rel_wh" in c12_src and "(0.15, 0.55)" in c12_src and "(0.45, 0.25)" in c12_src
+    assert "pontos_negativos_rel_wh" in c12_src and "(0.65, 0.82)" in c12_src and "(0.85, 0.45)" in c12_src
+
+    # 2. Extrair funções puras de geometria/tracker e testar comportamento em bordas e cortes
+    ns = {"math": math}
+    for cid, nomes in (
+        ("c09_yolo_code", {"calcular_iou_bbox", "selecionar_prompt_yolo"}),
+        ("c17_temporal_code", {"caixa_borda_degenerada", "selecionar_deteccao_temporal"}),
+    ):
+        src = "".join(next(c["source"] for c in nb["cells"] if c.get("id") == cid))
+        fns = [no for no in ast.parse(src).body if isinstance(no, ast.FunctionDef) and no.name in nomes]
+        exec(compile(ast.Module(body=fns, type_ignores=[]), cid, "exec"), ns)
+
+    forma_hd = (1080, 1920, 3)
+    faixa_borda_esq = [0, 480, 207, 920]      # Falso positivo estreito colado à esquerda na Tomada 1
+    pluma_central = [460, 20, 1310, 680]      # Pluma real no centro do quadro
+
+    assert ns["caixa_borda_degenerada"](faixa_borda_esq, forma_hd) is True
+    assert ns["caixa_borda_degenerada"](pluma_central, forma_hd) is False
+
+    # Mesmo com score maior na faixa lateral, o tracker descarta a borda e escolhe a pluma central
+    preds = [(faixa_borda_esq, 0.72), (pluma_central, 0.51)]
+    caixa_sel, conf_sel, consistente = ns["selecionar_deteccao_temporal"](preds, forma_hd, caixa_ant=None)
+    assert caixa_sel == pluma_central
+    assert conf_sel == 0.51
+    assert consistente is True
+
+    # Em corte de tomada (houve_corte=True), caixa_ant antiga não contamina o novo quadro
+    caixa_tomada_anterior = [1200, 50, 1850, 600]
+    pluma_nova_tomada = [300, 40, 1050, 620]
+    caixa_pos_corte, _, ok_corte = ns["selecionar_deteccao_temporal"](
+        [(pluma_nova_tomada, 0.58)], forma_hd, caixa_ant=caixa_tomada_anterior, houve_corte=True
+    )
+    assert caixa_pos_corte == pluma_nova_tomada
+    assert ok_corte is True
+
