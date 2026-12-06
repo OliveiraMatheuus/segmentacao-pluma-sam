@@ -1,0 +1,397 @@
+{
+  "gerado_em_utc": "2026-11-29T12:56:00.232919+00:00",
+  "fontes_consultadas": [
+    "/content/drive/MyDrive/projeto_pluma_artefatos/outputs"
+  ],
+  "arquivos": [
+    {
+      "arquivo": "README.md",
+      "bytes": 71,
+      "tamanho": "71.00 B",
+      "sha256": "5d28f97521256235e6928c55754ffade76dcf385f5d8570835b0d8eadb759897",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "analise_temporal/analise_temporal.csv",
+      "bytes": 61468,
+      "tamanho": "60.03 KiB",
+      "sha256": "2dd2416c2ac0e30f6615642f61d93a2a2b1c84e2ed29e08b7fa0943abb31f59e",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "analise_temporal/serie_temporal_pluma.png",
+      "bytes": 307234,
+      "tamanho": "300.03 KiB",
+      "sha256": "b4afad267ef381d508a6ba88500165871d12839b73210de2eb8b6b540d6b0746",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "era5/era5_vento.png",
+      "bytes": 294998,
+      "tamanho": "288.08 KiB",
+      "sha256": "c8f93bf89ea59a3acf8bfd74b402b0ce14244a044c5dde5dce03ac2db1b0156f",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "era5/era5_vento_fonte.csv",
+      "bytes": 30605,
+      "tamanho": "29.89 KiB",
+      "sha256": "6993cf5973f7a07b34d8fb15d93234c4d9112d7139796ad3c76d063844f5c55a",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "era5/observacoes_era5.csv",
+      "bytes": 79,
+      "tamanho": "79.00 B",
+      "sha256": "478feddfcb6b02e517aeab8fd29cb0332ae04c2e3583d39d96f2c8dc9f3555ef",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "figuras/BoxF1_curve.png",
+      "bytes": 101658,
+      "tamanho": "99.28 KiB",
+      "sha256": "31ecddb334abc212ac49b552ad8b470ea031c7359ac3b4b36a259c3661957ee6",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "figuras/BoxPR_curve.png",
+      "bytes": 74985,
+      "tamanho": "73.23 KiB",
+      "sha256": "fedd1f8e1a4003922fee071d962f8ec280229150484ad6d40f2a59e4e7ebe845",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "figuras/BoxP_curve.png",
+      "bytes": 111545,
+      "tamanho": "108.93 KiB",
+      "sha256": "88c492599eec478ceb63bc67d3c2a6375211f1276ef7c0137d64d5c33e5c54a3",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "figuras/BoxR_curve.png",
+      "bytes": 100993,
+      "tamanho": "98.63 KiB",
+      "sha256": "6af95b5aeeec763d91c4f4b323473289705bfab05e7064422d7b36fc647626a7",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "figuras/confusion_matrix.png",
+      "bytes": 99718,
+      "tamanho": "97.38 KiB",
+      "sha256": "b1bb0e89ae33dddae9106094d72715bbea2bac90b8fe3d91489ee1dc204019d6",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "figuras/confusion_matrix_normalized.png",
+      "bytes": 91565,
+      "tamanho": "89.42 KiB",
+      "sha256": "a1e442e3964628c520a0d412cb55284b9c86f0a834aeb9f9eb2ec72bb0cff32a",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "figuras/secao4_mosaico_dataset_anotado.png",
+      "bytes": 3193940,
+      "tamanho": "3.05 MiB",
+      "sha256": "d53001d541124732436a9db68667a513ab1a5cb73ddfd24b7320063065aba737",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "figuras/secao7b_modelo_gaussiano_flame.png",
+      "bytes": 515322,
+      "tamanho": "503.24 KiB",
+      "sha256": "cf7daa278b1b12c0c9be886c0adbfe0d50216dfa5788dfeba817a3e1257c7137",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "figuras/val_batch0_labels.jpg",
+      "bytes": 256721,
+      "tamanho": "250.70 KiB",
+      "sha256": "278d7831ab51b892564e545881c29f0f1705b0859e46c760d9ac57f37a092ecd",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "figuras/val_batch0_pred.jpg",
+      "bytes": 340392,
+      "tamanho": "332.41 KiB",
+      "sha256": "137293a8e43d37c3f9c97282c6ebca4088071f14eb290e84329008b77329eb6e",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "manifestos/INSTRUCOES_PUBLICACAO.md",
+      "bytes": 430,
+      "tamanho": "430.00 B",
+      "sha256": "0bfe41149a75e1fe8929ffd92f0fb7984797347b95e7ca405597953de2d97a49",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "manifestos/arquivos_ausentes.json",
+      "bytes": 2,
+      "tamanho": "2.00 B",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "manifestos/arquivos_ignorados.json",
+      "bytes": 2,
+      "tamanho": "2.00 B",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "manifestos/atributos_visuais_foto_exploratoria.csv",
+      "bytes": 216,
+      "tamanho": "216.00 B",
+      "sha256": "7f91787f213ae9e977338281534bf3563ba01bf5334794a09664fd4ca944ce6e",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "manifestos/distribuicao_dataset.csv",
+      "bytes": 65,
+      "tamanho": "65.00 B",
+      "sha256": "388eaa1b69ec9225ff29a0a5d6cec3789cb522faf99943e5a6e00adc93f16158",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "manifestos/distribuicao_negativos.csv",
+      "bytes": 74,
+      "tamanho": "74.00 B",
+      "sha256": "d3c54797fcfefdf741299167029ac09bcc1605dc1646f45dc22fc997b8ae33d0",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "manifestos/distribuicao_origem_particao.csv",
+      "bytes": 2485,
+      "tamanho": "2.43 KiB",
+      "sha256": "a70cc6c003ef70accc864552b40f8d368871f27563aa5dcdf7972234b980526a",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "manifestos/experimento_reprodutibilidade_v3.json",
+      "bytes": 87805,
+      "tamanho": "85.75 KiB",
+      "sha256": "f91c42836ea0ed7620ef197834b59409dcb33fed0e820491b59456b7788e5300",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "manifestos/falhas_aquisicao.csv",
+      "bytes": 57,
+      "tamanho": "57.00 B",
+      "sha256": "bc65b2327cbffc81aeba16e39df1695d8ce60971c0293182a1b606fba459611f",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "manifestos/metadados_geotemporais_utc.csv",
+      "bytes": 61870,
+      "tamanho": "60.42 KiB",
+      "sha256": "555e0479c48909abe3d4ca517f63026a1d56c5ab1ae4967e1f74587473d0b086",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "manifestos/origens_dataset.csv",
+      "bytes": 14255,
+      "tamanho": "13.92 KiB",
+      "sha256": "4dbcda05be791e2265ada824a4fbc710e3bfdf5c50c36c5b443721fa044c1c45",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "manifestos/persistencia_treinamentos.json",
+      "bytes": 2103,
+      "tamanho": "2.05 KiB",
+      "sha256": "5c6731257e64256af7def083e46e9a4abc48096c15c0396999546f240b8d18a7",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "metricas/auditoria_anotacoes.csv",
+      "bytes": 8396,
+      "tamanho": "8.20 KiB",
+      "sha256": "069bd37e326826a9a7ea3715929e853c2e5303600a4e52f1c97742b32cf1aa18",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "metricas/deteccoes_yolo_teste_revisado.csv",
+      "bytes": 4986,
+      "tamanho": "4.87 KiB",
+      "sha256": "75c1e562a1351a7b9dc65eb9a4e63babf1c4c7ceabc7226ba335b535f839ede1",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "metricas/metricas_detector_yolov8.csv",
+      "bytes": 305,
+      "tamanho": "305.00 B",
+      "sha256": "f10bd1b6c91da8fc55d2eb98138b9bf54262fdd78cfa928a324335b7c1e6ccc8",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "metricas/resumo_perguntas.csv",
+      "bytes": 325,
+      "tamanho": "325.00 B",
+      "sha256": "f99e521b42bdce342000dfd24dbcf3c850b010bc1eb93fb3d99fd4b313da4c05",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "metricas/sam_teste_revisado_por_imagem.csv",
+      "bytes": 2717,
+      "tamanho": "2.65 KiB",
+      "sha256": "cbab57ec5141bee0e1e759b4859e854e05e665163956c9bafb3e69bd0409c22a",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "metricas/sam_teste_revisado_resumo.csv",
+      "bytes": 215,
+      "tamanho": "215.00 B",
+      "sha256": "221456b2fd8866f15a19cf2e4caf55fcb2afe26d81d75e07868f702b0c091bc3",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "segmentacoes/mascara_foto_automatica_original.png",
+      "bytes": 1622,
+      "tamanho": "1.58 KiB",
+      "sha256": "a7b457f5cabbb7b41eb3455abeca3304b2f7b725c4e0ac0afeb5eab7267fac3a",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "segmentacoes/mascara_foto_proposta_yolo_sam.png",
+      "bytes": 4951,
+      "tamanho": "4.83 KiB",
+      "sha256": "06f0f4a5d66e97975cd71cd13d1bd449b417ec6012070139711e500691287ef2",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "segmentacoes/sam_a_b_referencia.png",
+      "bytes": 527053,
+      "tamanho": "514.70 KiB",
+      "sha256": "90c48959b7c81a01336395d3bc52a455271988db9037161d2b56185faa765cb0",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "segmentacoes/secao6_yolo_anotacoes_vs_predicoes.png",
+      "bytes": 887025,
+      "tamanho": "866.24 KiB",
+      "sha256": "a477247661f2eb74227cc4fb69f5f4ed8a44b8a986b5e9367a4f16b284ce4d5a",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "segmentacoes/secao7a_comparacao_segmentacao_foto.png",
+      "bytes": 1026177,
+      "tamanho": "1002.13 KiB",
+      "sha256": "f95291d15b86645995a97f0a3f353948715ea2eecc27c8b782e772647f7b3b18",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "segmentacoes/secao7a_sam_foto_exploratoria.png",
+      "bytes": 593142,
+      "tamanho": "579.24 KiB",
+      "sha256": "87a2741ae7e5157093d5c835fe4b2fea2defa68f4363438b72cd39719fc80cbd",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "segmentacoes/segmentacao_foto_automatica_original.png",
+      "bytes": 237031,
+      "tamanho": "231.48 KiB",
+      "sha256": "84e7d3e1434f3f71a098a103a9b90a255cfd9d37ed365316a51017f1b64fe397",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "segmentacoes/segmentacao_foto_metadados.json",
+      "bytes": 1426,
+      "tamanho": "1.39 KiB",
+      "sha256": "d3395a238018bdeb132f97d3db4e572821445fe73625edc2fc6d7e5df1fbfa12",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "segmentacoes/segmentacao_foto_proposta_yolo_sam.png",
+      "bytes": 226715,
+      "tamanho": "221.40 KiB",
+      "sha256": "f2fe2ec79357b9e44939681c82162b61feecea926c60d1ac1c8fa7cc2ab79e7a",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "simulacao_dispersao/dispersao_K1000.npz",
+      "bytes": 8612675,
+      "tamanho": "8.21 MiB",
+      "sha256": "d781f548cba637235eabecbd0b75d32354ebd9f92be17e2093b11a61df50b8ec",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "simulacao_dispersao/dispersao_K250.npz",
+      "bytes": 7439865,
+      "tamanho": "7.10 MiB",
+      "sha256": "2f778e5d0ddc3e8e875db5c943205be409e1495edeb331351379e0817a5dcf75",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "simulacao_dispersao/dispersao_balanco_massa.csv",
+      "bytes": 46955,
+      "tamanho": "45.85 KiB",
+      "sha256": "e97fced42a5ffb99467e0b867a2e44fe496d978c0adff6bb09ff1e65f7b811dc",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "simulacao_dispersao/dispersao_comparacao_K.png",
+      "bytes": 140143,
+      "tamanho": "136.86 KiB",
+      "sha256": "e89bfb9e11943b5477c95a01e0e7f18f06b2e50b8d04027bb51e2d23a0e198e4",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "simulacao_dispersao/dispersao_evolucao_massa.png",
+      "bytes": 77170,
+      "tamanho": "75.36 KiB",
+      "sha256": "7aa10cd0cf6d0718b81dc45273187e75d3ecaae89d42fd64e5083a10b59be7b1",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "simulacao_dispersao/dispersao_regioes_potenciais.csv",
+      "bytes": 1279,
+      "tamanho": "1.25 KiB",
+      "sha256": "59e62e253aa33435cabadb8d350b3c2d03a03f612e0f55c03f8ce1e3fe941e37",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "simulacao_dispersao/dispersao_temporal.gif",
+      "bytes": 584335,
+      "tamanho": "570.64 KiB",
+      "sha256": "b1866ed24aebdafc340a7e5ad236648b67c43e0e1c2524edda570305ed95baff",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "super_resolucao/impacto_sr_yolo_sam_test.csv",
+      "bytes": 18853,
+      "tamanho": "18.41 KiB",
+      "sha256": "db0ac8be6c698aa4f74be0fa8daff7dd1037c0a4f835799bf2a34dc0bd61facd",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "super_resolucao/secao5_comparacao_super_resolucao.png",
+      "bytes": 1236131,
+      "tamanho": "1.18 MiB",
+      "sha256": "545c9c9ae2ebf858c0b7b2a41070e39838dd773d11b77bd7cc372585ce34a2a0",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "super_resolucao/super_resolucao_caixas.json",
+      "bytes": 1661762,
+      "tamanho": "1.58 MiB",
+      "sha256": "980978c937694e6cc1a66a3327e28440ffee3a427bf81edc129b30fd82c89a8a",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "super_resolucao/super_resolucao_resumo.csv",
+      "bytes": 2454,
+      "tamanho": "2.40 KiB",
+      "sha256": "82c4c4d316f85b83bfd18f5e5e91b32069a0cbe030f8daf0daade17f171dbef7",
+      "alerta_github": null
+    },
+    {
+      "arquivo": "videos/video_pluma_detectada_yolo_sam.mp4",
+      "bytes": 4535666,
+      "tamanho": "4.33 MiB",
+      "sha256": "1744b8dcd22931b5d1b18565905d57e0af5430e33acb9abc5dac3e28093f704d",
+      "alerta_github": null
+    }
+  ],
+  "total_bytes": 33630032,
+  "total": "32.07 MiB",
+  "ausentes": [],
+  "credenciais_publicadas": false
+}

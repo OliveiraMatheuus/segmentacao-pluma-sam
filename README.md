@@ -1,38 +1,40 @@
-# Detecção, Segmentação e Análise Espaço-Temporal de Plumas (YOLOv8 + SAM + Super-Resolução CNN + Copernicus ERA5)
+# Detecção e análise espaço-temporal de pluma
 
-**Universidade Federal de São Paulo (UNIFESP) — Modelagem Computacional**  
-**Profa. Dra. Raquel Jahara Lobosco**  
-**Integrantes:**  
-* Matheus Oliveira de Jesus — RA 169021  
-* Artur de Camargo Santos — RA 170223  
+Projeto de Modelagem Computacional da UNIFESP para detecção, segmentação e análise espaço-temporal da pluma do incêndio da Ultracargo, em Santos/SP (`02` a `10` de abril de `2015`). O fluxo integra YOLOv8n, Segment Anything (SAM), super-resolução ESPCN 4×, análise temporal com consistência espaço-temporal, dados de vento do Copernicus ERA5 e um modelo bidimensional conservativo de advecção-difusão em volumes finitos.
 
-Este repositório implementa o fluxo computacional reprodutível fim a fim para detectar, segmentar e caracterizar plumas de fumaça em imagens e sequências de vídeo (estudo de caso central: incêndio no terminal químico da Ultracargo, Alemoa, Porto de Santos-SP, 02 a 10 de abril de 2015), integrando **YOLOv8 (`best.pt`)**, segmentação pura assistida por **SAM (`vit_b`)**, **Super-Resolução $4\times$ por Rede Neural Convolucional Sub-Pixel (`ESPCN_x4`)**, comparação com o **Modelo Gaussiano de Pluma (`flame.pdf`)**, rastreamento temporal ($\Delta \mathbf{c}_t$) com detecção automática de cortes de câmera e acoplamento ao cubo NetCDF oficial do **Copernicus ERA5** (`era5_santos_2015-04-02_10.nc`, 216 horas em UTC, grade $9 \times 9$) + modelo 2D de advecção-difusão.
+- [Notebook principal](notebooks/Projeto_Final_Deteccao_Analise_Pluma.ipynb)
+- [Notebook histórico e exploratório](notebooks/Modelagem_Computacional.ipynb)
+- [Relatório técnico](docs/Relatorio_Final_Pluma.md)
+- [Guia de execução direta no Colab e local](docs/Execucao_Colab.md)
+- [Catálogo de resultados](outputs/README.md)
+- [Gabarito estático do conjunto de teste](data/anotacoes_teste/README.md)
+- [Originais negativos e atribuições](data/raw/negativos/ATRIBUICOES.md)
 
----
+## Síntese experimental
 
-## 📁 Estrutura do Repositório
+O pipeline extrai quadros padronizados (`800 × 600`) de sequências independentes agrupadas por origem (`train = 34`, `val = 16`, `test = 10`), treina a rede `ESPCNx4` (`train`) e o detector `YOLOv8n` (`train`/`val`), utiliza as caixas como prompts para o `SAM ViT-B` e extrai os seis descritores geométricos aparentes em pixels. Em seguida, acompanha os `274` quadros do vídeo com *timestamps* reais (`ffprobe`) e filtro de consistência espaço-temporal, integra a série horária ERA5 (`0,25°`, `10 m`) e simula cenários regionais de advecção-difusão (`K = 250` e `1.000 m²/s`).
 
-```text
-segmentacao-pluma-sam/
-├── data/
-│   ├── raw/                                    # Entradas originais preservadas
-│   │   ├── Santos_Abril_2015_Ultracargo.png    # Fotografia documental aérea (Incêndio Ultracargo 2015)
-│   │   ├── video_pluma.mp4                     # Vídeo de teste (Tomada 1 contínua isolada em test)
-│   │   ├── era5_santos_2015-04-02_10.nc        # NetCDF oficial Copernicus ERA5 (gerado/lido automaticamente)
-│   │   └── videos_treino/                      # 6 vídeos públicos reais de plumas (treino e validação)
-│   └── outputs/                                # Vídeo renderizado pelo pipeline YOLOv8 + SAM
-├── notebooks/
-│   ├── Projeto_Final_Deteccao_Analise_Pluma.ipynb  # Notebook principal modular (v2.0 — Seções 1 a 10)
-│   └── Modelagem_Computacional.ipynb           # Experimento exploratório inicial com SAM
-├── docs/
-│   └── Relatorio_Final_Pluma.md                # Relatório técnico consolidado
-└── README.md                                   # Instruções de execução e reprodutibilidade
-```
+| Avaliação | Resultado de referência observado |
+|---|---|
+| Detecção em dez imagens (`test`) | `5` TP, `31` FP, `1` FN (`Precision` operacional `0,139`, `Recall` `0,833`, `mAP50` `0,364`) |
+| `YOLO + SAM` (Experimento A) | `IoU` `0,871` e `Dice` `0,928` nos seis positivos; máscara indevida nos quatro negativos |
+| `SAM` com caixa de referência (Exp. B) | `IoU` `0,900` e `Dice` `0,947` nos positivos |
+| Fotografia documental | `66.861 px` (`33,8%`) na ROI fixa vs. `139.853 px` (`70,7%`) na proposta multicaixa |
+| Super-resolução (`test`) | `Original`, `Bicúbica`, `Lanczos` e `ESPCN` obtiveram `IoU` `0,871`, `0,836`, `0,837` e `0,835` (`~474 ms` vs. `~1.421–1.605 ms`) |
+| Análise temporal | `274` quadros (`3` tomadas, cortes nos quadros `170` e `221`) com associação espaço-temporal por trecho contínuo |
+| Meteorologia ERA5 e dispersão 2D | `216` horas UTC (`02–10/04/2015`), dois cenários de `K` e resíduo máximo de massa de `6,84 × 10⁻⁹` |
 
----
+[Vídeo processado](outputs/videos/video_pluma_detectada_yolo_sam.mp4) · [Resultados e comparações visuais](outputs/README.md)
 
-## 🚀 Como Executar (Google Colab — GPU T4 Recomendada)
+## Execução direta ("Run All" limpo)
 
-1. Abra `notebooks/Projeto_Final_Deteccao_Analise_Pluma.ipynb` no **Google Colab** e selecione `Ambiente de execução -> Alterar o tipo de ambiente de execução -> GPU T4`.
-2. *(Opcional — Download direto via CDS API)*: Caso queira baixar o arquivo `era5_santos_2015-04-02_10.nc` diretamente do Copernicus Climate Data Store durante a execução, envie seu arquivo local `api copernicus.txt` para `/content/` no Colab (nunca versionado no Git, protegido por `.gitignore`). Caso não envie, o notebook utiliza automaticamente o NetCDF local/repositório ou o *fallback* da API histórica ERA5 (`216h UTC`).
-3. Clique em **`Ambiente de execução -> Executar tudo`**. Todos os gráficos, CSVs, pesos (`best.pt`, `espcn_x4_pluma.pth`) e o manifesto `experimento_reprodutibilidade_v2.json` serão gerados em `./projeto_pluma_artefatos/`.
+O notebook principal é 100% linear e *stateless*, sem flags manuais de cache ou travas entre execuções:
+1. Abra o notebook localmente ou no Google Colab (runtime com **GPU** recomendado) e clique em **Ambiente de execução → Executar tudo** (~3 minutos no Colab T4).
+2. Todos os dados brutos (`data/raw/`), o gabarito de teste (`data/anotacoes_teste/`) e o NetCDF ERA5 (`data/Copernicus/`) são lidos diretamente do repositório (clonado automaticamente caso o notebook seja aberto avulso no Colab).
+3. Todas as tabelas, figuras, vídeo, simulações, pesos treinados versionados (`outputs/pesos/espcn_x4_v1.pth` e `outputs/pesos/yolov8n_pluma_v1.pt`) e manifesto de reprodutibilidade são gravados diretamente nas subpastas oficiais de `outputs/`.
+
+Consulte instruções detalhadas em [docs/Execucao_Colab.md](docs/Execucao_Colab.md).
+
+## Mídias e requisitos acadêmicos
+
+As atribuições e hashes SHA-256 das doze imagens negativas estão documentadas em `data/raw/negativos/ATRIBUICOES.md`. A gravação autoral prevista no item 3.1 do guia da disciplina permanece documentada como limitação explícita do estudo, que utiliza exclusivamente mídias públicas catalogadas.

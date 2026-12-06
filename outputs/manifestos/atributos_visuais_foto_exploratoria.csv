@@ -1,0 +1,3 @@
+metodo,area_aparente_px,largura_aparente_px,altura_aparente_px,razao_largura_altura,centroide_u_px,centroide_v_px,orientacao_principal_graus,proporcao_imagem_pct
+sam_roi_fixa,66861,580,172,3.3721,276.73,63.94,-1.690415286512963,33.81
+yolo_sam_pontos_guia,78114,580,270,2.1481,245.52,80.1,-8.485324452174684,39.5

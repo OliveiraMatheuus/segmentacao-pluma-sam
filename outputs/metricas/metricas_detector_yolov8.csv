@@ -1,0 +1,2 @@
+Particao,TP,FP,FN,TN_imagens,Precision_operacional,Recall_operacional,Precision_Ultralytics,Recall_Ultralytics,mAP50,mAP50_95,Conf_operacional,IoU_associacao
+test_revisado,5,60,1,0,0.07692307692307693,0.8333333333333334,0.10725256560748389,0.3333333333333333,0.10822274255905279,0.020979324443682675,0.25,0.5

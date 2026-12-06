@@ -1,0 +1,11 @@
+image_id,contem_pluma,arquivo_mascara,bbox_xyxy,revisor,revisada_em_utc,metodo_referencia
+NEG_REAL_TEST_01,0,,,matheus,2026-11-29T12:41:00+00:00,controle_negativo_confirmado
+NEG_REAL_TEST_02,0,,,matheus,2026-11-29T12:41:00+00:00,controle_negativo_confirmado
+NEG_REAL_TEST_03,0,,,matheus,2026-11-29T12:41:00+00:00,controle_negativo_confirmado
+NEG_REAL_TEST_04,0,,,matheus,2026-11-29T12:41:00+00:00,controle_negativo_confirmado
+FRAME_TESTE_T00,1,mascaras/FRAME_TESTE_T00.png,"[7, 6, 670, 577]",matheus,2026-11-29T12:43:00+00:00,proposta_inspecionada_aprovada
+FRAME_TESTE_T01,1,mascaras/FRAME_TESTE_T01.png,"[8, 6, 697, 577]",matheus,2026-11-29T12:43:00+00:00,proposta_inspecionada_aprovada
+FRAME_TESTE_T02,1,mascaras/FRAME_TESTE_T02.png,"[8, 6, 727, 577]",matheus,2026-11-29T12:43:00+00:00,proposta_inspecionada_aprovada
+FRAME_TESTE_T03,1,mascaras/FRAME_TESTE_T03.png,"[8, 6, 761, 577]",matheus,2026-11-29T12:43:00+00:00,proposta_inspecionada_aprovada
+FRAME_TESTE_T04,1,mascaras/FRAME_TESTE_T04.png,"[10, 6, 769, 445]",matheus,2026-11-29T12:43:00+00:00,proposta_inspecionada_aprovada
+FRAME_TESTE_T05,1,mascaras/FRAME_TESTE_T05.png,"[0, 0, 799, 414]",matheus,2026-11-29T12:43:00+00:00,recorte_revisado_manual

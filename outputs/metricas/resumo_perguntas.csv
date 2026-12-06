@@ -1,0 +1,6 @@
+pergunta,estado,artefato
+PQ-01,avaliada_em_teste,metricas/metricas_detector_yolov8.csv
+PQ-02,avaliada_em_teste,metricas/sam_teste_revisado_resumo.csv
+PQ-03,calculada_com_consistencia_temporal,analise_temporal/analise_temporal.csv
+PQ-04,integrada_era5_e_simulacao_2d,era5/observacoes_era5.csv; simulacao_dispersao/dispersao_regioes_potenciais.csv
+PQ-05,avaliada_pareada_em_teste,super_resolucao/super_resolucao_resumo.csv

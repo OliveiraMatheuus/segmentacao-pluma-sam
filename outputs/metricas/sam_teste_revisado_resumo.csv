@@ -1,0 +1,3 @@
+experimento,imagens_positivas,IoU_medio,Dice_medio,sem_deteccao_yolo,negativos_revisados,negativos_com_mascara
+A,6,0.7961230678173523,0.8753799094774769,0,4.0,4.0
+B,6,0.8661387355983066,0.9242901650303935,0,4.0,0.0

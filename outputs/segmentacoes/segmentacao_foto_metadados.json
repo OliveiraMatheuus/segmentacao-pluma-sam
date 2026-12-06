@@ -1,0 +1,89 @@
+{
+  "status": "assistida_yolo_sam_pontos_guia",
+  "caixas": [
+    [
+      0,
+      0,
+      579,
+      286
+    ]
+  ],
+  "confianca_yolo": 0.653,
+  "numero_deteccoes_yolo": 10,
+  "scores_sam": [
+    0.9492596387863159,
+    0.9531425833702087,
+    0.9393415451049805
+  ],
+  "indice_mascara_selecionada": 2,
+  "pontos_positivos_px": [
+    [
+      87,
+      188
+    ],
+    [
+      261,
+      85
+    ]
+  ],
+  "pontos_negativos_px": [
+    [
+      377,
+      280
+    ],
+    [
+      493,
+      290
+    ],
+    [
+      232,
+      300
+    ],
+    [
+      493,
+      153
+    ]
+  ],
+  "classificacao_metodo": "segmentação assistida (YOLO + SAM com pontos guia positivos e negativos)",
+  "pontos_manuais": true,
+  "metricas_foto": null,
+  "motivo_sem_metricas": "ausência de referência humana independente para esta fotografia",
+  "configuracao": {
+    "expansao_xyxy_fracao_caixa": [
+      0.12,
+      0.25,
+      0.12,
+      0.08
+    ],
+    "max_deteccoes_complementares": 3,
+    "conf_yolo": 0.25,
+    "pontos_positivos_rel_wh": [
+      [
+        0.15,
+        0.55
+      ],
+      [
+        0.45,
+        0.25
+      ]
+    ],
+    "pontos_negativos_rel_wh": [
+      [
+        0.65,
+        0.82
+      ],
+      [
+        0.85,
+        0.85
+      ],
+      [
+        0.4,
+        0.88
+      ],
+      [
+        0.85,
+        0.45
+      ]
+    ]
+  }
+}
