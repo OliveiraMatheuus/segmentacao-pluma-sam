@@ -1,0 +1,1004 @@
+{
+  "experimento_id": "EXP-PLUMA-ULTRACARGO-v1",
+  "versao": "v1",
+  "data_execucao_utc": "2026-12-06T20:18:07Z",
+  "seed_global": 42,
+  "dispositivo": "cuda",
+  "gpu": "Tesla T4",
+  "repo_root": "/content/segmentacao-pluma-sam",
+  "fonte_estudo_caso": {
+    "local": "Terminal Químico Ultracargo, Alemoa — Porto de Santos/SP",
+    "latitude": -23.93,
+    "longitude": -46.37,
+    "incerteza_loc_m": "~1000 m (coordenadas aproximadas em 0,01° na escala do terminal na Alemoa)",
+    "fuso_regional": "America/Sao_Paulo (UTC-3 no período do estudo)"
+  },
+  "versoes_bibliotecas": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "ultralytics_yolo": "8.4.228",
+    "segment_anything": "1.0",
+    "opencv": "4.14.0",
+    "xarray": "2025.12.0",
+    "netCDF4": "1.7.5.1.post1",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0"
+  },
+  "yolo_treinamento": {
+    "hiperparametros": {
+      "modelo_base": "yolov8n.pt",
+      "imgsz": 640,
+      "epochs": 30,
+      "batch": 8,
+      "seed": 42,
+      "augmentations_plausiveis": {
+        "hsv_h": 0.01,
+        "hsv_s": 0.3,
+        "hsv_v": 0.25,
+        "translate": 0.08,
+        "scale": 0.2,
+        "fliplr": 0.5,
+        "flipud": 0.0
+      }
+    },
+    "parametros_teste": {
+      "conf_operacional": 0.25,
+      "iou_nms": 0.45,
+      "iou_associacao": 0.5,
+      "conf_ap": 0.001
+    },
+    "peso_versionado": "outputs/pesos/yolov8n_pluma_v1.pt",
+    "sha256_peso": "a6ca32466a513409d26e3699c006f6013f7d16e1646de254722f1ad89ed369a8"
+  },
+  "sam_checkpoint": {
+    "arquivo": "sam_vit_b_01ec64.pth",
+    "sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912"
+  },
+  "segmentacao_foto_documental": {
+    "status": "assistida_yolo_sam_pontos_guia",
+    "caixas": [
+      [
+        0,
+        0,
+        579,
+        286
+      ]
+    ],
+    "confianca_yolo": 0.653,
+    "numero_deteccoes_yolo": 10,
+    "scores_sam": [
+      0.9492596387863159,
+      0.9531425833702087,
+      0.9393415451049805
+    ],
+    "indice_mascara_selecionada": 2,
+    "pontos_positivos_px": [
+      [
+        87,
+        188
+      ],
+      [
+        261,
+        85
+      ]
+    ],
+    "pontos_negativos_px": [
+      [
+        377,
+        280
+      ],
+      [
+        493,
+        290
+      ],
+      [
+        232,
+        300
+      ],
+      [
+        493,
+        153
+      ]
+    ],
+    "classificacao_metodo": "segmentação assistida (YOLO + SAM com pontos guia positivos e negativos)",
+    "pontos_manuais": true,
+    "metricas_foto": null,
+    "motivo_sem_metricas": "ausência de referência humana independente para esta fotografia",
+    "configuracao": {
+      "expansao_xyxy_fracao_caixa": [
+        0.12,
+        0.25,
+        0.12,
+        0.08
+      ],
+      "max_deteccoes_complementares": 3,
+      "conf_yolo": 0.25,
+      "pontos_positivos_rel_wh": [
+        [
+          0.15,
+          0.55
+        ],
+        [
+          0.45,
+          0.25
+        ]
+      ],
+      "pontos_negativos_rel_wh": [
+        [
+          0.65,
+          0.82
+        ],
+        [
+          0.85,
+          0.85
+        ],
+        [
+          0.4,
+          0.88
+        ],
+        [
+          0.85,
+          0.45
+        ]
+      ]
+    }
+  },
+  "perfil_optico_exploratorio": [
+    {
+      "coluna_px": 203,
+      "status": "ajustado",
+      "centro_px": 6.5125972960057e-08,
+      "sigma_px": 265.2915869612509
+    },
+    {
+      "coluna_px": 376,
+      "status": "ajustado",
+      "centro_px": 39.84520101589015,
+      "sigma_px": 80.6820691327021
+    }
+  ],
+  "super_resolucao": {
+    "fator": 4,
+    "passos_espcn": 160,
+    "peso_versionado": "outputs/pesos/espcn_x4_v1.pth",
+    "sha256_peso": "b6ab5ca1390d8441c102f362ed82cdbce81cd65662f4278a8f4d96b36575da1d",
+    "metodos": [
+      "Original (sem SR)",
+      "Bicúbica",
+      "Lanczos",
+      "ESPCN"
+    ],
+    "regimes": [
+      "resolucao_disponivel",
+      "degradacao_sintetica"
+    ],
+    "avaliador_map": "ultralytics_val_oficial"
+  },
+  "temporal": {
+    "quadros": 274,
+    "codec_video": "H.264",
+    "cortes_s": [
+      5.666667,
+      7.366667
+    ],
+    "trechos_consistentes": 5,
+    "contagem_status": {
+      "detectada": 273,
+      "sem_deteccao_yolo": 1
+    },
+    "velocidade_mediana_px_s": 274.4703452030815,
+    "velocidade_max_px_s": 11809.495123721903
+  },
+  "era5": {
+    "produto": "reanalysis-era5-single-levels",
+    "doi": "10.24381/cds.adbb2d47",
+    "arquivo": "b7a3b5934884864f4e5e5ca0eb8584ee.nc",
+    "sha256": "803e8e9c6503710c44e465adef746d3a235e6345d45115ac228c87ea46c320e2",
+    "variaveis": [
+      "10m_u_component_of_wind (u10)",
+      "10m_v_component_of_wind (v10)"
+    ],
+    "unidades": "m/s",
+    "nivel_atmosferico": "10 m acima da superfície",
+    "resolucao_espacial": "0.25° x 0.25° (~28 km)",
+    "resolucao_temporal": "1 hora",
+    "area_n_o_s_l": [
+      -23.0,
+      -47.5,
+      -25.0,
+      -45.5
+    ],
+    "periodo_utc": [
+      "2015-04-02T00:00:00+00:00",
+      "2015-04-10T23:00:00+00:00"
+    ],
+    "grade": [
+      216,
+      9,
+      9
+    ],
+    "no_mais_proximo_lat_lon": [
+      -24.0,
+      -46.25
+    ],
+    "metodo_extracao": "vizinho mais próximo e interpolação espacial bilinear na fonte (-23.93°, -46.37°)"
+  },
+  "simulacao": {
+    "malha_centros": [
+      111,
+      101
+    ],
+    "dx_m": 2012.609892879985,
+    "dy_m": 2003.5121917939296,
+    "fonte_celula_lat_lon": [
+      -23.92792792792793,
+      -46.36138613861387
+    ],
+    "taxa_massa_rel_s": 1.0,
+    "cenarios": [
+      {
+        "K_m2_s": 250.0,
+        "dt_s": 32.142857142857146,
+        "CFL_conservador": 0.8443480932004584
+      },
+      {
+        "K_m2_s": 1000.0,
+        "dt_s": 31.304347826086957,
+        "CFL_conservador": 0.8456121194679312
+      }
+    ],
+    "limiar_fracao_pico_comum": 0.01,
+    "pico_rel_m2": 0.0007898799958638847,
+    "max_residuo_massa": 6.83940015733242e-09
+  },
+  "dados": {
+    "total_amostras": 60,
+    "distribuicao_origem": [
+      {
+        "split": "test",
+        "origem_grupo": "ULTRACARGO_SANTOS_2015",
+        "sequencia_id": "SEQ_08_VIDEO_TESTE_TOMADA1",
+        "contem_pluma": 1,
+        "amostras": 6
+      },
+      {
+        "split": "test",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Chimney_of_former_Pulp_factory_in_Tallinn_19_May_2012.JPG",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Chimney_of_former_Pulp_factory_in_Tallinn_19_May_2012.JPG",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "test",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Container_terminal_in_Minneapolis.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Container_terminal_in_Minneapolis.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "test",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_fair_weather.jpeg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_fair_weather.jpeg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "test",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Oil-tanks_Invergordon-13_hg.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Oil-tanks_Invergordon-13_hg.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "train",
+        "origem_grupo": "GUAYAQUIL_MULTICOMERCIO_2026-02-11",
+        "sequencia_id": "SEQ_03_INCENDIO_URBANO",
+        "contem_pluma": 1,
+        "amostras": 8
+      },
+      {
+        "split": "train",
+        "origem_grupo": "HOWE_RIDGE_2018",
+        "sequencia_id": "SEQ_04_PLUMA_HOWE_RIDGE",
+        "contem_pluma": 1,
+        "amostras": 6
+      },
+      {
+        "split": "train",
+        "origem_grupo": "MOSCOU_REFINARIA_2026-06-18",
+        "sequencia_id": "SEQ_01_REFINARIA_OLEO_A",
+        "contem_pluma": 1,
+        "amostras": 8
+      },
+      {
+        "split": "train",
+        "origem_grupo": "MOSCOU_REFINARIA_2026-06-18",
+        "sequencia_id": "SEQ_02_REFINARIA_OLEO_B",
+        "contem_pluma": 1,
+        "amostras": 8
+      },
+      {
+        "split": "train",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Factory_chimney.JPG",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Factory_chimney.JPG",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "train",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:GoldenMedows.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:GoldenMedows.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "train",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Oil_Storage_Tanks_-_geograph.org.uk_-_1594936.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Oil_Storage_Tanks_-_geograph.org.uk_-_1594936.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "train",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Port_cranes%2C_Container-Terminal_Bremerhaven.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Port_cranes%2C_Container-Terminal_Bremerhaven.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "val",
+        "origem_grupo": "GARNET_FIRE",
+        "sequencia_id": "SEQ_05_VAL_GARNET_FIRE",
+        "contem_pluma": 1,
+        "amostras": 6
+      },
+      {
+        "split": "val",
+        "origem_grupo": "SAMYE_LING_CHAMINE_2009",
+        "sequencia_id": "SEQ_06_VAL_CHAMINE_IND",
+        "contem_pluma": 1,
+        "amostras": 6
+      },
+      {
+        "split": "val",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Container_Terminal_in_Hamburg_.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Container_Terminal_in_Hamburg_.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "val",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Former_factory_chimney_-_geograph.org.uk_-_4803688.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Former_factory_chimney_-_geograph.org.uk_-_4803688.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "val",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Oil_storage_tanks%2C_Belfast_(1)_-_geograph.org.uk_-_874502.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Oil_storage_tanks%2C_Belfast_(1)_-_geograph.org.uk_-_874502.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      },
+      {
+        "split": "val",
+        "origem_grupo": "https://commons.wikimedia.org/wiki/File:Stratocumulusfromabove.jpg",
+        "sequencia_id": "https://commons.wikimedia.org/wiki/File:Stratocumulusfromabove.jpg",
+        "contem_pluma": 0,
+        "amostras": 1
+      }
+    ],
+    "guia_3_1": "parcial: mídias públicas documentadas; sem vídeo gravado pelo próprio grupo"
+  },
+  "resultados": {
+    "yolo_teste": [
+      {
+        "Particao": "test_revisado",
+        "TP": 5,
+        "FP": 60,
+        "FN": 1,
+        "TN_imagens": 0,
+        "Precision_operacional": 0.0769230769,
+        "Recall_operacional": 0.8333333333,
+        "Precision_Ultralytics": 0.1072525656,
+        "Recall_Ultralytics": 0.3333333333,
+        "mAP50": 0.1082227426,
+        "mAP50_95": 0.0209793244,
+        "Conf_operacional": 0.25,
+        "IoU_associacao": 0.5
+      }
+    ],
+    "sam_teste": [
+      {
+        "experimento": "A",
+        "imagens_positivas": 6,
+        "IoU_medio": 0.7961230678,
+        "Dice_medio": 0.8753799095,
+        "sem_deteccao_yolo": 0,
+        "negativos_revisados": 4.0,
+        "negativos_com_mascara": 4.0
+      },
+      {
+        "experimento": "B",
+        "imagens_positivas": 6,
+        "IoU_medio": 0.8661387356,
+        "Dice_medio": 0.924290165,
+        "sem_deteccao_yolo": 0,
+        "negativos_revisados": 4.0,
+        "negativos_com_mascara": 0.0
+      }
+    ],
+    "super_resolucao": [
+      {
+        "regime": "resolucao_disponivel",
+        "metodo": "Original (sem SR)",
+        "imagens": 10,
+        "positivas": 6,
+        "negativas": 4,
+        "TP": 5,
+        "FP": 60,
+        "FN": 1,
+        "precisao": 0.0769230769,
+        "recall": 0.8333333333,
+        "mAP50": 0.1082227426,
+        "mAP50_95": 0.0209793244,
+        "IoU_positivos": 0.7961230678,
+        "Dice_positivos": 0.8753799095,
+        "melhor_IoU_caixa_medio": 0.6013564148,
+        "ausencias_yolo_positivos": 0,
+        "negativos_com_mascara": 4,
+        "PSNR_dB": null,
+        "SSIM": null,
+        "preparo_ms_mediana": 0.0134769998,
+        "yolo_ms_mediana": 11.449377,
+        "sam_ms_mediana": 402.94922,
+        "pipeline_ms_mediana": 414.5518199998
+      },
+      {
+        "regime": "resolucao_disponivel",
+        "metodo": "Bicúbica",
+        "imagens": 10,
+        "positivas": 6,
+        "negativas": 4,
+        "TP": 5,
+        "FP": 58,
+        "FN": 1,
+        "precisao": 0.0793650794,
+        "recall": 0.8333333333,
+        "mAP50": 0.1726838633,
+        "mAP50_95": 0.0313428491,
+        "IoU_positivos": 0.8032203102,
+        "Dice_positivos": 0.8821367753,
+        "melhor_IoU_caixa_medio": 0.6009306317,
+        "ausencias_yolo_positivos": 0,
+        "negativos_com_mascara": 4,
+        "PSNR_dB": null,
+        "SSIM": null,
+        "preparo_ms_mediana": 11.8033675003,
+        "yolo_ms_mediana": 15.3559465,
+        "sam_ms_mediana": 1306.7508095,
+        "pipeline_ms_mediana": 1336.0247334999
+      },
+      {
+        "regime": "resolucao_disponivel",
+        "metodo": "Lanczos",
+        "imagens": 10,
+        "positivas": 6,
+        "negativas": 4,
+        "TP": 5,
+        "FP": 60,
+        "FN": 1,
+        "precisao": 0.0769230769,
+        "recall": 0.8333333333,
+        "mAP50": 0.1806663099,
+        "mAP50_95": 0.0307674912,
+        "IoU_positivos": 0.8027956745,
+        "Dice_positivos": 0.8821214882,
+        "melhor_IoU_caixa_medio": 0.6010848107,
+        "ausencias_yolo_positivos": 0,
+        "negativos_com_mascara": 4,
+        "PSNR_dB": null,
+        "SSIM": null,
+        "preparo_ms_mediana": 151.9916149998,
+        "yolo_ms_mediana": 15.5256915,
+        "sam_ms_mediana": 1304.4476380001,
+        "pipeline_ms_mediana": 1473.338345
+      },
+      {
+        "regime": "resolucao_disponivel",
+        "metodo": "ESPCN",
+        "imagens": 10,
+        "positivas": 6,
+        "negativas": 4,
+        "TP": 5,
+        "FP": 48,
+        "FN": 1,
+        "precisao": 0.0943396226,
+        "recall": 0.8333333333,
+        "mAP50": 0.1896420411,
+        "mAP50_95": 0.025250176,
+        "IoU_positivos": 0.6244782115,
+        "Dice_positivos": 0.7468784878,
+        "melhor_IoU_caixa_medio": 0.5938850964,
+        "ausencias_yolo_positivos": 0,
+        "negativos_com_mascara": 4,
+        "PSNR_dB": null,
+        "SSIM": null,
+        "preparo_ms_mediana": 74.0881764998,
+        "yolo_ms_mediana": 16.7703074999,
+        "sam_ms_mediana": 1378.6949719999,
+        "pipeline_ms_mediana": 1471.8643975
+      },
+      {
+        "regime": "degradacao_sintetica",
+        "metodo": "Original (sem SR)",
+        "imagens": 10,
+        "positivas": 6,
+        "negativas": 4,
+        "TP": 6,
+        "FP": 55,
+        "FN": 0,
+        "precisao": 0.0983606557,
+        "recall": 1.0,
+        "mAP50": 0.1815770863,
+        "mAP50_95": 0.0354026648,
+        "IoU_positivos": 0.6715286495,
+        "Dice_positivos": 0.7790890651,
+        "melhor_IoU_caixa_medio": 0.6024501654,
+        "ausencias_yolo_positivos": 0,
+        "negativos_com_mascara": 4,
+        "PSNR_dB": null,
+        "SSIM": null,
+        "preparo_ms_mediana": 0.0127225003,
+        "yolo_ms_mediana": 10.2736395002,
+        "sam_ms_mediana": 394.4191405001,
+        "pipeline_ms_mediana": 406.0756650001
+      },
+      {
+        "regime": "degradacao_sintetica",
+        "metodo": "Bicúbica",
+        "imagens": 10,
+        "positivas": 6,
+        "negativas": 4,
+        "TP": 6,
+        "FP": 56,
+        "FN": 0,
+        "precisao": 0.0967741935,
+        "recall": 1.0,
+        "mAP50": 0.1877892095,
+        "mAP50_95": 0.0282387465,
+        "IoU_positivos": 0.573107776,
+        "Dice_positivos": 0.6980329177,
+        "melhor_IoU_caixa_medio": 0.6266274677,
+        "ausencias_yolo_positivos": 0,
+        "negativos_com_mascara": 4,
+        "PSNR_dB": 37.0426951887,
+        "SSIM": 0.9181556883,
+        "preparo_ms_mediana": 1.2228774999,
+        "yolo_ms_mediana": 13.3082580003,
+        "sam_ms_mediana": 432.3929840002,
+        "pipeline_ms_mediana": 447.5402395001
+      },
+      {
+        "regime": "degradacao_sintetica",
+        "metodo": "Lanczos",
+        "imagens": 10,
+        "positivas": 6,
+        "negativas": 4,
+        "TP": 6,
+        "FP": 55,
+        "FN": 0,
+        "precisao": 0.0983606557,
+        "recall": 1.0,
+        "mAP50": 0.1859470596,
+        "mAP50_95": 0.0310080649,
+        "IoU_positivos": 0.6478929034,
+        "Dice_positivos": 0.76095902,
+        "melhor_IoU_caixa_medio": 0.6148097928,
+        "ausencias_yolo_positivos": 0,
+        "negativos_com_mascara": 4,
+        "PSNR_dB": 37.2310289265,
+        "SSIM": 0.9189389994,
+        "preparo_ms_mediana": 9.4178025001,
+        "yolo_ms_mediana": 11.0381450002,
+        "sam_ms_mediana": 411.8336585,
+        "pipeline_ms_mediana": 431.5618880003
+      },
+      {
+        "regime": "degradacao_sintetica",
+        "metodo": "ESPCN",
+        "imagens": 10,
+        "positivas": 6,
+        "negativas": 4,
+        "TP": 5,
+        "FP": 48,
+        "FN": 1,
+        "precisao": 0.0943396226,
+        "recall": 0.8333333333,
+        "mAP50": 0.3750032146,
+        "mAP50_95": 0.0599313305,
+        "IoU_positivos": 0.779945076,
+        "Dice_positivos": 0.8654858436,
+        "melhor_IoU_caixa_medio": 0.6141236039,
+        "ausencias_yolo_positivos": 0,
+        "negativos_com_mascara": 4,
+        "PSNR_dB": 28.6780158677,
+        "SSIM": 0.8236839792,
+        "preparo_ms_mediana": 4.8207175,
+        "yolo_ms_mediana": 12.5938125,
+        "sam_ms_mediana": 424.7559050002,
+        "pipeline_ms_mediana": 442.5511009999
+      }
+    ],
+    "era5_observacoes": [
+      {
+        "observacao": "foto_documental_ultracargo",
+        "local": "Alemoa, Santos/SP",
+        "latitude": -23.93,
+        "longitude": -46.37,
+        "instante_captura_utc": "desconhecido",
+        "janela_referencia_utc": "2015-04-02T00:00Z a 2015-04-10T23:00Z",
+        "status_associacao": "envelope_periodo_sem_hora_exata",
+        "vento_modulo_mediano_ms": 2.618,
+        "vento_modulo_max_ms": 8.318,
+        "vetor_medio_origem_graus": 117.2,
+        "vetor_medio_transporte_graus": 297.2,
+        "rumo_transporte_predominante": "NO",
+        "nota_interpretacao": "Inclinação oblíqua da pluma na foto é qualitativamente compatível com advecção regional, mas falta hora UTC exata."
+      },
+      {
+        "observacao": "video_reportagem_ultracargo",
+        "local": "Alemoa, Santos/SP",
+        "latitude": -23.93,
+        "longitude": -46.37,
+        "instante_captura_utc": "desconhecido",
+        "janela_referencia_utc": "2015-04-02T00:00Z a 2015-04-10T23:00Z",
+        "status_associacao": "envelope_periodo_sem_hora_exata",
+        "vento_modulo_mediano_ms": 2.618,
+        "vento_modulo_max_ms": 8.318,
+        "vetor_medio_origem_graus": 117.2,
+        "vetor_medio_transporte_graus": 297.2,
+        "rumo_transporte_predominante": "NO",
+        "nota_interpretacao": "Deslocamento aparente no vídeo reflete convecção ascendente + perspectiva de câmera sem timestamp UTC absoluto."
+      },
+      {
+        "observacao": "seq01_seq02_moscou_treino",
+        "local": "Brateyevo, Moscou",
+        "latitude": 55.641293,
+        "longitude": 37.75488,
+        "instante_captura_utc": "2026-06-18T10:25:01Z / 10:28:16Z",
+        "janela_referencia_utc": "fora_do_recorte_santos_2015",
+        "status_associacao": "utc_confirmado_fora_dominio_era5_estudo_caso",
+        "vento_modulo_mediano_ms": null,
+        "vento_modulo_max_ms": null,
+        "vetor_medio_origem_graus": null,
+        "vetor_medio_transporte_graus": null,
+        "rumo_transporte_predominante": "N/A",
+        "nota_interpretacao": "Sequências de treino possuem UTC exato, porém pertencem a outro continente/ano fora do NetCDF de Santos-2015."
+      }
+    ],
+    "dispersao_setores": [
+      {
+        "difusao_m2_s": 250.0,
+        "setor_geografico": "Noroeste da fonte",
+        "area_modelada_acima_limiar_km2": 11524.2804121355,
+        "primeiro_registro_utc": "2015-04-02T01:00:00+00:00",
+        "lat_min": -23.9279279279,
+        "lat_max": -23.009009009,
+        "lon_min": -47.4900990099,
+        "lon_max": -46.3811881188
+      },
+      {
+        "difusao_m2_s": 250.0,
+        "setor_geografico": "Nordeste da fonte",
+        "area_modelada_acima_limiar_km2": 5818.5922444757,
+        "primeiro_registro_utc": "2015-04-02T01:00:00+00:00",
+        "lat_min": -23.9279279279,
+        "lat_max": -23.045045045,
+        "lon_min": -46.3613861386,
+        "lon_max": -45.5099009901
+      },
+      {
+        "difusao_m2_s": 250.0,
+        "setor_geografico": "Sudoeste da fonte",
+        "area_modelada_acima_limiar_km2": 13346.8747950205,
+        "primeiro_registro_utc": "2015-04-02T01:00:00+00:00",
+        "lat_min": -24.990990991,
+        "lat_max": -23.9459459459,
+        "lon_min": -47.4900990099,
+        "lon_max": -46.3811881188
+      },
+      {
+        "difusao_m2_s": 250.0,
+        "setor_geografico": "Sudeste da fonte",
+        "area_modelada_acima_limiar_km2": 9443.6195679571,
+        "primeiro_registro_utc": "2015-04-02T01:00:00+00:00",
+        "lat_min": -24.990990991,
+        "lat_max": -23.9459459459,
+        "lon_min": -46.3613861386,
+        "lon_max": -45.5099009901
+      },
+      {
+        "difusao_m2_s": 1000.0,
+        "setor_geografico": "Noroeste da fonte",
+        "area_modelada_acima_limiar_km2": 11177.5036047725,
+        "primeiro_registro_utc": "2015-04-02T01:00:00+00:00",
+        "lat_min": -23.9279279279,
+        "lat_max": -23.009009009,
+        "lon_min": -47.4900990099,
+        "lon_max": -46.3811881188
+      },
+      {
+        "difusao_m2_s": 1000.0,
+        "setor_geografico": "Nordeste da fonte",
+        "area_modelada_acima_limiar_km2": 5225.8458411923,
+        "primeiro_registro_utc": "2015-04-02T01:00:00+00:00",
+        "lat_min": -23.9279279279,
+        "lat_max": -23.1171171171,
+        "lon_min": -46.3613861386,
+        "lon_max": -45.5099009901
+      },
+      {
+        "difusao_m2_s": 1000.0,
+        "setor_geografico": "Sudoeste da fonte",
+        "area_modelada_acima_limiar_km2": 13395.262256513,
+        "primeiro_registro_utc": "2015-04-02T01:00:00+00:00",
+        "lat_min": -24.990990991,
+        "lat_max": -23.9459459459,
+        "lon_min": -47.4900990099,
+        "lon_max": -46.3811881188
+      },
+      {
+        "difusao_m2_s": 1000.0,
+        "setor_geografico": "Sudeste da fonte",
+        "area_modelada_acima_limiar_km2": 8967.8095299473,
+        "primeiro_registro_utc": "2015-04-02T01:00:00+00:00",
+        "lat_min": -24.990990991,
+        "lat_max": -23.9459459459,
+        "lon_min": -46.3613861386,
+        "lon_max": -45.5099009901
+      }
+    ]
+  },
+  "artefatos_outputs": {
+    "README.md": {
+      "bytes": 5706,
+      "sha256": "0eb9b1e78b53f47a794775572fa65a9af0aab7c6f1820491031cfb578d2890ab"
+    },
+    "analise_temporal/analise_temporal.csv": {
+      "bytes": 64111,
+      "sha256": "a3d3457e1b43fe2e583042ba944a4104ad07e4f081e87ad9f4276bcd68789637"
+    },
+    "analise_temporal/serie_temporal_pluma.png": {
+      "bytes": 366881,
+      "sha256": "2bcaa9b322798eddeded1bffd001012024b63ceed02bfcc7ccb9960193a0712d"
+    },
+    "era5/era5_vento.png": {
+      "bytes": 302179,
+      "sha256": "7b5584158c5a571e7070e87c0f8211dc4b0a0604dbac0794d7d7a8c8efd5a074"
+    },
+    "era5/era5_vento_fonte.csv": {
+      "bytes": 30605,
+      "sha256": "6993cf5973f7a07b34d8fb15d93234c4d9112d7139796ad3c76d063844f5c55a"
+    },
+    "era5/observacoes_era5.csv": {
+      "bytes": 1119,
+      "sha256": "55275340bb365e2aaaf45a8b1fdc22eed9de9de89b9207ee7d563b912b2d4dad"
+    },
+    "figuras/BoxF1_curve.png": {
+      "bytes": 89737,
+      "sha256": "5c2a7506b894e86508a631a3c801fac660c6fb124bfed8f18534151376e8eb19"
+    },
+    "figuras/BoxPR_curve.png": {
+      "bytes": 72441,
+      "sha256": "8f2168140160c03bbabaf23192fe341cd8ae7e066aa39f3eaf844d7ffebc61ad"
+    },
+    "figuras/BoxP_curve.png": {
+      "bytes": 104415,
+      "sha256": "d61639d034434ac9b1324d6f439d30fdc44a9f623d1ce9f14f3fec5598db2d4f"
+    },
+    "figuras/BoxR_curve.png": {
+      "bytes": 97176,
+      "sha256": "617a1cd235918798202c8409e462c0eec68ae8cb051f1a3cad2a607ff9abf30c"
+    },
+    "figuras/confusion_matrix.png": {
+      "bytes": 98584,
+      "sha256": "3ed14730c8ca4001a0c43a3e9ba84da188895001a806313e50f47fe05b0a2c51"
+    },
+    "figuras/confusion_matrix_normalized.png": {
+      "bytes": 96277,
+      "sha256": "62395cc1a4561a0568cf9fcca6c3358befe0df115e8a17771e00e1ac6c75e20d"
+    },
+    "figuras/secao4_mosaico_dataset_anotado.png": {
+      "bytes": 3194994,
+      "sha256": "6e9bdd0027e3c8d4ebea849fac56b89450d9185147235bd34052e29b09d26211"
+    },
+    "figuras/secao7b_modelo_gaussiano_flame.png": {
+      "bytes": 518013,
+      "sha256": "f851e9cd6004c1c1c44e43640a8f4f2d9ddccdb04669d38c182b52e03f619f96"
+    },
+    "figuras/val_batch0_labels.jpg": {
+      "bytes": 256721,
+      "sha256": "278d7831ab51b892564e545881c29f0f1705b0859e46c760d9ac57f37a092ecd"
+    },
+    "figuras/val_batch0_pred.jpg": {
+      "bytes": 336644,
+      "sha256": "430fe86788d0cea19255fd151dbc782aef9760ab4c4a84c2510bb733dd0589a4"
+    },
+    "manifestos/INSTRUCOES_PUBLICACAO.md": {
+      "bytes": 430,
+      "sha256": "0bfe41149a75e1fe8929ffd92f0fb7984797347b95e7ca405597953de2d97a49"
+    },
+    "manifestos/arquivos_ausentes.json": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "manifestos/arquivos_ignorados.json": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "manifestos/atributos_visuais_foto_exploratoria.csv": {
+      "bytes": 312,
+      "sha256": "e6c1daf59c0c9fe12da44c03014b04b138ae72edc6cc185cc33023143c6c8b0f"
+    },
+    "manifestos/distribuicao_dataset.csv": {
+      "bytes": 65,
+      "sha256": "388eaa1b69ec9225ff29a0a5d6cec3789cb522faf99943e5a6e00adc93f16158"
+    },
+    "manifestos/distribuicao_negativos.csv": {
+      "bytes": 74,
+      "sha256": "d3c54797fcfefdf741299167029ac09bcc1605dc1646f45dc22fc997b8ae33d0"
+    },
+    "manifestos/distribuicao_origem_particao.csv": {
+      "bytes": 2485,
+      "sha256": "a70cc6c003ef70accc864552b40f8d368871f27563aa5dcdf7972234b980526a"
+    },
+    "manifestos/experimento_reprodutibilidade_v3.json": {
+      "bytes": 87805,
+      "sha256": "f91c42836ea0ed7620ef197834b59409dcb33fed0e820491b59456b7788e5300"
+    },
+    "manifestos/falhas_aquisicao.csv": {
+      "bytes": 57,
+      "sha256": "bc65b2327cbffc81aeba16e39df1695d8ce60971c0293182a1b606fba459611f"
+    },
+    "manifestos/inventario_exportacao.csv": {
+      "bytes": 6666,
+      "sha256": "e51e7bebee5523eb2e67ea8488b726bdfea01b41741a57420b5fbdcb794b2420"
+    },
+    "manifestos/inventario_exportacao.json": {
+      "bytes": 13221,
+      "sha256": "ca78ad2ec16fe4acc46ba2a160dddf19e5b93fdf8b8d1672484d2a13eb6fccc8"
+    },
+    "manifestos/metadados_geotemporais_utc.csv": {
+      "bytes": 49129,
+      "sha256": "584c8828eb59d6cd0a62965a69cc9aa835e8137d1c34b6b32cc8d8dff4088f78"
+    },
+    "manifestos/origens_dataset.csv": {
+      "bytes": 10373,
+      "sha256": "0e7d97c2fb97b9ca1dfc5afef6f203b289ec42bf077d07d9b40f6eb61a6c9064"
+    },
+    "manifestos/persistencia_treinamentos.json": {
+      "bytes": 2103,
+      "sha256": "5c6731257e64256af7def083e46e9a4abc48096c15c0396999546f240b8d18a7"
+    },
+    "metricas/auditoria_anotacoes.csv": {
+      "bytes": 9210,
+      "sha256": "79fa17845d22528e3e201a14015541763026feef4570e1a83c4ab5bc1524f7c2"
+    },
+    "metricas/deteccoes_yolo_teste_revisado.csv": {
+      "bytes": 8905,
+      "sha256": "ee9a5713fc2fa897b04ab79a85f4f65986f0fd4920f547f6261f8caed1154c05"
+    },
+    "metricas/metricas_detector_yolov8.csv": {
+      "bytes": 309,
+      "sha256": "fef0a8911f57ba9033ebdcdd73295f0ceccbbe7d438b820ec2a502d00f9a4c5e"
+    },
+    "metricas/resumo_perguntas.csv": {
+      "bytes": 421,
+      "sha256": "1dc6c9daf4d8bb496cfbefdd2e424b483cb2bb7b3bc3f190bd3e4dfb40f58445"
+    },
+    "metricas/sam_teste_revisado_por_imagem.csv": {
+      "bytes": 2708,
+      "sha256": "34d55182bc1bfcade7a9c63277d8bc40ec5c953cce21c770a46f891ad87a559a"
+    },
+    "metricas/sam_teste_revisado_resumo.csv": {
+      "bytes": 215,
+      "sha256": "68070f24d56fae4aeada658fce4e7863d40480461f7a72bc3c5194015efd0f9b"
+    },
+    "pesos/espcn_x4_v1.pth": {
+      "bytes": 102213,
+      "sha256": "b6ab5ca1390d8441c102f362ed82cdbce81cd65662f4278a8f4d96b36575da1d"
+    },
+    "pesos/yolov8n_pluma_v1.pt": {
+      "bytes": 6491114,
+      "sha256": "a6ca32466a513409d26e3699c006f6013f7d16e1646de254722f1ad89ed369a8"
+    },
+    "segmentacoes/mascara_foto_automatica_original.png": {
+      "bytes": 1622,
+      "sha256": "a7b457f5cabbb7b41eb3455abeca3304b2f7b725c4e0ac0afeb5eab7267fac3a"
+    },
+    "segmentacoes/mascara_foto_proposta_yolo_sam.png": {
+      "bytes": 2103,
+      "sha256": "8c661ef49d64570f6e708d175b4c43904ae96b3217d997c32864acdd3d593b8e"
+    },
+    "segmentacoes/sam_a_b_referencia.png": {
+      "bytes": 536444,
+      "sha256": "2080d4ab0f98a93bb3aaddd8ec9d89883ac2f39d41da4f8712a2489546ed85bf"
+    },
+    "segmentacoes/secao6_yolo_anotacoes_vs_predicoes.png": {
+      "bytes": 919724,
+      "sha256": "469aac377da2d806f2873622b4ebc070acc5fd3951e9d44431cfccded19dcc2c"
+    },
+    "segmentacoes/secao7a_comparacao_segmentacao_foto.png": {
+      "bytes": 786235,
+      "sha256": "1cdb27cfbd9b6034235dfe5e9e201d2c5fdbf3b0e3ded6f59df65612d23e93fd"
+    },
+    "segmentacoes/secao7a_sam_foto_exploratoria.png": {
+      "bytes": 597635,
+      "sha256": "a8b1e07ce6be2b73b6316349f411eeeeec0cd483d0e16064e566c053217f7311"
+    },
+    "segmentacoes/segmentacao_foto_automatica_original.png": {
+      "bytes": 237031,
+      "sha256": "84e7d3e1434f3f71a098a103a9b90a255cfd9d37ed365316a51017f1b64fe397"
+    },
+    "segmentacoes/segmentacao_foto_metadados.json": {
+      "bytes": 1335,
+      "sha256": "a1218951c94c8ff1925f68ba77e41ba781696b4fa69b888d598d0ab14d97f070"
+    },
+    "segmentacoes/segmentacao_foto_proposta_yolo_sam.png": {
+      "bytes": 235809,
+      "sha256": "e2020421e943a28879e60f632704aa0ced1c42d37b11cff0f2e44677638a70fb"
+    },
+    "simulacao_dispersao/dispersao_K1000.npz": {
+      "bytes": 8612675,
+      "sha256": "d781f548cba637235eabecbd0b75d32354ebd9f92be17e2093b11a61df50b8ec"
+    },
+    "simulacao_dispersao/dispersao_K250.npz": {
+      "bytes": 7439865,
+      "sha256": "2f778e5d0ddc3e8e875db5c943205be409e1495edeb331351379e0817a5dcf75"
+    },
+    "simulacao_dispersao/dispersao_balanco_massa.csv": {
+      "bytes": 46955,
+      "sha256": "e97fced42a5ffb99467e0b867a2e44fe496d978c0adff6bb09ff1e65f7b811dc"
+    },
+    "simulacao_dispersao/dispersao_comparacao_K.png": {
+      "bytes": 140384,
+      "sha256": "cfe943d6528e7dce8e4a2a778f8a8bb80e897c0133ae3838597395a2f8a6c042"
+    },
+    "simulacao_dispersao/dispersao_evolucao_massa.png": {
+      "bytes": 86968,
+      "sha256": "3a34202046ca1638064a9a619268a114a98d2318daad4f5fb4227ce70b4a2921"
+    },
+    "simulacao_dispersao/dispersao_regioes_potenciais.csv": {
+      "bytes": 1279,
+      "sha256": "59e62e253aa33435cabadb8d350b3c2d03a03f612e0f55c03f8ce1e3fe941e37"
+    },
+    "simulacao_dispersao/dispersao_temporal.gif": {
+      "bytes": 584335,
+      "sha256": "b1866ed24aebdafc340a7e5ad236648b67c43e0e1c2524edda570305ed95baff"
+    },
+    "super_resolucao/impacto_sr_yolo_sam_test.csv": {
+      "bytes": 16692,
+      "sha256": "71fa287622dd737e0077e6a18b31196eea116e7be220687ff6aa7fde109080c5"
+    },
+    "super_resolucao/secao5_comparacao_super_resolucao.png": {
+      "bytes": 1309846,
+      "sha256": "ebd545b5f7bf48e9c7ac8ccfa7d3be0a7dad936299b43de643d1060d21800c8b"
+    },
+    "super_resolucao/super_resolucao_caixas.json": {
+      "bytes": 94201,
+      "sha256": "0f3dc4ccd3b569a4aade13a337fc19ad2055005ec798f0f5f2cbacc59c36cfdf"
+    },
+    "super_resolucao/super_resolucao_resumo.csv": {
+      "bytes": 2415,
+      "sha256": "36ebae4b1b4866e84048608112d72e80ef47dae13995e32b0a453a7c6cbef91a"
+    },
+    "videos/video_pluma_detectada_yolo_sam.mp4": {
+      "bytes": 4887558,
+      "sha256": "52a56fcadffb54f158680fda4d4cefcb50173a52d5c44161638e859305bfce0e"
+    }
+  }
+}
