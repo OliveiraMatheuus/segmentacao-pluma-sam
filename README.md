@@ -1,7 +1,19 @@
 # Detecção e análise espaço-temporal de pluma
 
+**UNIFESP — Modelagem Computacional · Profa. Dra. Raquel Jahara Lobosco**  
+**Autores:** Artur de Camargo Santos e Matheus Oliveira de Jesus
+
 Projeto de Modelagem Computacional da UNIFESP para detecção, segmentação e análise espaço-temporal da pluma do incêndio da Ultracargo, em Santos/SP (`02` a `10` de abril de `2015`). O fluxo integra YOLOv8n, Segment Anything (SAM), super-resolução ESPCN 4×, análise temporal com consistência espaço-temporal, dados de vento do Copernicus ERA5 e um modelo bidimensional conservativo de advecção-difusão em volumes finitos.
 
+## Vídeo de apresentação do projeto
+
+- **Link direto (YouTube):** https://youtu.be/mstcaa6jr1g
+
+[![Vídeo de apresentação do projeto no YouTube](https://img.youtube.com/vi/mstcaa6jr1g/hqdefault.jpg)](https://youtu.be/mstcaa6jr1g)
+
+## Navegação do repositório
+
+- [Vídeo de apresentação (YouTube)](https://youtu.be/mstcaa6jr1g)
 - [Notebook principal](notebooks/Projeto_Final_Deteccao_Analise_Pluma.ipynb)
 - [Notebook histórico e exploratório](notebooks/Modelagem_Computacional.ipynb)
 - [Relatório técnico](docs/Relatorio_Final_Pluma.md)
